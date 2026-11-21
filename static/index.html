@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نموذج اولي للنظام المحاسبي المالي الجزائري (تعليمي)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f5fb;--surface:#fff;--text:#161a2b;--muted:#586080;--border:#d9deee;--glow:.32}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d1c;--surface:#131833;--text:#eef0fb;--muted:#9ba4c8;--border:#252c55;--glow:.55}}
+:root[data-theme="dark"]{--bg:#0a0d1c;--surface:#131833;--text:#eef0fb;--muted:#9ba4c8;--border:#252c55;--glow:.55}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 14px;max-width:62ch}
+.note{display:inline-block;font-size:.85rem;padding:4px 12px;border-radius:99px;border:1px dashed var(--border);color:var(--muted);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:14px}
+.card{--c:#7c5cff;font:inherit;color:inherit;text-align:start;cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px 16px 14px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:90%;background:radial-gradient(closest-side,var(--c),transparent);opacity:0;transition:opacity .3s}
+.card .n{display:block;font-size:2.6rem;font-weight:800;line-height:1;color:var(--c)}
+.card b{display:block;font-weight:600;margin-top:8px;font-size:.98rem}
+.card small{color:var(--muted);font-size:.78rem}
+.card:hover,.card:focus-visible,.card.on{border-color:var(--c);transform:translateY(-4px);box-shadow:0 0 0 1px var(--c),0 10px 34px -6px color-mix(in srgb,var(--c) calc(var(--glow)*100%),transparent)}
+.card:hover::after,.card:focus-visible::after,.card.on::after{opacity:calc(var(--glow)*.55)}
+.card>*{position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+#accs{--c:#7c5cff;margin-top:26px;min-height:60px}
+#accs h2{font-size:1.25rem;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#accs h2 .num{color:var(--c);font-weight:800;font-size:1.7rem}
+#accs h2 small{color:var(--muted);font-weight:400;font-size:.85rem}
+.hint{color:var(--muted);border:1px dashed var(--border);border-radius:16px;padding:18px;text-align:center}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.acc{font:inherit;color:inherit;text-align:start;display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-inline-start:4px solid var(--c);border-radius:14px;padding:11px 14px;cursor:pointer;transition:background .2s,transform .2s}
+.acc:hover{background:color-mix(in srgb,var(--c) 10%,var(--surface));transform:translateX(-3px)}
+.acc b{color:var(--c);font-size:1.15rem;min-width:2ch}
+.acc span{display:block;font-weight:600}
+.acc small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;direction:ltr;text-align:start}
+.sheet{--c:#7c5cff;position:fixed;z-index:20;top:0;bottom:0;inset-inline-end:0;width:min(430px,100%);background:var(--surface);border-inline-start:1px solid var(--border);padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;box-shadow:0 0 60px -10px color-mix(in srgb,var(--c) 60%,transparent)}
+.sheet.open{transform:none;visibility:visible}
+.x{position:absolute;inset-block-start:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:12px;font:inherit;background:none;border:1px solid var(--border);color:var(--text);border-radius:99px;padding:2px 12px;cursor:pointer}
+.code{display:inline-block;font-weight:800;font-size:1.9rem;color:var(--c);margin-top:26px}
+.sheet h3{margin:0;font-size:1.35rem}
+.fr{direction:ltr;text-align:start;color:var(--muted);font-size:.85rem;margin-bottom:14px}
+.sheet h4{margin:18px 0 4px;font-size:.95rem;color:var(--muted);font-weight:600}
+.sheet p{margin:0}
+.bal{display:inline-block;padding:2px 14px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid var(--c);font-weight:600}
+.rep{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.rep div{border:1px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center;font-size:.8rem;color:var(--muted);line-height:1.4}
+.rep .hit{border-color:var(--c);color:var(--text);font-weight:600;background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:0 0 18px -2px var(--c)}
+@media (max-width:720px){
+.sheet{top:auto;inset-inline:0;width:100%;max-height:80vh;border-radius:22px 22px 0 0;border-inline-start:0;border-top:1px solid var(--border);transform:translateY(105%)}
+.sheet.open{transform:none}
+.list{grid-template-columns:1fr}
+}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.tabs button,.chip{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:5px 16px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.tabs button.on,.chip:hover{border-color:var(--c,#7c5cff);box-shadow:0 0 14px -3px var(--c,#7c5cff)}
+.tabs .sep{color:var(--muted);font-size:.85rem;margin-inline:6px}
+.view[hidden]{display:none}
+#q{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 16px;margin-bottom:12px}
+#res{margin-bottom:18px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:1fr 90px 120px auto;gap:8px;margin-bottom:8px}
+.row select,.row input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px 8px;min-width:0}
+.why{color:var(--muted);font-size:.85rem;margin:-2px 0 10px}
+.tot{border-radius:12px;padding:8px 14px;margin:10px 0;border:1px solid var(--border);font-weight:600}
+.tot.ok{border-color:#10b981;color:#10b981}.tot.bad{border-color:#ef4444;color:#ef4444}
+.fs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fs3>div{border:1px solid var(--border);border-radius:14px;padding:12px}
+.fs3 h4{margin:0 0 6px}
+.fs3 p{display:flex;justify-content:space-between;gap:8px;margin:2px 0;font-size:.9rem}
+.opt{display:block;width:100%;text-align:start;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:8px;cursor:pointer}
+.opt.right{border-color:#10b981}.opt.wrong{border-color:#ef4444}
+@media (max-width:720px){.row{grid-template-columns:1fr 1fr}.row select:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.scroll{overflow-x:auto;margin:12px 0}
+.stmt{width:100%;border-collapse:collapse;font-size:.9rem;border:1px solid var(--border);border-radius:12px}
+.stmt caption{caption-side:top;text-align:start;font-weight:800;padding:6px 2px}
+.stmt small{display:block;color:var(--muted);font-weight:400}
+.stmt caption small{display:inline;margin-inline-start:8px}
+.stmt th{text-align:end;color:var(--muted);font-weight:600;padding:6px 10px;border-bottom:2px solid var(--border)}
+.stmt th:first-child{text-align:start}
+.stmt td{padding:4px 10px;border-bottom:1px solid var(--border)}
+.stmt td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stmt .k-header td:first-child{font-weight:700}
+.stmt .k-sum,.stmt .k-calc{font-weight:700;background:color-mix(in srgb,var(--surface) 80%,var(--border))}
+.stmt .lv1 td:first-child{padding-inline-start:24px}.stmt .lv2 td:first-child{padding-inline-start:40px}
+.stmt .na td:first-child{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>دليل المدونة المحاسبية SCF</h1>
+<p class="sub">مرّر المؤشر على صنف أو اضغط عليه لتظهر حساباته، ثم اضغط على حساب لتقرأ وظيفته ومكانه في الكشوف المالية.</p>
+<span class="note">مدونة SCF (طبعة 2010) بأسمائها العربية والفرنسية. الشروح والأرصدة الطبيعية لبعض الحسابات فقط، وكلها مسودة تحتاج مراجعة محاسب قبل النشر</span>
+<nav class="tabs" id="tabs"><button class="on" data-v="coa">دليل الحسابات</button><span class="sep">التطبيق والتعلم:</span><button data-v="je">محاكي القيود</button><button data-v="fs">منشئ القوائم</button><button data-v="lm">وضع التعلم</button></nav>
+<div class="view" id="v-coa"><input id="q" type="search" placeholder="ابحث برقم الحساب أو اسمه (عربي أو فرنسي)" aria-label="بحث في الحسابات"><div id="res" class="list"></div>
+<div class="grid" id="grid"></div>
+<section id="accs"><div class="hint">اختر صنفاً من الأعلى</div></section></div>
+<section class="view" id="v-je" hidden><h2>محاكي القيود</h2><p class="sub">اختر عملية جاهزة أو ابدأ قيداً حراً، ثم عدّل الحسابات والمبالغ وراقب التوازن. المحاكي تعليمي ولا يُرحّل إلى دفاتر فعلية.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div></section>
+<section class="view" id="v-fs" hidden><h2>منشئ القوائم المالية</h2><p class="sub">عدّل أرصدة ميزان المراجعة أو أضف حسابات. الحسابات التي لا يمكن تصنيفها بالرقم وحده تظهر كاستثناءات ولا تُخمَّن. الناتج مسودة تعليمية غير معتمدة مهنياً.</p><div class="chips"><button class="chip" id="fsLoad">تحميل حالة تدريبية</button><button class="chip" id="fsAdd">إضافة حساب</button></div><div id="fsBox" class="panel"></div></section>
+<section class="view" id="v-lm" hidden><h2>وضع التعلم</h2><p class="sub">خمسة أسئلة قصيرة مع تلميح وتفسير بعد كل إجابة.</p><div id="lmBox" class="panel"></div></section>
+</main>
+<aside class="sheet" id="sheet" aria-live="polite"></aside>
+<script type="module">
+import {buildStatements} from '/static/statements.js';
+const content=await fetch('/api/content').then(r=>r.ok?r.json():null).catch(()=>null);
+if(!content){document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="hint">تعذّر تحميل المحتوى من الخادم.</p>');throw new Error('content unavailable')}
+const {C,OPS,TB,Q,ST}=content;
+const $=s=>document.querySelector(s),grid=$('#grid'),accs=$('#accs'),sheet=$('#sheet');
+const canHover=matchMedia('(hover:hover)').matches;
+let pin=false;
+grid.innerHTML=C.map((k,i)=>`<button class="card" style="--c:${k.c}" data-i="${i}"><span class="n">${k.n}</span><b>${k.ar}</b><small>${k.fr}</small></button>`).join('');
+function showClass(i){
+  document.querySelectorAll('.card').forEach((b,j)=>b.classList.toggle('on',j===i));
+  const k=C[i];accs.style.setProperty('--c',k.c);
+  accs.innerHTML=`<h2><span class="num">${k.n}</span>${k.ar}<small>${k.fr}</small></h2><div class="list">`+
+  k.a.map((a,j)=>{if(a[7])return'';const n=k.a.filter(x=>x[7]===a[0]).length;return`<button class="acc" data-i="${i}" data-j="${j}"><b>${a[0]}</b><span>${a[1]}<small>${a[2]}${n?` · ${n} حساباً فرعياً`:''}</small></span></button>`}).join('')+'</div>';
+}
+grid.addEventListener('mouseover',e=>{const b=e.target.closest('.card');if(b&&canHover&&!pin)showClass(+b.dataset.i)});
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b){pin=true;showClass(+b.dataset.i)}});
+const where=code=>{const out=[],T={bilan_actif:['a','الميزانية (الأصول)'],bilan_passif:['p','الميزانية (الخصوم)'],tcr:['r','جدول حسابات النتائج']};
+ for(const[kind,[t,title]]of Object.entries(T))for(const L of ST[kind].lines)for(const[role,rs]of[['brut',L.rules],['amort',L.amort]])for(const r of rs||[])if(code.startsWith(r.a)&&!(r.x||[]).some(x=>code.startsWith(x)))out.push({t,title,line:L.ar,role,split:r.split?r.n:null});
+ return out};
+function openAcc(i,j){
+  const k=C[i],a=k.a[j],w=where(a[0]),types=new Set(w.map(x=>x.t)),box=(t,l)=>`<div class="${types.has(t)?'hit':''}">${l}</div>`;
+  const par=a[7]?k.a.find(x=>x[0]===a[7]):null,kids=k.a.map((x,jj)=>[x,jj]).filter(([x])=>x[7]===a[0]);
+  const ga=ST.group_accounts||{},gk=Object.keys(ga).filter(x=>a[0].startsWith(x)).sort((p,q)=>q.length-p.length)[0];
+  const place=w.length?w.map(x=>`<p style="margin:4px 0">${x.title} ← ${x.line}${x.role==='amort'?' (يُخصم)':''}${x.split?` (عند الرصيد ${x.split==='d'?'المدين':'الدائن'})`:''}</p>`).join(''):`<p style="margin-top:8px">${gk?ga[gk]:kids.length?'حساب رئيسي: يُحدَّد بند القوائم بحسب حسابه الفرعي':'لا بند له في الشكل المعتمد هنا، فيظهر كحساب غير مصنَّف'}</p>`;
+  sheet.style.setProperty('--c',k.c);
+  sheet.innerHTML=`<button class="x" id="close">إغلاق</button><div class="fr" style="margin:34px 0 0;direction:rtl">الرئيسية ← الصنف ${k.n}${par?' ← '+par[0]:''} ← ${a[0]}</div><span class="code" style="margin-top:0">${a[0]}</span><h3>${a[1]}</h3><div class="fr">${a[2]}</div>
+  <h4>وظيفة الحساب</h4><p>${a[3]||'لا شرح تفصيلي لهذا الحساب بعد. الاسم مأخوذ من مدونة SCF.'}</p>
+  <h4>الرصيد الطبيعي</h4><p><span class="bal">${a[4]}</span></p>
+  <h4>مكانه في الكشوف المالية</h4><div class="rep">${box('a','الميزانية<br>الأصول')}${box('p','الميزانية<br>الخصوم')}${box('r','جدول<br>حسابات النتائج')}</div>${place}`+
+  (kids.length?`<h4>الحسابات الفرعية (${kids.length})</h4><div class="list">${kids.map(([x,jj])=>`<button class="acc" data-i="${i}" data-j="${jj}"><b>${x[0]}</b><span>${x[1]}<small>${x[2]}</small></span></button>`).join('')}</div>`:'')+
+  `<h4>حالة المحتوى</h4><p><span class="bal">مسودة: لم تُراجَع بعد</span></p>`;
+  sheet.classList.add('open');$('#close').focus();
+}
+accs.addEventListener('click',e=>{const b=e.target.closest('.acc');if(b)openAcc(+b.dataset.i,+b.dataset.j)});
+const close=()=>sheet.classList.remove('open');
+sheet.addEventListener('click',e=>{if(e.target.id==='close')close();const b=e.target.closest('.acc');if(b)openAcc(+b.dataset.i,+b.dataset.j)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const ALL=C.flatMap((k,i)=>k.a.map((a,j)=>({i,j,a})));
+const nz=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),r2=n=>Math.round(n*100)/100,X=c=>ALL.find(x=>x.a[0]===c);
+const opt=s=>C.map(k=>`<optgroup label="الصنف ${k.n} — ${k.ar}">`+k.a.map(a=>`<option value="${a[0]}"${a[0]===s?' selected':''}>${a[0]} — ${a[1]}</option>`).join('')+'</optgroup>').join('');
+const set=(r,v)=>{r.length=0;r.push(...v.map(([c,s,v])=>({c,s,v})))};
+const rowH=(l,n)=>`<div class="row"><select data-n="${n}" data-f="c" aria-label="الحساب">${opt(l.c)}</select><select data-n="${n}" data-f="s" aria-label="الجهة"><option value="d"${l.s==='d'?' selected':''}>مدين</option><option value="c"${l.s==='c'?' selected':''}>دائن</option></select><input type="number" min="0" step="0.01" value="${l.v}" data-n="${n}" data-f="v" aria-label="المبلغ"><button class="chip" data-del="${n}">حذف</button></div>`;
+const keep=(box,fn)=>{const a=document.activeElement,s=a&&box.contains(a)?(a.id?'#'+a.id:a.dataset.f?`[data-n="${a.dataset.n}"][data-f="${a.dataset.f}"]`:a.dataset.del!=null?`[data-del="${a.dataset.del}"]`:null):null;fn();if(s){const e=box.querySelector(s);if(e)e.focus()}};
+const bind=(box,r,fn)=>{box.addEventListener('change',e=>{const t=e.target,n=t.dataset.n;if(n==null)return;r[n][t.dataset.f]=t.dataset.f==='v'?r2(Math.max(0,+t.value||0)):t.value;setTimeout(()=>keep(box,fn),0)});box.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){r.splice(+b.dataset.del,1);keep(box,fn)}})};
+/* tabs + search */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);close()});
+const q=$('#q'),res=$('#res');
+q.addEventListener('input',()=>{const t=nz(q.value.trim());if(!t){res.innerHTML='';return}const r=ALL.filter(x=>nz(x.a[0]+' '+x.a[1]+' '+x.a[2]).includes(t)).slice(0,12);res.innerHTML=r.length?r.map(x=>`<button class="acc" style="--c:${C[x.i].c}" data-i="${x.i}" data-j="${x.j}"><b>${x.a[0]}</b><span>${x.a[1]}<small>${x.a[2]}</small></span></button>`).join(''):'<div class="hint">لا توجد نتائج. جرّب رقماً أو جزءاً من الاسم.</div>'});
+res.addEventListener('click',e=>{const b=e.target.closest('.acc');if(!b)return;pin=true;showClass(+b.dataset.i);openAcc(+b.dataset.i,+b.dataset.j)});
+/* journal simulator */
+const lines=[];let cur=-1;
+const eff=l=>{const a=X(l.c).a;return l.s===(a[4]==='مدين'?'d':'c')?'يزيد':'ينقص'};
+const why=l=>{const a=X(l.c).a;return a[4]==='غير محدد'?`${a[1]}: رصيده الطبيعي غير محدد في هذه المسودة.`:a[4].length>4?`${a[1]}: رصيده الطبيعي «${a[4]}»، لذا يُحدَّد الأثر بحسب الحالة.`:`${a[1]}: رصيده الطبيعي ${a[4]}، فتسجيل المبلغ في ${l.s==='d'?'المدين':'الدائن'} ${eff(l)} رصيده.`};
+function rJE(){
+ const S=s=>r2(lines.filter(l=>l.s===s).reduce((t,l)=>t+l.v,0)),D=S('d'),K=S('c'),ok=D===K&&D>0,sol=cur>=0?OPS[cur][2]:null,key=a=>{const m={};a.forEach(l=>{const[c,s,v]=Array.isArray(l)?l:[l.c,l.s,l.v],k=c+'|'+s;m[k]=(m[k]||0)+Math.round(v*100)});return JSON.stringify(Object.entries(m).filter(e=>e[1]>0).sort())},same=sol&&key(lines)===key(sol);
+ $('#jeBox').innerHTML=(cur>=0?`<p><b>العملية:</b> ${OPS[cur][1]}</p>`:'<p>قيد حر: اختر الحسابات والمبالغ التي تريدها.</p>')+lines.map((l,n)=>rowH(l,n)+`<div class="why">${why(l)}</div>`).join('')+`<div class="chips"><button class="chip" id="jeAdd">إضافة سطر</button>${sol?'<button class="chip" id="jeSol">اعرض الحل النموذجي</button>':''}<button class="chip" id="jeRst">إعادة ضبط</button></div><div class="tot ${ok?'ok':'bad'}">مدين ${fmt(D)} دج — دائن ${fmt(K)} دج — ${ok?'القيد متوازن':'غير متوازن، الفرق '+fmt(Math.abs(D-K))}</div>`+(ok&&sol?`<div class="tot ${same?'ok':'bad'}">${same?'مطابق للحل النموذجي':'متوازن لكنه يختلف عن الحل النموذجي: راجع اختيار الحسابات'}</div>`:'')+'<p class="why">التوازن شرط لازم وليس دليلاً كافياً على صحة المعالجة.</p>';
+}
+const blank=()=>set(lines,[['41','d',0],['70','c',0]]);
+$('#ops').innerHTML=OPS.map((o,n)=>`<button class="chip" data-n="${n}">${o[0]}</button>`).join('')+'<button class="chip" data-n="-1">قيد حر</button>';
+$('#ops').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;cur=+b.dataset.n;blank();rJE()});
+$('#jeBox').addEventListener('click',e=>{const i=e.target.id;if(i==='jeAdd')lines.push({c:'41',s:'d',v:0});else if(i==='jeSol')set(lines,OPS[cur][2]);else if(i==='jeRst')blank();else return;keep($('#jeBox'),rJE)});
+bind($('#jeBox'),lines,rJE);blank();rJE();
+/* financial statements builder */
+const fsr=[];
+function rFS(){
+ const R=buildStatements(ST,fsr),f=c=>!c?'—':c<0?'('+fmt(-c/100)+')':fmt(c/100);
+ const tbl=(L,res)=>`<div class="scroll"><table class="stmt"><caption>${L.title_fr}<small>${L.title_ar}</small></caption><thead><tr><th>Libellé · البند</th>${L.cols.length>1?'<th>Brut</th><th>Amort./Prov.</th><th>Net</th>':'<th>N</th>'}</tr></thead><tbody>`+res.rows.map(r=>`<tr class="k-${r.kind} lv${r.lvl}${r.kind==='item'&&!r.covered?' na':''}"><td>${r.fr}<small>${r.ar}</small></td>`+(r.kind==='header'?`<td colspan="${L.cols.length}"></td>`:L.cols.map(c=>`<td class="n">${f(r[c])}</td>`).join(''))+'</tr>').join('')+'</tbody></table></div>';
+ const msgs=[];
+ if(!R.checks.tbBalanced)msgs.push(`ميزان المراجعة غير متوازن، الفرق ${fmt(Math.abs(R.totals.D-R.totals.K)/100)}`);
+ else if(!R.checks.bilanBalanced)msgs.push(`الأصول لا تساوي الخصوم، الفرق ${fmt(Math.abs(R.assets-R.liabilities)/100)}`);
+ if(R.unmapped.length)msgs.push('مسودة غير مكتملة: توجد حسابات بلا بند');
+ const ok=!msgs.length;
+ $('#fsBox').innerHTML=fsr.map(rowH).join('')+`<div class="tot ${R.checks.tbBalanced?'ok':'bad'}">ميزان المراجعة: مدين ${fmt(R.totals.D/100)} — دائن ${fmt(R.totals.K/100)} ${R.checks.tbBalanced?'(متوازن)':'(غير متوازن)'}</div>`+tbl(ST.bilan_actif,R.actif)+tbl(ST.bilan_passif,R.passif)+tbl(ST.tcr,R.tcr)+`<div class="tot ${ok?'ok':'bad'}">${ok?'الأصول = الخصوم، والنتيجة الصافية '+fmt(R.result/100):msgs.join(' · ')}</div>`+(R.unmapped.length?`<p class="why">${R.unmapped.map(u=>'<b>'+u.code+'</b>: '+u.reason).join('<br>')}</p>`:'')+(R.warnings.length?`<p class="why">تنبيه: ${R.warnings.map(w=>w.code+' ('+w.reason+')').join('، ')}</p>`:'')+`<p class="why">البنود الباهتة لا حسابات لها في المدونة الحالية فتظهر فارغة. الأعباء تُعرض بإشارة سالبة (اصطلاح عرض). الشكل مأخوذ من ملحقات قرار 26 جويلية 2008 كما نُقلت في مرجع جامعي، ولم يُطابَق بعد مع نص الجريدة الرسمية. التسميات العربية ترجمة غير رسمية. لا يوجد عمود N-1 ولا جدول التدفقات النقدية ولا جدول تغير الأموال الخاصة. مسودة تعليمية غير معتمدة مهنياً.</p>`;
+}
+$('#fsLoad').onclick=()=>{set(fsr,TB);rFS()};$('#fsAdd').onclick=()=>{fsr.push({c:'51',s:'d',v:0});rFS()};
+bind($('#fsBox'),fsr,rFS);set(fsr,TB);rFS();
+/* learning mode */
+let qi=0,sc=0,ans=-1;
+function rLM(){const b=$('#lmBox');if(qi>=Q.length){fetch('/api/attempts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score:sc,total:Q.length})}).catch(()=>{});b.innerHTML=`<h3>النتيجة: ${sc} من ${Q.length}</h3><p>${sc===Q.length?'أحسنت.':'راجع بطاقات الحسابات المرتبطة بالأسئلة التي أخطأت فيها، ثم أعد المحاولة.'}</p><button class="chip" id="lmRs">أعد المحاولة</button>`;return}
+ const z=Q[qi];b.innerHTML=`<p class="why">السؤال ${qi+1} من ${Q.length} · أسئلة مسودة غير معتمدة</p><h3>${z[0]}</h3>`+z[1].map((o,k)=>`<button class="opt${ans<0?'':k===z[2]?' right':k===ans?' wrong':''}" data-k="${k}"${ans<0?'':' disabled'}>${o}${ans>=0&&k===z[2]?' ✓':''}</button>`).join('')+(ans<0?'<button class="chip" id="lmHint">تلميح</button><p class="why" id="hint"></p>':`<div class="tot ${ans===z[2]?'ok':'bad'}">${ans===z[2]?'إجابة صحيحة':'إجابة خاطئة'}: ${z[4]}</div><button class="chip" id="lmNext">${qi+1<Q.length?'السؤال التالي':'عرض النتيجة'}</button>`)}
+$('#lmBox').addEventListener('click',e=>{const t=e.target,k=t.closest('[data-k]');if(k&&ans<0){ans=+k.dataset.k;if(ans===Q[qi][2])sc++}else if(t.id==='lmHint'){$('#hint').textContent=Q[qi][3];return}else if(t.id==='lmNext'){qi++;ans=-1}else if(t.id==='lmRs'){qi=0;sc=0;ans=-1}else return;rLM()});
+rLM();
+</script>
+</body>
+</html>
