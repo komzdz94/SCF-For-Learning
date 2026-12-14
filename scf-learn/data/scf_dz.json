@@ -1,0 +1,5135 @@
+{
+  "system": "SCF-DZ",
+  "status": "draft-unreviewed",
+  "classes": [
+    {
+      "id": 1,
+      "name_ar": "حسابات رؤوس الأموال",
+      "name_fr": "Comptes de capitaux",
+      "color": "#f6c56e",
+      "accounts": [
+        {
+          "code": "10",
+          "name_ar": "رأس المال والاحتياطيات",
+          "name_fr": "Capital, réserves et assimilés",
+          "description_ar": "يضم رأس المال والعلاوات والاحتياطيات؛ وهو التمويل الدائم الذي قدّمه الشركاء أو راكمته المؤسسة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "p",
+          "statement_note_ar": "الخصوم: الأموال الخاصة",
+          "parent": ""
+        },
+        {
+          "code": "101",
+          "name_ar": "رأس المال الصادر",
+          "name_fr": "Capital émis ou capital social ou fonds de dotation, ou fonds d'exploitation",
+          "description_ar": "رأس المال الذي قدّمه الشركاء أو المساهمون.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "p",
+          "statement_note_ar": "الخصوم: الأموال الخاصة (رأس المال الصادر)",
+          "parent": "10"
+        },
+        {
+          "code": "103",
+          "name_ar": "العلاوات المرتبطة برأس مال الشركة",
+          "name_fr": "Primes liées au capital social",
+          "description_ar": "علاوات يدفعها الشركاء فوق القيمة الاسمية للأسهم عند إصدارها أو عند الاندماج أو تقديم الحصص.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "10"
+        },
+        {
+          "code": "104",
+          "name_ar": "فارق التقييم",
+          "name_fr": "Ecart d'évaluation",
+          "description_ar": "فرق ناتج عن تقييم عناصر الأصول والخصوم بقيمتها العادلة، مثل الحصص العينية المقدمة عند التأسيس.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "10"
+        },
+        {
+          "code": "105",
+          "name_ar": "فارق إعادة التقييم",
+          "name_fr": "Ecart de réévaluation",
+          "description_ar": "فرق بين القيمة المعاد تقييمها لتثبيت وقيمته المحاسبية الصافية، ويظهر ضمن الأموال الخاصة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "10"
+        },
+        {
+          "code": "106",
+          "name_ar": "الاحتياطيات",
+          "name_fr": "Réserves (légale, statutaire, ordinaire, réglementée)",
+          "description_ar": "أرباح محتجزة داخل المؤسسة (قانونية، نظامية، عادية).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "p",
+          "statement_note_ar": "الخصوم: الأموال الخاصة (علاوات واحتياطات)",
+          "parent": "10"
+        },
+        {
+          "code": "1061",
+          "name_ar": "الاحتياطي القانوني",
+          "name_fr": "Réserve légale",
+          "description_ar": "الجزء الذي تقتطعه الشركة إجبارياً من أرباحها وفق القانون ويبقى ضمن الأموال الخاصة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "106"
+        },
+        {
+          "code": "107",
+          "name_ar": "فارق المعادلة",
+          "name_fr": "Ecart d'équivalence",
+          "description_ar": "فرق ناتج عن تقييم المؤسسات المشاركة بطريقة المعادلة، ويخص القوائم الموحدة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "10"
+        },
+        {
+          "code": "108",
+          "name_ar": "حساب المستغل",
+          "name_fr": "Compte de l'exploitant",
+          "description_ar": "حساب المؤسسة الفردية: يسجّل ما يسحبه صاحبها وما يضعه فيها من أموال.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "10"
+        },
+        {
+          "code": "109",
+          "name_ar": "رأس المال المكتتب (غير المطلوب)",
+          "name_fr": "Capital souscrit non appelé",
+          "description_ar": "الجزء من رأس المال المكتتب الذي لم يطلبه المسيّرون من الشركاء بعد، ويُخصم من رأس المال الصادر.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "10"
+        },
+        {
+          "code": "11",
+          "name_ar": "الترحيل من جديد",
+          "name_fr": "Report à nouveau",
+          "description_ar": "الأرباح أو الخسائر المتبقية من سنوات سابقة بعد التوزيع، وتُرحَّل إلى السنة الجديدة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "110",
+          "name_ar": "النتيجة الصافية المرحّلة",
+          "name_fr": "Report à nouveau (solde créditeur)",
+          "description_ar": "رصيد الأرباح المرحّلة من سنوات سابقة بعد التوزيع.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "11"
+        },
+        {
+          "code": "12",
+          "name_ar": "نتيجة السنة المالية",
+          "name_fr": "Résultat de l'exercice",
+          "description_ar": "يظهر فيه ربح أو خسارة السنة بعد ترصيد حسابات الأعباء والمنتوجات.",
+          "normal_balance_ar": "دائن عند الربح، مدين عند الخسارة",
+          "statement_flag": "pr",
+          "statement_note_ar": "الخصوم: الأموال الخاصة، وجدول النتائج: النتيجة الصافية",
+          "parent": ""
+        },
+        {
+          "code": "13",
+          "name_ar": "المنتوجات والأعباء المؤجلة – خارج دورة الاستغلال",
+          "name_fr": "Produit et charges différés – hors cycle d'exploitation",
+          "description_ar": "مجموعة المنتوجات والأعباء المؤجلة، أي التي تخص سنوات قادمة أو تقع خارج دورة الاستغلال.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "131",
+          "name_ar": "إعانات التجهيز",
+          "name_fr": "Subventions d'équipement",
+          "description_ar": "إعانات تحصل عليها المؤسسة لشراء تجهيزات، وتُحوَّل تدريجياً إلى النتيجة بقدر اهتلاك التجهيز الممول.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "13"
+        },
+        {
+          "code": "132",
+          "name_ar": "إعانات أخرى للإستثمار",
+          "name_fr": "Autres subventions d'investissements",
+          "description_ar": "إعانات استثمار أخرى غير إعانات التجهيز، وتُحوَّل إلى النتيجة على مدى حياة الأصل الممول.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "13"
+        },
+        {
+          "code": "133",
+          "name_ar": "الضرائب المؤجلة على الأصول",
+          "name_fr": "Impôts différés actif",
+          "description_ar": "ضريبة ستسترجعها المؤسسة مستقبلاً بسبب فروق مؤقتة بين القيمة المحاسبية والجبائية (ضرائب مؤجلة أصل).",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "13"
+        },
+        {
+          "code": "134",
+          "name_ar": "الضرائب المؤجلة على الخصوم",
+          "name_fr": "Impôts différés passif",
+          "description_ar": "ضريبة ستدفعها المؤسسة مستقبلاً بسبب فروق مؤقتة بين المحاسبة والجباية (ضرائب مؤجلة خصم).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "13"
+        },
+        {
+          "code": "138",
+          "name_ar": "منتوجات وأعباء مؤجلة أخرى",
+          "name_fr": "Autres produits et charges différés",
+          "description_ar": "منتوجات أو أعباء مؤجلة أخرى لا تدخل في الحسابات السابقة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "13"
+        },
+        {
+          "code": "15",
+          "name_ar": "المؤونات للأعباء – الخصوم غير الجارية",
+          "name_fr": "Provisions pour charges – passifs non courants",
+          "description_ar": "مؤونات لأعباء مؤكدة الوقوع لكن مبلغها أو موعدها غير محدد، وتتجاوز مدتها سنة (خصوم غير جارية).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "153",
+          "name_ar": "المؤونات للمعاشات والإلتزامات المماثلة",
+          "name_fr": "Provisions pour pensions et obligations similaires",
+          "description_ar": "مؤونة لمواجهة التزامات المعاشات والتقاعد وما يماثلها لفائدة المستخدمين.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "15"
+        },
+        {
+          "code": "155",
+          "name_ar": "المؤونات للضرائب",
+          "name_fr": "Provisions pour impôts",
+          "description_ar": "مؤونة لمواجهة ضرائب محتملة لم يتحدد مبلغها النهائي، كنزاع جبائي قائم.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "15"
+        },
+        {
+          "code": "156",
+          "name_ar": "المؤونات لتجديد التثبيتات (الإمتياز)",
+          "name_fr": "Provisions pour renouvellement des immobilisations (concession)",
+          "description_ar": "مؤونة تُكوَّن لتجديد التثبيتات الممنوحة بعقد امتياز عند انتهاء مدتها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "15"
+        },
+        {
+          "code": "158",
+          "name_ar": "المؤونات الأخرى للأعباء – الخصوم غير الجارية",
+          "name_fr": "Autres provisions pour charges passifs non courants",
+          "description_ar": "مؤونات أخرى للأعباء غير الجارية لا تدخل في الحسابات السابقة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "15"
+        },
+        {
+          "code": "16",
+          "name_ar": "قروض وديون مماثلة",
+          "name_fr": "Emprunts et dettes assimilées",
+          "description_ar": "قروض بنكية وديون مماثلة تتجاوز مدتها سنة؛ تزيد عند الاقتراض وتنقص عند التسديد.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "p",
+          "statement_note_ar": "الخصوم: الخصوم غير الجارية",
+          "parent": ""
+        },
+        {
+          "code": "161",
+          "name_ar": "السندات التساهمية",
+          "name_fr": "Titres participatifs",
+          "description_ar": "سندات تساهمية تصدرها المؤسسة وتمنح حاملها عائداً مرتبطاً بنتائجها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "16"
+        },
+        {
+          "code": "162",
+          "name_ar": "الإقتراضات السندية القابلة للتحويل",
+          "name_fr": "Emprunts obligataires convertibles",
+          "description_ar": "قروض تُصدر بسندات يحق لحاملها تحويلها إلى أسهم.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "16"
+        },
+        {
+          "code": "163",
+          "name_ar": "الإقتراضات السندية الأخرى",
+          "name_fr": "Autres emprunts obligataires",
+          "description_ar": "قروض تُصدر بسندات عادية غير قابلة للتحويل.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "16"
+        },
+        {
+          "code": "164",
+          "name_ar": "الإقتراضات لدى مؤسسات القرض",
+          "name_fr": "Emprunts auprès des établissements de crédit",
+          "description_ar": "قروض متوسطة وطويلة الأجل لدى البنوك ومؤسسات القرض.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "16"
+        },
+        {
+          "code": "165",
+          "name_ar": "الودائع والكفالات المقبوضة",
+          "name_fr": "Dépôts et cautionnements reçus",
+          "description_ar": "ودائع وكفالات تتلقاها المؤسسة من الغير كضمان وتلتزم بردّها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "16"
+        },
+        {
+          "code": "167",
+          "name_ar": "الديون المترتبة على عقد الإيجار – التمويل",
+          "name_fr": "Dettes sur contrat de location–financement",
+          "description_ar": "ديون ناتجة عن عقود الإيجار التمويلي تمثل قيمة الأصل المؤجَّر المتبقية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "16"
+        },
+        {
+          "code": "168",
+          "name_ar": "إقتراضات أخرى وديون مماثلة",
+          "name_fr": "Autres emprunts et dettes assimilées",
+          "description_ar": "اقتراضات وديون مماثلة أخرى لا تدخل في الحسابات السابقة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "16"
+        },
+        {
+          "code": "169",
+          "name_ar": "علاوات تسديد السندات",
+          "name_fr": "Primes de remboursement des obligations",
+          "description_ar": "فرق بين قيمة تسديد السندات وقيمة إصدارها، يُهتلك على مدة القرض.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "16"
+        },
+        {
+          "code": "17",
+          "name_ar": "الديون المرتبطة بالمساهمات",
+          "name_fr": "Dettes rattachées de participations",
+          "description_ar": "ديون المؤسسة تجاه مؤسسات تربطها بها مساهمات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "171",
+          "name_ar": "الديون المرتبطة بمساهمات المجمع",
+          "name_fr": "Dettes rattachées à des participations groupe",
+          "description_ar": "ديون تجاه مؤسسات تنتمي إلى المجمع نفسه بسبب مساهمات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "17"
+        },
+        {
+          "code": "172",
+          "name_ar": "الديون المرتبطة بمساهمات خارج المجمع",
+          "name_fr": "Dettes rattachées à des participations hors groupe",
+          "description_ar": "ديون تجاه مؤسسات مساهَم فيها من خارج المجمع.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "17"
+        },
+        {
+          "code": "173",
+          "name_ar": "الديون المرتبطة بشركات في شكل مساهمة",
+          "name_fr": "Dettes rattachées à des sociétés en participation",
+          "description_ar": "ديون تجاه شركات في شكل مساهمة (محاصة).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "17"
+        },
+        {
+          "code": "178",
+          "name_ar": "الديون الأخرى المرتبطة بمساهمات",
+          "name_fr": "Autres dettes rattachées à des participations",
+          "description_ar": "ديون أخرى مرتبطة بمساهمات لا تدخل في الحسابات السابقة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "17"
+        },
+        {
+          "code": "18",
+          "name_ar": "حسابات الإرتباط الخاصة بالمؤسسات والشركات في شكل مساهمة",
+          "name_fr": "Comptes de liaison des établissements et sociétés en participation",
+          "description_ar": "حسابات ربط بين المؤسسة وفروعها أو الشركات في شكل مساهمة، ولا تظهر عند التجميع.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "181",
+          "name_ar": "حسابات الإرتباط بين مؤسسات",
+          "name_fr": "Comptes de liaison entre établissements",
+          "description_ar": "حسابات ربط بين المؤسسات (فروع الكيان الواحد).",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "18"
+        },
+        {
+          "code": "188",
+          "name_ar": "حسابات الإرتباط بين شركات في شكل مساهمة",
+          "name_fr": "Comptes de liaison entre sociétés en participation",
+          "description_ar": "حسابات ربط بين الشركات في شكل مساهمة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "18"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name_ar": "حسابات التثبيتات",
+      "name_fr": "Immobilisations",
+      "color": "#65e8d6",
+      "accounts": [
+        {
+          "code": "20",
+          "name_ar": "التثبيتات المعنوية",
+          "name_fr": "Immobilisations incorporelles",
+          "description_ar": "أصول غير ملموسة تدوم أكثر من سنة كالبرمجيات والعلامات والأصل التجاري.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول غير الجارية",
+          "parent": ""
+        },
+        {
+          "code": "203",
+          "name_ar": "مصاريف التنمية القابلة للتثبيت",
+          "name_fr": "Frais de développement immobilisables",
+          "description_ar": "مصاريف تنمية استوفت شروط الرسملة فتُسجَّل كتثبيت معنوي.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "20"
+        },
+        {
+          "code": "204",
+          "name_ar": "برمجيات المعلوماتية وما شابهها",
+          "name_fr": "Logiciels informatiques et assimilés",
+          "description_ar": "برامج المعلوماتية التي تقتنيها المؤسسة أو تنتجها وتستعملها لأكثر من سنة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "20"
+        },
+        {
+          "code": "205",
+          "name_ar": "الإمتيازات والحقوق المماثلة والبراءات والرخص والعلامات",
+          "name_fr": "Concessions et droits similaires, brevets, licences, marques",
+          "description_ar": "امتيازات وبراءات اختراع ورخص وعلامات تجارية وحقوق مماثلة مقتناة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "20"
+        },
+        {
+          "code": "207",
+          "name_ar": "فارق الشراء",
+          "name_fr": "Ecart d'acquisition",
+          "description_ar": "فرق شراء (شهرة): زيادة تكلفة اقتناء مؤسسة على حصة الأصول والخصوم المحددة فيها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "20"
+        },
+        {
+          "code": "208",
+          "name_ar": "التثبيتات المعنوية الأخرى",
+          "name_fr": "Autres immobilisations incorporelles",
+          "description_ar": "تثبيتات معنوية أخرى لا تدخل في الحسابات السابقة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "20"
+        },
+        {
+          "code": "21",
+          "name_ar": "التثبيتات العينية",
+          "name_fr": "Immobilisations corporelles",
+          "description_ar": "أصول ملموسة تستعملها المؤسسة أكثر من سنة كالمباني والآلات ومعدات النقل.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول غير الجارية",
+          "parent": ""
+        },
+        {
+          "code": "211",
+          "name_ar": "الأراضي",
+          "name_fr": "Terrains",
+          "description_ar": "الأراضي التي تملكها المؤسسة، ولا تُهتلك عادة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "21"
+        },
+        {
+          "code": "212",
+          "name_ar": "عمليات ترتيب وتهيئة الأراضي",
+          "name_fr": "Agencements et aménagements de terrain",
+          "description_ar": "أشغال ترتيب وتهيئة الأراضي، كالتسوية والردم وشق الطرق داخلها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "21"
+        },
+        {
+          "code": "213",
+          "name_ar": "البناءات",
+          "name_fr": "Constructions",
+          "description_ar": "المباني والبنايات التي تملكها المؤسسة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "21"
+        },
+        {
+          "code": "215",
+          "name_ar": "المنشآت التقنية، المعدات والأدوات الصناعية",
+          "name_fr": "Installations techniques matériel et outillage industriels",
+          "description_ar": "منشآت تقنية ومعدات وأدوات صناعية تُستعمل في الإنتاج.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "21"
+        },
+        {
+          "code": "218",
+          "name_ar": "التثبيتات العينية الأخرى",
+          "name_fr": "Autres immobilisations corporelles",
+          "description_ar": "تثبيتات عينية أخرى كوسائل النقل والأثاث ومعدات المكتب.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "21"
+        },
+        {
+          "code": "22",
+          "name_ar": "التثبيتات في شكل امتياز",
+          "name_fr": "Immobilisations en concession",
+          "description_ar": "تثبيتات عينية تمنحها جهة عمومية للمؤسسة لاستغلالها بعقد امتياز، وتعود للجهة المانحة عند انتهائه.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "221",
+          "name_ar": "الأراضي الممنوح إمتيازها",
+          "name_fr": "Terrains en concession",
+          "description_ar": "أراضٍ ممنوحة للمؤسسة بعقد امتياز.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "22"
+        },
+        {
+          "code": "222",
+          "name_ar": "عمليات ترتيب وتهيئة الأراضي الممنوح إمتيازها",
+          "name_fr": "Agencements et aménagements de terrain en concession",
+          "description_ar": "أشغال ترتيب وتهيئة أراضٍ ممنوحة بعقد امتياز.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "22"
+        },
+        {
+          "code": "223",
+          "name_ar": "البناءات الممنوح إمتيازها",
+          "name_fr": "Constructions en concession",
+          "description_ar": "بنايات ممنوحة للمؤسسة بعقد امتياز.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "22"
+        },
+        {
+          "code": "225",
+          "name_ar": "المنشآت (التركيبات) التقنية الممنوح إمتيازها",
+          "name_fr": "Installations techniques en concession",
+          "description_ar": "منشآت وتجهيزات تقنية ممنوحة بعقد امتياز.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "22"
+        },
+        {
+          "code": "228",
+          "name_ar": "التثبيتات العينية الأخرى الممنوح إمتيازها",
+          "name_fr": "Autres immobilisations corporelles en concession",
+          "description_ar": "تثبيتات عينية أخرى ممنوحة بعقد امتياز.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "22"
+        },
+        {
+          "code": "229",
+          "name_ar": "حقوق مانح الإمتياز",
+          "name_fr": "Droits du concédant",
+          "description_ar": "مقابل ما تملكه الجهة المانحة في تثبيتات الامتياز (حقوق مانح الامتياز).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "22"
+        },
+        {
+          "code": "23",
+          "name_ar": "التثبيتات الجاري إنجازها",
+          "name_fr": "Immobilisations en cours",
+          "description_ar": "تثبيتات قيد الإنجاز لم تدخل بعد في الاستغلال.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "232",
+          "name_ar": "التثبيتات العينية الجاري إنجازها",
+          "name_fr": "Immobilisations corporelles en cours",
+          "description_ar": "تثبيتات عينية قيد الإنجاز، كمبنى أو تجهيز يُنجز.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "23"
+        },
+        {
+          "code": "237",
+          "name_ar": "التثبيتات المعنوية الجاري إنجازها",
+          "name_fr": "Immobilisations incorporelles en cours",
+          "description_ar": "تثبيتات معنوية قيد الإنجاز.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "23"
+        },
+        {
+          "code": "238",
+          "name_ar": "التسبيقات والحسابات المدفوعة عن طلبات بالتثبيتات",
+          "name_fr": "Avances et acomptes versés sur commandes d'immobilisations",
+          "description_ar": "مبالغ دفعتها المؤسسة مسبقاً للموردين عن طلبات تثبيتات لم تُسلَّم بعد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "23"
+        },
+        {
+          "code": "26",
+          "name_ar": "مساهمات وحسابات دائنة ملحقة بمساهمات",
+          "name_fr": "Participations et créances rattachées à des participations",
+          "description_ar": "مساهمات المؤسسة في رؤوس أموال مؤسسات أخرى والحقوق الدائنة المرتبطة بها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "261",
+          "name_ar": "سندات الفروع المنتسبة",
+          "name_fr": "Titres de filiales",
+          "description_ar": "سندات مساهمة في فروع تسيطر عليها المؤسسة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "26"
+        },
+        {
+          "code": "262",
+          "name_ar": "سندات المساهمة الأخرى",
+          "name_fr": "Autres titres de participation",
+          "description_ar": "سندات مساهمة أخرى غير الفروع.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "26"
+        },
+        {
+          "code": "265",
+          "name_ar": "سندات المساهمة المقوّمة بواسطة المعادلة (المؤسسات المشاركة)",
+          "name_fr": "Titres de participation évalués par équivalence (entreprises associées)",
+          "description_ar": "سندات مساهمة في مؤسسات مشاركة تُقوَّم بطريقة المعادلة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "26"
+        },
+        {
+          "code": "266",
+          "name_ar": "الحسابات الدائنة الملحقة بمساهمات المجمع",
+          "name_fr": "Créances rattachées à des participations groupe",
+          "description_ar": "حقوق دائنة للمؤسسة على مؤسسات في المجمع مرتبطة بمساهمات.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "26"
+        },
+        {
+          "code": "267",
+          "name_ar": "الحسابات الدائنة الملحقة بمساهمات خارج المجمع",
+          "name_fr": "Créances rattachées à des participations hors groupe",
+          "description_ar": "حقوق دائنة على مؤسسات خارج المجمع مرتبطة بمساهمات.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "26"
+        },
+        {
+          "code": "268",
+          "name_ar": "الحسابات الدائنة الملحقة بشركات في حالة مساهمة",
+          "name_fr": "Créances rattachées à des sociétés en participation",
+          "description_ar": "حقوق دائنة على شركات في شكل مساهمة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "26"
+        },
+        {
+          "code": "269",
+          "name_ar": "عمليات الدفع الباقية الواجب القيام بها عن سندات مساهمة غير مسددة",
+          "name_fr": "Versements restant à effectuer sur titres de participation non libérés",
+          "description_ar": "الجزء غير المسدد من سندات مساهمة اكتتبت فيها المؤسسة، ويُخصم من قيمتها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "26"
+        },
+        {
+          "code": "27",
+          "name_ar": "تثبيتات مالية أخرى",
+          "name_fr": "Autres immobilisations financières",
+          "description_ar": "تثبيتات مالية أخرى: سندات وقروض وودائع تحتفظ بها المؤسسة أكثر من سنة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "271",
+          "name_ar": "السندات المثبتة الأخرى غير السندات المثبتة التابعة لنشاط الحافظة",
+          "name_fr": "Titres immobilisés autres que les titres immobilisés de l'activité de portefeuille",
+          "description_ar": "سندات مثبتة أخرى غير سندات نشاط الحافظة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "27"
+        },
+        {
+          "code": "272",
+          "name_ar": "السندات التي تمثل حق الدين الدائن (السندات والقسائم)",
+          "name_fr": "Titres représentatifs de droit de créance (obligations, bons)",
+          "description_ar": "سندات تمثل حق دين (سندات وقسائم) تحتفظ بها المؤسسة أكثر من سنة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "27"
+        },
+        {
+          "code": "273",
+          "name_ar": "السندات المثبتة التابعة لنشاط الحافظة",
+          "name_fr": "Titres immobilisés de l'activité de portefeuille",
+          "description_ar": "سندات مثبتة تابعة لنشاط الحافظة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "27"
+        },
+        {
+          "code": "274",
+          "name_ar": "القروض و الحسابات الدائنة المترتبة على عقد إيجار –التمويل",
+          "name_fr": "Prêts et créances sur contrat de location–financement",
+          "description_ar": "قروض وحقوق دائنة عن عقود الإيجار التمويلي حين تكون المؤسسة مؤجِّرة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "27"
+        },
+        {
+          "code": "275",
+          "name_ar": "الودائع والكفالات المدفوعة",
+          "name_fr": "Dépôts et cautionnements versés",
+          "description_ar": "ودائع وكفالات دفعتها المؤسسة للغير وتسترجعها لاحقاً.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "27"
+        },
+        {
+          "code": "276",
+          "name_ar": "الحسابات الدائنة الأخرى المثبتة",
+          "name_fr": "Autres créances immobilisées",
+          "description_ar": "حقوق دائنة أخرى مثبتة لا تدخل في الحسابات السابقة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "27"
+        },
+        {
+          "code": "279",
+          "name_ar": "ما بقي من عمليات الدفع الواجب القيام به عن السندات المثبتة غير المسددة",
+          "name_fr": "Versements restant à effectuer sur titres immobilisés non libérés",
+          "description_ar": "الجزء غير المسدد من سندات مثبتة اكتتبت فيها المؤسسة، ويُخصم من قيمتها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "27"
+        },
+        {
+          "code": "28",
+          "name_ar": "اهتلاكات التثبيتات",
+          "name_fr": "Amortissement des immobilisations",
+          "description_ar": "مجمّع الأقساط السنوية التي تعبّر عن استهلاك قيمة التثبيتات القابلة للاهتلاك.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: يُخصم من التثبيت للوصول إلى قيمته الصافية",
+          "parent": ""
+        },
+        {
+          "code": "280",
+          "name_ar": "اهتلاكات التثبيتات المعنوية",
+          "name_fr": "Amortissement des immobilisations incorporelles",
+          "description_ar": "يخصم من التثبيتات المعنوية (حساب 20).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: يُخصم من التثبيتات المعنوية",
+          "parent": "28"
+        },
+        {
+          "code": "2803",
+          "name_ar": "إهتلاك مصاريف البحث والتنمية القابلة للتثبيت",
+          "name_fr": "Amortissement des frais de recherche et développement immobilisables",
+          "description_ar": "الاهتلاك المتراكم لـمصاريف البحث والتنمية القابلة للتثبيت؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "280"
+        },
+        {
+          "code": "2804",
+          "name_ar": "إهتلاك برمجيات المعلوماتية وما شابهها",
+          "name_fr": "Amortissement des logiciels informatiques et assimilés",
+          "description_ar": "الاهتلاك المتراكم لـبرمجيات المعلوماتية وما شابهها؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "280"
+        },
+        {
+          "code": "2805",
+          "name_ar": "إهتلاك الإمتيازات والحقوق المماثلة والبراءات، والرخص والعلامات",
+          "name_fr": "Amortissement concessions et droits similaires, brevets, licences, marques",
+          "description_ar": "الاهتلاك المتراكم لـالإمتيازات والحقوق المماثلة والبراءات، والرخص والعلامات؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "280"
+        },
+        {
+          "code": "2807",
+          "name_ar": "إهتلاك فارق الإقتناء (goodwill)",
+          "name_fr": "Amortissement écart d'acquisition (goodwill)",
+          "description_ar": "الاهتلاك المتراكم لـفارق الإقتناء (goodwill)؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "280"
+        },
+        {
+          "code": "2808",
+          "name_ar": "إهتلاك التثبيتات المعنوية الأخرى",
+          "name_fr": "Amortissement autres immobilisations incorporelles",
+          "description_ar": "الاهتلاك المتراكم لـالتثبيتات المعنوية الأخرى؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "280"
+        },
+        {
+          "code": "281",
+          "name_ar": "اهتلاكات التثبيتات العينية",
+          "name_fr": "Amortissement des immobilisations corporelles",
+          "description_ar": "يخصم من التثبيتات العينية (حساب 21).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: يُخصم من التثبيتات العينية",
+          "parent": "28"
+        },
+        {
+          "code": "2812",
+          "name_ar": "إهتلاك أعمال ترتيب وتهيئة الأراضي",
+          "name_fr": "Amortissement agencements et aménagements de terrain",
+          "description_ar": "الاهتلاك المتراكم لـأعمال ترتيب وتهيئة الأراضي؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "281"
+        },
+        {
+          "code": "2813",
+          "name_ar": "إهتلاك البناءات",
+          "name_fr": "Amortissement constructions",
+          "description_ar": "الاهتلاك المتراكم لـالبناءات؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "281"
+        },
+        {
+          "code": "2815",
+          "name_ar": "إهتلاك المنشآت التقنية",
+          "name_fr": "Amortissement installations techniques",
+          "description_ar": "الاهتلاك المتراكم لـالمنشآت التقنية؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "281"
+        },
+        {
+          "code": "2818",
+          "name_ar": "إهتلاك التثبيتات العينية الأخرى",
+          "name_fr": "Amortissement autres immobilisations corporelles",
+          "description_ar": "الاهتلاك المتراكم لـالتثبيتات العينية الأخرى؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "281"
+        },
+        {
+          "code": "282",
+          "name_ar": "إهتلاك التثبيتات الموضوعة موضع إمتياز",
+          "name_fr": "Amortissement des immobilisations mises en concession",
+          "description_ar": "الاهتلاك المتراكم لـالتثبيتات الموضوعة موضع إمتياز؛ يُخصم من قيمة الأصل الخام في الميزانية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "28"
+        },
+        {
+          "code": "29",
+          "name_ar": "خسائر القيمة عن التثبيتات",
+          "name_fr": "Pertes de valeur sur immobilisations",
+          "description_ar": "خسائر القيمة المسجلة عن التثبيتات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "290",
+          "name_ar": "خسائر القيمة عن التثبيتات المعنوية",
+          "name_fr": "Pertes de valeur sur immobilisations incorporelles",
+          "description_ar": "خسائر القيمة المسجلة عن التثبيتات المعنوية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "29"
+        },
+        {
+          "code": "2903",
+          "name_ar": "خسائر القيمة عن مصاريف البحث والتنمية القابلة للتثبيت",
+          "name_fr": "Pertes de valeur sur frais de recherche et développement immobilisables",
+          "description_ar": "خسائر القيمة المسجلة عن مصاريف البحث والتنمية القابلة للتثبيت؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "290"
+        },
+        {
+          "code": "2904",
+          "name_ar": "خسائر القيمة عن برمجيات المعلوماتية وما شابهها",
+          "name_fr": "Pertes de valeur sur logiciels informatiques et assimilés",
+          "description_ar": "خسائر القيمة المسجلة عن برمجيات المعلوماتية وما شابهها؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "290"
+        },
+        {
+          "code": "2905",
+          "name_ar": "خسائر القيمة عن الإمتيازات والحقوق المماثلة والبراءات والرخص والعلامات",
+          "name_fr": "Pertes de valeur sur concessions et droits similaires, brevets, licences, marques",
+          "description_ar": "خسائر القيمة المسجلة عن الإمتيازات والحقوق المماثلة والبراءات والرخص والعلامات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "290"
+        },
+        {
+          "code": "2907",
+          "name_ar": "خسائر القيمة عن فارق الشراء",
+          "name_fr": "Pertes de valeur sur écart d'acquisition",
+          "description_ar": "خسائر القيمة المسجلة عن فارق الشراء؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "290"
+        },
+        {
+          "code": "2908",
+          "name_ar": "خسائر القيمة عن التثبيتات المعنوية الأخرى",
+          "name_fr": "Pertes de valeur sur autres immobilisations incorporelles",
+          "description_ar": "خسائر القيمة المسجلة عن التثبيتات المعنوية الأخرى؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "290"
+        },
+        {
+          "code": "291",
+          "name_ar": "خسائر القيمة عن التثبيتات العينية",
+          "name_fr": "Pertes de valeur sur immobilisations corporelles",
+          "description_ar": "خسائر القيمة المسجلة عن التثبيتات العينية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "29"
+        },
+        {
+          "code": "2912",
+          "name_ar": "خسائر القيمة عن أعمال ترتيب وتهيئة الأراضي",
+          "name_fr": "Pertes de valeur sur agencements et aménagements de terrain",
+          "description_ar": "خسائر القيمة المسجلة عن أعمال ترتيب وتهيئة الأراضي؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "291"
+        },
+        {
+          "code": "2913",
+          "name_ar": "خسائر القيمة عن البناءات",
+          "name_fr": "Pertes de valeur sur constructions",
+          "description_ar": "خسائر القيمة المسجلة عن البناءات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "291"
+        },
+        {
+          "code": "2915",
+          "name_ar": "خسائر القيمة عن المنشآت التقنية",
+          "name_fr": "Pertes de valeur sur installations techniques",
+          "description_ar": "خسائر القيمة المسجلة عن المنشآت التقنية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "291"
+        },
+        {
+          "code": "2918",
+          "name_ar": "خسائر القيمة عن التثبيتات العينية الأخرى",
+          "name_fr": "Pertes de valeur sur autres immobilisations corporelles",
+          "description_ar": "خسائر القيمة المسجلة عن التثبيتات العينية الأخرى؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "291"
+        },
+        {
+          "code": "292",
+          "name_ar": "خسائر القيمة عن التثبيتات الموضوعة موضع إمتياز",
+          "name_fr": "Pertes de valeur sur immobilisations mises en concession",
+          "description_ar": "خسائر القيمة المسجلة عن التثبيتات الموضوعة موضع إمتياز؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "29"
+        },
+        {
+          "code": "293",
+          "name_ar": "خسائر القيمة عن التثبيتات الجاري إنجازها",
+          "name_fr": "Pertes de valeur sur immobilisation en cours",
+          "description_ar": "خسائر القيمة المسجلة عن التثبيتات الجاري إنجازها؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "29"
+        },
+        {
+          "code": "296",
+          "name_ar": "خسائر القيمة عن المساهمات والحسابات الدائنة المرتبطة بالمساهمات",
+          "name_fr": "Pertes de valeur sur participations et créances rattachées à participations",
+          "description_ar": "خسائر القيمة المسجلة عن المساهمات والحسابات الدائنة المرتبطة بالمساهمات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "29"
+        },
+        {
+          "code": "297",
+          "name_ar": "خسائر القيمة عن السندات الأخرى المثبتة",
+          "name_fr": "Pertes de valeur sur autres titres immobilisés",
+          "description_ar": "خسائر القيمة المسجلة عن السندات الأخرى المثبتة؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "29"
+        },
+        {
+          "code": "298",
+          "name_ar": "خسائر القيمة عن الأصول المالية الأخرى المثبتة",
+          "name_fr": "Pertes de valeur sur autres actifs financiers immobilisés",
+          "description_ar": "خسائر القيمة المسجلة عن الأصول المالية الأخرى المثبتة؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "29"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name_ar": "حسابات المخزونات",
+      "name_fr": "Stocks et en-cours",
+      "color": "#ba9ffa",
+      "accounts": [
+        {
+          "code": "30",
+          "name_ar": "مخزونات البضائع",
+          "name_fr": "Stocks de marchandises",
+          "description_ar": "بضائع مشتراة بغرض إعادة بيعها على حالها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول الجارية",
+          "parent": ""
+        },
+        {
+          "code": "31",
+          "name_ar": "مواد أولية ولوازم",
+          "name_fr": "Matières premières et fournitures",
+          "description_ar": "مواد تدخل في التصنيع ولوازم تُستهلك في الإنتاج.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول الجارية",
+          "parent": ""
+        },
+        {
+          "code": "32",
+          "name_ar": "التموينات الأخرى",
+          "name_fr": "Autres approvisionnements",
+          "description_ar": "تموينات استهلاكية غير المواد الأولية الأساسية، كالمواد واللوازم الاستهلاكية والتغليف.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "321",
+          "name_ar": "المواد القابلة للإستهلاك",
+          "name_fr": "Matières consommables",
+          "description_ar": "مواد تُستهلك في الإنتاج أو الاستغلال كالوقود والزيوت.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "32"
+        },
+        {
+          "code": "322",
+          "name_ar": "اللوازم القابلة للإستهلاك",
+          "name_fr": "Fournitures consommables",
+          "description_ar": "لوازم تُستهلك مثل اللوازم المكتبية وقطع الغيار الصغيرة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "32"
+        },
+        {
+          "code": "326",
+          "name_ar": "التغليفات",
+          "name_fr": "Emballages",
+          "description_ar": "مواد التغليف المستعملة في تعبئة المنتجات.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "32"
+        },
+        {
+          "code": "33",
+          "name_ar": "سلع قيد الإنتاج",
+          "name_fr": "En cours de productions de biens",
+          "description_ar": "سلع قيد الإنتاج: منتجات وأشغال لم تكتمل عند تاريخ الجرد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "331",
+          "name_ar": "المنتجات الجاري إنجازها",
+          "name_fr": "Produits en cours",
+          "description_ar": "منتجات قيد التصنيع لم تكتمل.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "33"
+        },
+        {
+          "code": "335",
+          "name_ar": "الأشغال الجاري إنجازها",
+          "name_fr": "Travaux en cours",
+          "description_ar": "أشغال قيد الإنجاز لم تكتمل.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "33"
+        },
+        {
+          "code": "34",
+          "name_ar": "خدمات قيد الإنتاج",
+          "name_fr": "En cours de production de services",
+          "description_ar": "خدمات قيد الإنتاج: دراسات وخدمات لم تكتمل عند الجرد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "341",
+          "name_ar": "الدراسات الجاري إنجازها",
+          "name_fr": "Etudes en cours",
+          "description_ar": "دراسات لم تكتمل بعد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "34"
+        },
+        {
+          "code": "345",
+          "name_ar": "الخدمات الجاري تقديمها",
+          "name_fr": "Prestations de services en cours",
+          "description_ar": "خدمات جارٍ تقديمها لم تكتمل بعد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "34"
+        },
+        {
+          "code": "35",
+          "name_ar": "مخزونات المنتجات",
+          "name_fr": "Stocks de produits",
+          "description_ar": "منتجات تامة أو نصف مصنعة جاهزة للبيع أو لمزيد من التصنيع.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول الجارية",
+          "parent": ""
+        },
+        {
+          "code": "351",
+          "name_ar": "المنتجات الوسيطة",
+          "name_fr": "Produits intermédiaires",
+          "description_ar": "منتجات وسيطة تُستعمل في إنتاج لاحق أو تُباع.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "35"
+        },
+        {
+          "code": "355",
+          "name_ar": "المنتجات المصنعة",
+          "name_fr": "Produits finis",
+          "description_ar": "منتجات مصنَّعة تامة جاهزة للبيع.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "35"
+        },
+        {
+          "code": "358",
+          "name_ar": "المنتجات المتبقية أو المواد المسترجعة (النفايات، السقطات)",
+          "name_fr": "Produits résiduels ou matières de récupération (déchets, rebuts)",
+          "description_ar": "مخلفات ومواد مستردة (نفايات وسقطات) تنتج عن الإنتاج.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "35"
+        },
+        {
+          "code": "36",
+          "name_ar": "المخزونات المتأتية من التثبيتات",
+          "name_fr": "Stocks provenant d'immobilisations",
+          "description_ar": "مخزونات ناتجة عن تثبيتات خرجت من الاستعمال وأُعدّت للبيع.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "37",
+          "name_ar": "المخزونات في الخارج (التي هي في الطريق، في المستودع أو في الإيداع)",
+          "name_fr": "Stocks à l'extérieur (en cours de route en dépôt ou en consignation)",
+          "description_ar": "مخزونات خارج مخازن المؤسسة: في الطريق أو عند الغير أو في الإيداع.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "38",
+          "name_ar": "المشتريات المخزنة",
+          "name_fr": "Achats stockés",
+          "description_ar": "مشتريات أُدخلت في المخزون؛ حساب انتقالي تُحوَّل منه القيمة إلى حسابات المخزون. (الشرح من اسم الحساب فقط ويحتاج تأكيداً.)",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "380",
+          "name_ar": "البضائع المخزنة",
+          "name_fr": "Marchandises stockées",
+          "description_ar": "بضائع مخزنة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "38"
+        },
+        {
+          "code": "381",
+          "name_ar": "المواد الأولية واللوازم المخزنة",
+          "name_fr": "Matières premières et fournitures stockées",
+          "description_ar": "مواد أولية ولوازم مخزنة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "38"
+        },
+        {
+          "code": "382",
+          "name_ar": "التموينات الأخرى المخزنة",
+          "name_fr": "Autre approvisionnements stockés",
+          "description_ar": "تموينات أخرى مخزنة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "38"
+        },
+        {
+          "code": "39",
+          "name_ar": "خسائر القيمة عن المخزونات والمنتوجات قيد التنفيذ",
+          "name_fr": "Pertes de valeurs sur stocks et en cours",
+          "description_ar": "خسائر القيمة المسجلة عن المخزونات والمنتوجات قيد التنفيذ؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "390",
+          "name_ar": "خسائر القيمة عن مخزونات البضائع",
+          "name_fr": "Pertes de valeurs sur stocks de marchandises",
+          "description_ar": "خسائر القيمة المسجلة عن مخزونات البضائع؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "39"
+        },
+        {
+          "code": "391",
+          "name_ar": "خسائر القيمة عن المواد الأولية والتوريدات",
+          "name_fr": "Pertes de valeurs sur matières premières et fournitures",
+          "description_ar": "خسائر القيمة المسجلة عن المواد الأولية والتوريدات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "39"
+        },
+        {
+          "code": "392",
+          "name_ar": "خسائر القيمة عن التموينات الأخرى",
+          "name_fr": "Pertes de valeurs sur autres approvisionnements",
+          "description_ar": "خسائر القيمة المسجلة عن التموينات الأخرى؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "39"
+        },
+        {
+          "code": "393",
+          "name_ar": "خسائر القيمة عن إنتاج السلع الجاري إنجازه",
+          "name_fr": "Pertes de valeurs sur en cours de production de biens",
+          "description_ar": "خسائر القيمة المسجلة عن إنتاج السلع الجاري إنجازه؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "39"
+        },
+        {
+          "code": "394",
+          "name_ar": "خسائر القيمة عن إنتاج الخدمات الجاري إنجازه",
+          "name_fr": "Pertes de valeurs sur en cours de production de services",
+          "description_ar": "خسائر القيمة المسجلة عن إنتاج الخدمات الجاري إنجازه؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "39"
+        },
+        {
+          "code": "395",
+          "name_ar": "خسائر القيمة عن المخزونات من المنتجات",
+          "name_fr": "Pertes de valeurs sur stocks de produits",
+          "description_ar": "خسائر القيمة المسجلة عن المخزونات من المنتجات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "39"
+        },
+        {
+          "code": "397",
+          "name_ar": "خسائر القيمة عن المخزونات الخارجية",
+          "name_fr": "Pertes de valeurs sur stocks à l'extérieur",
+          "description_ar": "خسائر القيمة المسجلة عن المخزونات الخارجية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "39"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name_ar": "حسابات الغير",
+      "name_fr": "Comptes de tiers",
+      "color": "#82baff",
+      "accounts": [
+        {
+          "code": "40",
+          "name_ar": "الموردون والحسابات الملحقة",
+          "name_fr": "Fournisseurs et comptes rattachés",
+          "description_ar": "ديون المؤسسة تجاه موردي السلع والخدمات؛ تزيد عند الشراء بالأجل وتنقص عند التسديد.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "p",
+          "statement_note_ar": "الخصوم: الخصوم الجارية",
+          "parent": ""
+        },
+        {
+          "code": "401",
+          "name_ar": "موردو المخزونات والخدمات",
+          "name_fr": "Fournisseurs de stocks et services",
+          "description_ar": "ديون المؤسسة تجاه الموردين عن مخزونات وخدمات مفوترة وغير مسددة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "40"
+        },
+        {
+          "code": "403",
+          "name_ar": "موردو السندات الواجب دفعها",
+          "name_fr": "Fournisseurs, effets à payer",
+          "description_ar": "سندات (كمبيالات) سلّمتها المؤسسة لمورديها وتنتظر تاريخ استحقاقها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "40"
+        },
+        {
+          "code": "404",
+          "name_ar": "موردو التثبيتات",
+          "name_fr": "Fournisseurs d'immobilisations",
+          "description_ar": "ديون تجاه موردي التثبيتات (المعدات والبنايات).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "40"
+        },
+        {
+          "code": "405",
+          "name_ar": "موردو تثبيتات السندات المطلوب دفعها",
+          "name_fr": "Fournisseurs d'immobilisations effets à payer",
+          "description_ar": "سندات واجبة الدفع لموردي التثبيتات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "40"
+        },
+        {
+          "code": "408",
+          "name_ar": "موردو الفواتير التي لم تصل إلى صاحبها",
+          "name_fr": "Fournisseurs factures non parvenues",
+          "description_ar": "ديون مستحقة لموردين لم تصل فواتيرها بعد، وتُسجَّل عند الجرد.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "40"
+        },
+        {
+          "code": "409",
+          "name_ar": "الموردون المدينون: التسبيقات والمدفوعات على الحساب، RRR الواجب الحصول عليه، والحسابات الدائنة الأخرى",
+          "name_fr": "Fournisseurs débiteurs avances et acomptes versés RRR à obtenir, autres créances",
+          "description_ar": "مبالغ دفعتها المؤسسة مقدماً للموردين، وتخفيضات متوقعة منهم وحقوق أخرى عليهم.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "40"
+        },
+        {
+          "code": "41",
+          "name_ar": "الزبائن والحسابات الملحقة",
+          "name_fr": "Clients et comptes rattachés",
+          "description_ar": "مستحقات المؤسسة على زبائنها من المبيعات بالأجل؛ تزيد عند البيع وتنقص عند التحصيل.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول الجارية",
+          "parent": ""
+        },
+        {
+          "code": "411",
+          "name_ar": "الزبائن",
+          "name_fr": "Clients",
+          "description_ar": "ديون الزبائن الناتجة عن مبيعات مفوترة وغير محصلة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "41"
+        },
+        {
+          "code": "413",
+          "name_ar": "الزبائن والسندات المطلوب تحصيلها",
+          "name_fr": "Clients, effets à recevoir",
+          "description_ar": "سندات (كمبيالات) مطلوب تحصيلها من الزبائن.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "41"
+        },
+        {
+          "code": "416",
+          "name_ar": "الزبائن المشكوك فيهم",
+          "name_fr": "Clients douteux",
+          "description_ar": "زبائن يُشك في قدرتهم على السداد، ويُنقل إليهم رصيد الدين المتنازع عليه.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "41"
+        },
+        {
+          "code": "417",
+          "name_ar": "الحسابات الدائنة عن أشغال أو خدمات جار إنجازها",
+          "name_fr": "Créance sur travaux ou prestations en cours",
+          "description_ar": "حقوق على الزبائن عن أشغال أو خدمات أُنجزت جزئياً ولم تُفوتر بعد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "41"
+        },
+        {
+          "code": "418",
+          "name_ar": "الزبائن – المنتجات التي لم تعد فواتيرها بعد",
+          "name_fr": "Clients produits non encore facturés",
+          "description_ar": "مبيعات أُنجزت ولم تصدر فواتيرها بعد عند الجرد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "41"
+        },
+        {
+          "code": "419",
+          "name_ar": "الزبائن الدائنون – التسبيقات المستلمة RRR المطلوب منحه والموجودات الأخرى الواجب إعدادها",
+          "name_fr": "Clients créditeurs – avances reçues RRR à accorder et autres avoirs à établir",
+          "description_ar": "مبالغ قبضتها المؤسسة مقدماً من الزبائن، وتخفيضات واجبة لهم وموجودات لم تصدر بعد.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "41"
+        },
+        {
+          "code": "42",
+          "name_ar": "المستخدمون والحسابات الملحقة",
+          "name_fr": "Personnel et comptes rattachés",
+          "description_ar": "حسابات العاملين: الأجور المستحقة والتسبيقات وما يتعلق بهم.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "421",
+          "name_ar": "المستخدمون – الأجور المستحقة",
+          "name_fr": "Personnel, rémunérations dues",
+          "description_ar": "أجور ومرتبات مستحقة للعاملين ولم تُدفع بعد.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "42"
+        },
+        {
+          "code": "422",
+          "name_ar": "أموال الخدمات الاجتماعية",
+          "name_fr": "Fonds des œuvres sociales",
+          "description_ar": "أموال مخصصة للأعمال الاجتماعية لفائدة العاملين.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "42"
+        },
+        {
+          "code": "423",
+          "name_ar": "مشاركة الأجراء في النتيجة",
+          "name_fr": "Participation des salaires au résultat",
+          "description_ar": "حصة العاملين المستحقة من نتيجة المؤسسة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "42"
+        },
+        {
+          "code": "425",
+          "name_ar": "المستخدمون – التسبيقات والمدفوعات على الحساب الممنوحة",
+          "name_fr": "Personnel, avances et acomptes accordés",
+          "description_ar": "تسبيقات ومبالغ منحتها المؤسسة للعاملين على حسابهم.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "42"
+        },
+        {
+          "code": "426",
+          "name_ar": "المستخدمون – الودائع المستلمة",
+          "name_fr": "Personnel, dépôts reçus",
+          "description_ar": "ودائع تلقتها المؤسسة من العاملين وتلتزم بردّها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "42"
+        },
+        {
+          "code": "427",
+          "name_ar": "المستخدمون – الإعتراضات على الأجور",
+          "name_fr": "Personnel, oppositions sur salaires",
+          "description_ar": "مبالغ محجوزة من أجور العاملين بقرار قضائي أو اعتراض.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "42"
+        },
+        {
+          "code": "428",
+          "name_ar": "المستخدمون – الأعباء الواجب دفعها والمنتوجات المطلوب إستلامها",
+          "name_fr": "Personnel, charges à payer et produits à recevoir",
+          "description_ar": "أعباء مستحقة للعاملين لم تُدفع، ومنتوجات مستحقة لم تُقبض، تُسجَّل عند الجرد.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "42"
+        },
+        {
+          "code": "43",
+          "name_ar": "الهيئات الإجتماعية والحسابات الملحقة",
+          "name_fr": "Organismes sociaux et comptes rattachés",
+          "description_ar": "حسابات الهيئات الاجتماعية: اشتراكات الضمان الاجتماعي وما شابهها.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "431",
+          "name_ar": "الضمان الإجتماعي",
+          "name_fr": "Sécurité sociale",
+          "description_ar": "اشتراكات مستحقة للضمان الاجتماعي.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "43"
+        },
+        {
+          "code": "432",
+          "name_ar": "الهيئات الإجتماعية الأخرى",
+          "name_fr": "Autres organismes sociaux",
+          "description_ar": "اشتراكات مستحقة لهيئات اجتماعية أخرى (تقاعد، تأمين...).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "43"
+        },
+        {
+          "code": "438",
+          "name_ar": "الهيئات الإجتماعية – الأعباء الواجب دفعها والمنتوجات المطلوب إستلامها",
+          "name_fr": "Organismes sociaux, charges à payer et produits à recevoir",
+          "description_ar": "أعباء مستحقة للهيئات الاجتماعية ومنتوجات مستحقة منها لم تُقبض.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "43"
+        },
+        {
+          "code": "44",
+          "name_ar": "الدولة والجماعات العمومية",
+          "name_fr": "Etat, collectivités publiques, organismes internationaux et comptes rattachés",
+          "description_ar": "علاقة المؤسسة بالدولة: الرسم على القيمة المضافة والضرائب والرسوم المستحقة أو القابلة للاسترجاع.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": "ap",
+          "statement_note_ar": "الأصول أو الخصوم حسب رصيد الحساب",
+          "parent": ""
+        },
+        {
+          "code": "441",
+          "name_ar": "الدولة والجماعات العمومية الأخرى، الإعانات المطلوب إستلامها",
+          "name_fr": "Etat et autres collectivités publiques, subvention à recevoir",
+          "description_ar": "إعانات وأموال مستحقة للمؤسسة من الدولة أو الجماعات العمومية ولم تُقبض بعد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "44"
+        },
+        {
+          "code": "442",
+          "name_ar": "الدولة الضرائب والرسوم القابلة للتحصيل من أطراف أخرى",
+          "name_fr": "Etat, impôts et taxes recouvrables sur des tiers",
+          "description_ar": "ضرائب ورسوم مستحقة للدولة يمكن تحصيلها من أطراف أخرى (الغير).",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "44"
+        },
+        {
+          "code": "443",
+          "name_ar": "العمليات الخاصة مع الدولة والجماعات العمومية",
+          "name_fr": "Opération particulières avec l'Etat et les collectivités publiques",
+          "description_ar": "عمليات خاصة مع الدولة والجماعات العمومية لا تدخل في الحسابات الأخرى.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "44"
+        },
+        {
+          "code": "444",
+          "name_ar": "الدولة – الضرائب على النتائج",
+          "name_fr": "Etat, impôts sur les résultats",
+          "description_ar": "ضريبة الأرباح المستحقة للدولة، أو الدفعات المقدمة منها على النتيجة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "44"
+        },
+        {
+          "code": "445",
+          "name_ar": "الدولة – الرسوم على رقم الأعمال",
+          "name_fr": "Etat, taxes sur chiffre d'affaires",
+          "description_ar": "رسوم على رقم الأعمال (الرسم على القيمة المضافة): المحصَّل منها دائن والقابل للاسترجاع مدين.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "44"
+        },
+        {
+          "code": "4457",
+          "name_ar": "الدولة — الرسم على القيمة المضافة المحصَّل",
+          "name_fr": "Etat, TVA collectée",
+          "description_ar": "الرسم على القيمة المضافة الذي حصّلته المؤسسة من زبائنها وتدين به للدولة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "445"
+        },
+        {
+          "code": "446",
+          "name_ar": "الهيئات الدولية",
+          "name_fr": "Organismes internationaux",
+          "description_ar": "حسابات مع هيئات دولية.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "44"
+        },
+        {
+          "code": "447",
+          "name_ar": "الضرائب الأخرى والرسوم والتسديدات المماثلة",
+          "name_fr": "Autres impôts, taxes et versements assimilés",
+          "description_ar": "ضرائب ورسوم أخرى ومدفوعات مماثلة مستحقة للدولة (غير النتائج ورقم الأعمال).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "44"
+        },
+        {
+          "code": "448",
+          "name_ar": "الدولة ، الأعباء الواجب دفعها والمنتوجات المطلوب إستلامها (خارج الضرائب)",
+          "name_fr": "Etat, charges à payer et produits à recevoir (hors impôts)",
+          "description_ar": "أعباء مستحقة للدولة ومنتوجات مستحقة منها لم تُقبض (خارج الضرائب).",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "44"
+        },
+        {
+          "code": "45",
+          "name_ar": "المجمع والشركاء",
+          "name_fr": "Groupe et associés",
+          "description_ar": "عمليات المؤسسة مع المجمع الذي تنتمي إليه ومع الشركاء.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "451",
+          "name_ar": "عمليات المجمع",
+          "name_fr": "Opérations groupe",
+          "description_ar": "عمليات جارية بين مؤسسات المجمع.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "45"
+        },
+        {
+          "code": "455",
+          "name_ar": "الشركاء – الحسابات الجارية",
+          "name_fr": "Associés – comptes courants",
+          "description_ar": "الحسابات الجارية للشركاء: مبالغ يضعها الشركاء في المؤسسة أو يسحبونها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "45"
+        },
+        {
+          "code": "456",
+          "name_ar": "الشركاء العمليات عن رأس المال",
+          "name_fr": "Associés, opération sur le capital",
+          "description_ar": "عمليات الشركاء المتعلقة برأس المال كالاكتتابات غير المسددة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "45"
+        },
+        {
+          "code": "457",
+          "name_ar": "الشركاء – الحصص الواجب دفعها",
+          "name_fr": "Associés, dividendes à payer",
+          "description_ar": "حصص أرباح مستحقة للشركاء لم تُدفع بعد.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "45"
+        },
+        {
+          "code": "458",
+          "name_ar": "الشركاء-العمليات التي تمت بالإشتراك معا أو في تجمع",
+          "name_fr": "Associés, opération faites en commun ou en groupement",
+          "description_ar": "عمليات مع الشركاء تتم بالاشتراك أو في شكل تجمع.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "45"
+        },
+        {
+          "code": "46",
+          "name_ar": "مختلف الدائنين ومختلف المدينين",
+          "name_fr": "Débiteurs divers et créditeurs divers",
+          "description_ar": "حسابات دائنين ومدينين مختلفين لا تدخل في حسابات الغير الأخرى.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "462",
+          "name_ar": "الحسابات الدائنة عن عمليات التنازل عن تثبيتات",
+          "name_fr": "Créances, sur cessions d'immobilisations",
+          "description_ar": "حقوق على المشترين عن التنازل عن تثبيتات.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "46"
+        },
+        {
+          "code": "464",
+          "name_ar": "الديون عن عمليات إقتناء قيم منقولة توظيفية، وأدوات مالية مشتقة",
+          "name_fr": "Dettes sur acquisitions valeurs mobilières de placement et instruments financiers dérivés",
+          "description_ar": "ديون عن اقتناء قيم منقولة للتوظيف وأدوات مالية مشتقة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "46"
+        },
+        {
+          "code": "465",
+          "name_ar": "الحسابات الدائنة عن عمليات التنازل عن قيم منقولة توظيفية، وأدوات مالية مشتقة",
+          "name_fr": "Créances sur cession valeurs mobilières de placement et instruments financiers dérivés",
+          "description_ar": "حقوق عن التنازل عن قيم منقولة للتوظيف وأدوات مالية مشتقة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "46"
+        },
+        {
+          "code": "467",
+          "name_ar": "الحسابات الأخرى الدائنة أو المدينة",
+          "name_fr": "Autres comptes débiteurs ou créditeurs",
+          "description_ar": "حسابات أخرى مدينة أو دائنة لا تدخل في السابقة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "46"
+        },
+        {
+          "code": "468",
+          "name_ar": "الأعباء الواجب دفعها والمنتوجات المطلوب إستلامها",
+          "name_fr": "Divers charges à payer et produits à recevoir",
+          "description_ar": "أعباء أخرى واجبة الدفع ومنتوجات مطلوب استلامها تُسجَّل عند الجرد.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "46"
+        },
+        {
+          "code": "47",
+          "name_ar": "الحسابات الإنتقالية أو الإنتظارية",
+          "name_fr": "Comptes transitoires ou d'attente",
+          "description_ar": "حسابات انتقالية أو انتظارية تُسجَّل فيها عمليات لم يتحدد حسابها النهائي، ويجب تسويتها قبل الإقفال.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "48",
+          "name_ar": "الأعباء أو المنتوجات المعاينة مسبقا والمؤونات",
+          "name_fr": "Charges ou produits constatés d'avance et provisions",
+          "description_ar": "أعباء ومنتوجات معاينة مسبقاً ومؤونات الخصوم الجارية.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "481",
+          "name_ar": "المؤونات – الخصوم الجارية",
+          "name_fr": "Provisions – passifs courants",
+          "description_ar": "مؤونات لأعباء جارية يُتوقع حدوثها خلال سنة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "48"
+        },
+        {
+          "code": "486",
+          "name_ar": "الأعباء المعاينة مسبقا",
+          "name_fr": "Charges constatées d'avance",
+          "description_ar": "أعباء دُفعت في السنة الحالية وتخص سنة لاحقة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "48"
+        },
+        {
+          "code": "487",
+          "name_ar": "المنتوجات المعاينة مسبقا",
+          "name_fr": "Produits constatés d'avance",
+          "description_ar": "منتوجات قُبضت في السنة الحالية وتخص سنة لاحقة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "48"
+        },
+        {
+          "code": "49",
+          "name_ar": "خسائر القيمة عن حسابات الغير",
+          "name_fr": "Pertes de valeur sur comptes de tiers",
+          "description_ar": "خسائر قيمة تُسجَّل عند تراجع قيمة حقوق المؤسسة على الغير (زبائن وشركاء ومدينين).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "491",
+          "name_ar": "خسائر القيمة عن حسابات الزبائن",
+          "name_fr": "Pertes de valeur sur comptes de clients",
+          "description_ar": "خسائر القيمة المسجلة عن حسابات الزبائن؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "49"
+        },
+        {
+          "code": "495",
+          "name_ar": "خسائر القيمة عن حسابات المجمع وعن الشركاء",
+          "name_fr": "Pertes de valeur sur comptes du groupe et sur associés",
+          "description_ar": "خسائر القيمة المسجلة عن حسابات المجمع وعن الشركاء؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "49"
+        },
+        {
+          "code": "496",
+          "name_ar": "خسائر القيمة عن حسابات مدينين مختلفين",
+          "name_fr": "Pertes de valeur sur comptes de débiteurs divers",
+          "description_ar": "خسائر القيمة المسجلة عن حسابات مدينين مختلفين؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "49"
+        },
+        {
+          "code": "498",
+          "name_ar": "خسائر القيمة عن حسابات أخرى للغير",
+          "name_fr": "Pertes de valeur sur autres comptes de tiers",
+          "description_ar": "خسائر القيمة المسجلة عن حسابات أخرى للغير؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "49"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name_ar": "الحسابات المالية",
+      "name_fr": "Comptes financiers",
+      "color": "#80dda0",
+      "accounts": [
+        {
+          "code": "50",
+          "name_ar": "القيم المنقولة للتوظيف",
+          "name_fr": "Valeurs mobilières de placement",
+          "description_ar": "توظيفات مالية قصيرة الأجل في أوراق مالية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول الجارية",
+          "parent": ""
+        },
+        {
+          "code": "501",
+          "name_ar": "الحصص في المؤسسات المرتبطة",
+          "name_fr": "Part dans des entreprises liées",
+          "description_ar": "حصص في مؤسسات مرتبطة تحتفظ بها المؤسسة لأجل قصير.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "50"
+        },
+        {
+          "code": "502",
+          "name_ar": "الأسهم الخاصة",
+          "name_fr": "Action propres",
+          "description_ar": "أسهم أصدرتها المؤسسة نفسها واشترتها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "50"
+        },
+        {
+          "code": "503",
+          "name_ar": "الأسهم الأخرى أو السندات المخولة حقا في الملكية",
+          "name_fr": "Autres actions ou titres conférant un droit de propriété",
+          "description_ar": "أسهم وسندات أخرى تمنح حق الملكية وتُقتنى للتوظيف.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "50"
+        },
+        {
+          "code": "506",
+          "name_ar": "السندات، قسائم الخزينة وقسائم الصندوق القصيرة الأجل",
+          "name_fr": "Obligations, bons du trésor et bons de caisse à court terme",
+          "description_ar": "سندات وقسائم خزينة وقسائم صندوق قصيرة الأجل.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "50"
+        },
+        {
+          "code": "508",
+          "name_ar": "قيم التوظيف المنقولة الأخرى والحسابات الدائنة المماثلة",
+          "name_fr": "Autres valeurs mobilières de placement et créances assimilées",
+          "description_ar": "قيم توظيف منقولة أخرى وحقوق دائنة مماثلة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "50"
+        },
+        {
+          "code": "509",
+          "name_ar": "التسديدات الباقي القيام بها على قيم التوظيف المنقولة غير المسددة",
+          "name_fr": "Versements restant à effectuer sur valeurs mobilières de placement non libérées",
+          "description_ar": "الجزء غير المسدد من قيم التوظيف المكتتبة، ويُخصم منها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "50"
+        },
+        {
+          "code": "51",
+          "name_ar": "البنوك والمؤسسات المالية",
+          "name_fr": "Banque, établissements financiers et assimilés",
+          "description_ar": "الأموال المودعة لدى البنوك؛ يتحرك مع كل إيداع أو سحب أو تحويل.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول الجارية (الخزينة)",
+          "parent": ""
+        },
+        {
+          "code": "511",
+          "name_ar": "قيم التحصيل",
+          "name_fr": "Valeurs à l'encaissement",
+          "description_ar": "شيكات وأوراق مقدمة للتحصيل لدى البنك ولم تُقيَّد بعد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "51"
+        },
+        {
+          "code": "512",
+          "name_ar": "بنوك الحسابات الجارية",
+          "name_fr": "Banques comptes courants",
+          "description_ar": "حسابات المؤسسة الجارية لدى البنوك.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "51"
+        },
+        {
+          "code": "515",
+          "name_ar": "الخزينة العمومية والمؤسسات العمومية",
+          "name_fr": "Trésor public et établissements publics",
+          "description_ar": "أرصدة لدى الخزينة العمومية ومؤسسات عمومية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "51"
+        },
+        {
+          "code": "517",
+          "name_ar": "الهيئات المالية الأخرى",
+          "name_fr": "Autres organismes financiers",
+          "description_ar": "أرصدة لدى هيئات مالية أخرى.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "51"
+        },
+        {
+          "code": "518",
+          "name_ar": "الفوائد المنتظرة",
+          "name_fr": "Intérêts courus",
+          "description_ar": "فوائد منتظرة أو مستحقة على حسابات مالية لم تُقيَّد بعد.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "51"
+        },
+        {
+          "code": "519",
+          "name_ar": "المساهمات البنكية الجارية",
+          "name_fr": "Concours bancaires courants",
+          "description_ar": "سلفات بنكية قصيرة الأجل (السحب على المكشوف) تُسجَّل في الخصوم.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "51"
+        },
+        {
+          "code": "52",
+          "name_ar": "الأدوات المالية المشتقة",
+          "name_fr": "Instruments financiers dérivés",
+          "description_ar": "أدوات مالية مشتقة (عقود آجلة وخيارات...) تُقيَّم بقيمتها العادلة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "53",
+          "name_ar": "الصندوق",
+          "name_fr": "Caisse",
+          "description_ar": "السيولة النقدية المتوفرة في خزينة المؤسسة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "a",
+          "statement_note_ar": "الأصول: الأصول الجارية (الخزينة)",
+          "parent": ""
+        },
+        {
+          "code": "530",
+          "name_ar": "الصندوق",
+          "name_fr": "Caisse",
+          "description_ar": "الأموال النقدية الموجودة فعلاً بحوزة المؤسسة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "53"
+        },
+        {
+          "code": "54",
+          "name_ar": "وكالات التسبيقات والإعتمادات",
+          "name_fr": "Régies d'avances et accréditifs",
+          "description_ar": "وكالات التسبيقات والاعتمادات: أموال تُسلَّم لموظفين لنفقات صغيرة أو لعمليات محددة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "541",
+          "name_ar": "وكالات التسبيقات",
+          "name_fr": "Régies d'avances",
+          "description_ar": "تسبيقات تُمنح لوكلاء لدفع نفقات صغيرة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "54"
+        },
+        {
+          "code": "542",
+          "name_ar": "الإعتمادات",
+          "name_fr": "Accréditifs",
+          "description_ar": "اعتمادات مالية مخصصة لعمليات أو مدفوعات محددة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "54"
+        },
+        {
+          "code": "58",
+          "name_ar": "التحويلات الداخلية",
+          "name_fr": "Virements internes",
+          "description_ar": "تحويلات داخلية: حساب وسيط بين حسابات مالية، يُصفّى عند اكتمال التحويل.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "581",
+          "name_ar": "تحويلات الأموال",
+          "name_fr": "Virements de fonds",
+          "description_ar": "تحويل أموال بين حسابات المؤسسة (بنك وصندوق مثلاً) قيد التنفيذ.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "58"
+        },
+        {
+          "code": "588",
+          "name_ar": "تحويلات داخلية أخرى",
+          "name_fr": "Autres virements internes",
+          "description_ar": "تحويلات داخلية أخرى قيد التنفيذ.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "58"
+        },
+        {
+          "code": "59",
+          "name_ar": "خسائر القيمة عن الأصول المالية الجارية",
+          "name_fr": "Pertes de valeur sur financiers courants",
+          "description_ar": "خسائر القيمة المسجلة عن الأصول المالية الجارية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "591",
+          "name_ar": "خسائر القيمة عن القيم المودعة في البنوك والمؤسسات المالية",
+          "name_fr": "Pertes de valeur sur valeurs en banque et établissements financiers",
+          "description_ar": "خسائر القيمة المسجلة عن القيم المودعة في البنوك والمؤسسات المالية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "59"
+        },
+        {
+          "code": "594",
+          "name_ar": "خسائر القيمة عن الوكالات المالية التابعة للتسبيقات والإعتمادات",
+          "name_fr": "Pertes de valeur sur régies d'avances et accréditifs",
+          "description_ar": "خسائر القيمة المسجلة عن الوكالات المالية التابعة للتسبيقات والإعتمادات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "59"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name_ar": "حسابات الأعباء",
+      "name_fr": "Comptes de charges",
+      "color": "#ff9284",
+      "accounts": [
+        {
+          "code": "60",
+          "name_ar": "المشتريات المستهلكة",
+          "name_fr": "Achats consommés",
+          "description_ar": "قيمة ما استهلكته المؤسسة من بضائع ومواد ولوازم خلال السنة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "r",
+          "statement_note_ar": "جدول النتائج: أعباء الاستغلال",
+          "parent": ""
+        },
+        {
+          "code": "600",
+          "name_ar": "مشتريات البضائع المبيعة",
+          "name_fr": "Achats de marchandises vendues",
+          "description_ar": "مشتريات البضائع التي تعيد المؤسسة بيعها كما هي.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "601",
+          "name_ar": "المواد الأولية",
+          "name_fr": "Matières premières",
+          "description_ar": "مشتريات المواد الأولية الداخلة في الإنتاج.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "602",
+          "name_ar": "التموينات الأخرى",
+          "name_fr": "Autres approvisionnements",
+          "description_ar": "مشتريات تموينات أخرى كالمواد واللوازم والتغليف.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "603",
+          "name_ar": "تغيرات المخزونات",
+          "name_fr": "Variations des stocks",
+          "description_ar": "الفرق بين المخزون الأول والأخير للمخزونات المشتراة؛ يعدّل المشتريات لتصبح مستهلكات السنة.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "604",
+          "name_ar": "مشتريات الدراسات والخدمات المؤداة",
+          "name_fr": "Achats d'études et de prestations de services",
+          "description_ar": "مشتريات دراسات وخدمات مؤداة تدخل في تكلفة الإنتاج.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "605",
+          "name_ar": "مشتريات المعدات والتجهيزات والأشغال",
+          "name_fr": "Achats de matériels équipements et travaux",
+          "description_ar": "مشتريات معدات وتجهيزات وأشغال تُحمَّل على الأعباء.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "607",
+          "name_ar": "المشتريات غير المخزنة من المواد والتوريدات",
+          "name_fr": "Achats non stockés de matières et fournitures",
+          "description_ar": "مشتريات مواد وتوريدات لا تُخزَّن وتُستهلك مباشرة (ماء، كهرباء، وقود...).",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "608",
+          "name_ar": "مصاريف الشراء التابعة",
+          "name_fr": "Frais accessoires d'achat",
+          "description_ar": "مصاريف تابعة للشراء (نقل، تأمين، جمارك) عند تحميلها كمشتريات.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "609",
+          "name_ar": "التخفيضات، والتنزيلات، والمحسومات المتحصل عليها عن المشتريات",
+          "name_fr": "Rabais, remises, ristournes obtenus sur achats",
+          "description_ar": "تخفيضات وتنزيلات حصلت عليها المؤسسة على مشترياتها، وتُخفّض أعباء الشراء.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "60"
+        },
+        {
+          "code": "61",
+          "name_ar": "الخدمات الخارجية",
+          "name_fr": "Services extérieurs",
+          "description_ar": "الخدمات الخارجية: خدمات تحصل عليها المؤسسة من الغير مثل الإيجار والصيانة والتأمين.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "611",
+          "name_ar": "التقاول العام",
+          "name_fr": "Sous–traitance générale",
+          "description_ar": "عمل يُسند لمتعاقدين من الباطن لتنفيذ جزء من الإنتاج.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "61"
+        },
+        {
+          "code": "613",
+          "name_ar": "الإيجارات",
+          "name_fr": "Locations",
+          "description_ar": "إيجارات محلات ومعدات تستأجرها المؤسسة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "61"
+        },
+        {
+          "code": "614",
+          "name_ar": "الأعباء الإيجارية وأعباء الملكية المشتركة",
+          "name_fr": "Charges locatives et charges de copropriété",
+          "description_ar": "أعباء إيجارية وأعباء ملكية مشتركة تُدفع مع الإيجار.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "61"
+        },
+        {
+          "code": "615",
+          "name_ar": "الصيانة والتصليحات ، والرعاية",
+          "name_fr": "Entretien, réparations et maintenance",
+          "description_ar": "نفقات الصيانة والإصلاح والرعاية للتثبيتات.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "61"
+        },
+        {
+          "code": "616",
+          "name_ar": "أقساط التأمينات",
+          "name_fr": "Primes d'assurances",
+          "description_ar": "أقساط التأمين المدفوعة لتغطية مخاطر المؤسسة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "61"
+        },
+        {
+          "code": "617",
+          "name_ar": "الدراسات والأبحاث",
+          "name_fr": "Etudes et recherches",
+          "description_ar": "دراسات وأبحاث تنجزها جهات خارجية ولا تُرسمل.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "61"
+        },
+        {
+          "code": "618",
+          "name_ar": "التوثيق والمستجدات",
+          "name_fr": "Documentation et divers",
+          "description_ar": "نفقات التوثيق والمراجع والمستجدات المهنية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "61"
+        },
+        {
+          "code": "619",
+          "name_ar": "التخفيضات والتنزيلات والمحسومات المتحصل عليها عن خدمات خارجية",
+          "name_fr": "Rabais, remises, ristournes obtenus sur services extérieurs",
+          "description_ar": "تخفيضات وتنزيلات حصلت عليها المؤسسة على الخدمات الخارجية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "61"
+        },
+        {
+          "code": "62",
+          "name_ar": "الخدمات الخارجية الأخرى",
+          "name_fr": "Autres services extérieurs",
+          "description_ar": "خدمات خارجية أخرى: أتعاب ومصاريف نقل وإشهار ومصاريف بنكية وغيرها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "621",
+          "name_ar": "العاملون الخارجيون عن المؤسسة",
+          "name_fr": "Personnel extérieur a l'entreprise",
+          "description_ar": "مستخدمون من خارج المؤسسة (مؤقتون) توفرهم مؤسسة أخرى.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "622",
+          "name_ar": "أجور الوسطاء و الأتعاب",
+          "name_fr": "Rémunérations d'intermédiaires et honoraires",
+          "description_ar": "أجور وسطاء وأتعاب مهنيين (محاسب، محامٍ...).",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "623",
+          "name_ar": "الإشهار والنشر والعلاقات العمومية",
+          "name_fr": "Publicité, publication, relations publiques",
+          "description_ar": "نفقات إشهار ونشر وعلاقات عامة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "624",
+          "name_ar": "نقل السلع والنقل الجماعي للمستخدمين",
+          "name_fr": "Transports de biens et transport collectif du personnel",
+          "description_ar": "نقل البضائع ونقل المستخدمين الجماعي.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "625",
+          "name_ar": "التنقلات والمهمات والإستقبالات",
+          "name_fr": "Déplacements, missions et réceptions",
+          "description_ar": "نفقات التنقل والمهمات والاستقبال.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "626",
+          "name_ar": "مصاريف البريد والإتصالات السلكية واللاسلكية",
+          "name_fr": "Frais postaux et de télécommunications",
+          "description_ar": "مصاريف البريد والهاتف والاتصالات.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "627",
+          "name_ar": "الخدمات المصرفية وما شابهها",
+          "name_fr": "Services bancaires et assimilés",
+          "description_ar": "خدمات المصارف ومصاريفها غير الفوائد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "628",
+          "name_ar": "الإشتراكات والمستجدات",
+          "name_fr": "Cotisations et divers",
+          "description_ar": "اشتراكات وخدمات متنوعة لا تدخل في غيرها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "629",
+          "name_ar": "التخفيضات والتنزيلات والمحسومات المتحصل عليها عن الخدمات الخارجية الأخرى",
+          "name_fr": "Rabais, remises, ristournes obtenus sur autres services extérieurs",
+          "description_ar": "تخفيضات وتنزيلات حصلت عليها المؤسسة على الخدمات الخارجية الأخرى.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "62"
+        },
+        {
+          "code": "63",
+          "name_ar": "أعباء المستخدمين",
+          "name_fr": "Charges de personnel",
+          "description_ar": "الأجور والمرتبات والمزايا والاشتراكات الاجتماعية للعاملين.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "r",
+          "statement_note_ar": "جدول النتائج: أعباء الاستغلال",
+          "parent": ""
+        },
+        {
+          "code": "631",
+          "name_ar": "أجور المستخدمين",
+          "name_fr": "Rémunérations du personnel",
+          "description_ar": "أجور وعلاوات المستخدمين.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "63"
+        },
+        {
+          "code": "634",
+          "name_ar": "أجور المستغل الفردي",
+          "name_fr": "Rémunération de l'exploitant individuel",
+          "description_ar": "أجور صاحب المؤسسة الفردية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "63"
+        },
+        {
+          "code": "635",
+          "name_ar": "الإشتراكات المدفوعة للهيئات الإجتماعية",
+          "name_fr": "Cotisations aux organismes sociaux",
+          "description_ar": "اشتراكات المؤسسة للضمان الاجتماعي وهيئات التقاعد.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "63"
+        },
+        {
+          "code": "636",
+          "name_ar": "الأعباء الإجتماعية للمستغل الفردي",
+          "name_fr": "Charges sociales de L'exploitant individuel",
+          "description_ar": "أعباء اجتماعية خاصة بصاحب المؤسسة الفردية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "63"
+        },
+        {
+          "code": "637",
+          "name_ar": "الأعباء الإجتماعية الأخرى",
+          "name_fr": "Autres charges sociales",
+          "description_ar": "أعباء اجتماعية أخرى كالمنح والتأمين التكميلي.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "63"
+        },
+        {
+          "code": "638",
+          "name_ar": "أعباء المستخدمين الأخرى",
+          "name_fr": "Autres charges de personnel",
+          "description_ar": "أعباء أخرى للمستخدمين لا تدخل فيما سبق.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "63"
+        },
+        {
+          "code": "64",
+          "name_ar": "الضرائب والرسوم والمدفوعات المماثلة",
+          "name_fr": "Impôts, taxes et versements assimilés",
+          "description_ar": "ضرائب ورسوم تدفعها المؤسسة غير الضريبة على الأرباح.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "641",
+          "name_ar": "الضرائب والرسوم والمدفوعات المماثلة عن الأجور",
+          "name_fr": "Impôts, taxes et versements assimilés sur rémunérations",
+          "description_ar": "ضرائب ورسوم محسوبة على الأجور.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "64"
+        },
+        {
+          "code": "642",
+          "name_ar": "الضرائب والرسوم غير المسترجعة عن رقم الأعمال",
+          "name_fr": "Impôts et taxes non récupérables sur chiffre d'affaires",
+          "description_ar": "رسوم على رقم الأعمال غير قابلة للاسترجاع.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "64"
+        },
+        {
+          "code": "645",
+          "name_ar": "الضرائب والرسوم الأخرى (خارج الضرائب عن النتائج)",
+          "name_fr": "Autres impôts et taxes (hors impôts sur les résultats)",
+          "description_ar": "ضرائب ورسوم أخرى (غير الضرائب على النتائج).",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "64"
+        },
+        {
+          "code": "65",
+          "name_ar": "الأعباء العملياتية الأخرى",
+          "name_fr": "Autres charges opérationnelles",
+          "description_ar": "أعباء عملياتية أخرى غير الاستهلاكات والخدمات والمستخدمين.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "651",
+          "name_ar": "الأتاوى المترتبة على الإمتيازات والبراءات والرخص والبرامج المعلوماتية والحقوق والقيم المماثلة",
+          "name_fr": "Redevances pour concessions brevets, licences, logiciels, droits et valeurs similaires",
+          "description_ar": "أتاوى وحقوق عن استعمال امتيازات وبراءات وبرامج.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "65"
+        },
+        {
+          "code": "652",
+          "name_ar": "نواقص القيم عن خروج أصول مثبتة غير مالية",
+          "name_fr": "Moins–values sur sortie d'actifs immobilisés non financiers",
+          "description_ar": "نواقص قيمة عند التنازل عن تثبيتات غير مالية بسعر أقل من قيمتها المحاسبية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "65"
+        },
+        {
+          "code": "653",
+          "name_ar": "أتعاب حضور",
+          "name_fr": "Jetons de présence",
+          "description_ar": "أتعاب حضور اجتماعات المسيّرين.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "65"
+        },
+        {
+          "code": "654",
+          "name_ar": "خسائر عن حسابات دائنة غير قابلة للتحصيل",
+          "name_fr": "Pertes sur créances irrécouvrables",
+          "description_ar": "خسائر عن حقوق دائنة أصبحت غير قابلة للتحصيل.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "65"
+        },
+        {
+          "code": "655",
+          "name_ar": "قسط النتائج عن العمليات المنجزة بصورة مشتركة",
+          "name_fr": "Quote – part de résultat sur opérations faites en commun",
+          "description_ar": "حصة المؤسسة من خسائر عمليات مشتركة مع غيرها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "65"
+        },
+        {
+          "code": "656",
+          "name_ar": "الغرامات والعقوبات والإعانات الممنوحة والهبات والتبرعات",
+          "name_fr": "Amendes et pénalités, subventions accordées, dons et libéralités",
+          "description_ar": "غرامات وعقوبات وإعانات وهبات وتبرعات تمنحها المؤسسة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "65"
+        },
+        {
+          "code": "657",
+          "name_ar": "الأعباء الاستثنائية للتسيير الجاري",
+          "name_fr": "Charges exceptionnelles de gestion courante",
+          "description_ar": "أعباء استثنائية تتعلق بالتسيير الجاري.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "65"
+        },
+        {
+          "code": "658",
+          "name_ar": "أعباء أخرى للتسيير الجاري",
+          "name_fr": "Autres charges de gestion courante",
+          "description_ar": "أعباء أخرى للتسيير الجاري.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "65"
+        },
+        {
+          "code": "66",
+          "name_ar": "الأعباء المالية",
+          "name_fr": "Charges financières",
+          "description_ar": "فوائد القروض وخسائر الصرف ونحوها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": "r",
+          "statement_note_ar": "جدول النتائج: الأعباء المالية",
+          "parent": ""
+        },
+        {
+          "code": "661",
+          "name_ar": "أعباء الفوائد",
+          "name_fr": "Charges d'intérêts",
+          "description_ar": "فوائد القروض والديون المدفوعة.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "66"
+        },
+        {
+          "code": "664",
+          "name_ar": "الخسائر عن الحسابات الدائنة المرتبطة بمساهمات",
+          "name_fr": "Pertes sur créances liées à des participations",
+          "description_ar": "خسائر عن حقوق مرتبطة بمساهمات.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "66"
+        },
+        {
+          "code": "665",
+          "name_ar": "فارق التقييم عن أصول مالية – نواقص القيمة",
+          "name_fr": "Ecart d'évaluation sur actifs financiers – Moins – values",
+          "description_ar": "نواقص القيمة الناتجة عن تقييم أصول مالية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "66"
+        },
+        {
+          "code": "666",
+          "name_ar": "خسائر الصرف",
+          "name_fr": "Pertes de change",
+          "description_ar": "خسائر ناتجة عن فروق الصرف.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "66"
+        },
+        {
+          "code": "667",
+          "name_ar": "الخسائر الصافية عن التنازل عن الأصول المالية",
+          "name_fr": "Pertes nettes sur cessions d'actifs financiers",
+          "description_ar": "خسائر صافية عند التنازل عن أصول مالية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "66"
+        },
+        {
+          "code": "668",
+          "name_ar": "الأعباء المالية الأخرى",
+          "name_fr": "Autres charges financières",
+          "description_ar": "أعباء مالية أخرى.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "66"
+        },
+        {
+          "code": "67",
+          "name_ar": "العناصر غير العادية – الأعباء",
+          "name_fr": "Eléments extraordinaires (charges)",
+          "description_ar": "عناصر غير عادية في أعباء المؤسسة (غير متكررة وخارج الاستغلال العادي).",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "68",
+          "name_ar": "المخصصات للإهتلاكات ، والمؤونات وخسائر القيمة",
+          "name_fr": "Dotations aux amortissements provisions et pertes de valeur",
+          "description_ar": "مخصصات الاهتلاك والمؤونات وخسائر القيمة المسجلة كأعباء.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "681",
+          "name_ar": "المخصصات للإهتلاكات والمؤونات وخسائر القيمة والأصول غير الجارية",
+          "name_fr": "Dotations aux amortissements, provision, et pertes de valeur, actifs non courants",
+          "description_ar": "مخصصات اهتلاك ومؤونات وخسائر قيمة للأصول غير الجارية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "68"
+        },
+        {
+          "code": "6811",
+          "name_ar": "مخصصات اهتلاك الأصول الثابتة",
+          "name_fr": "Dotations aux amortissements des immobilisations",
+          "description_ar": "قسط اهتلاك السنة المسجَّل كعبء على التثبيتات المعنوية والعينية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "681"
+        },
+        {
+          "code": "682",
+          "name_ar": "المخصصات للإهتلاكات والمؤونات وخسائر قيمة السلع الموضوعة موضع الامتياز",
+          "name_fr": "Dotation aux amortissements, provision et pertes de valeur des biens mis en concession",
+          "description_ar": "مخصصات اهتلاك ومؤونات للتثبيتات الموضوعة موضع امتياز.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "68"
+        },
+        {
+          "code": "685",
+          "name_ar": "المخصصات للإهتلاكات والمؤونات وخسائر القيمة – الأصول الجارية",
+          "name_fr": "Dotation aux amortissements, provisions et pertes de valeur, actifs courants",
+          "description_ar": "مخصصات مؤونات وخسائر قيمة للأصول الجارية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "68"
+        },
+        {
+          "code": "686",
+          "name_ar": "المخصصات للإهتلاكات والمؤونات وخسائر القيمة – العناصر المالية",
+          "name_fr": "Dotation aux amortissements provisions et pertes de valeur – éléments financiers",
+          "description_ar": "مخصصات مؤونات وخسائر قيمة للعناصر المالية.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "68"
+        },
+        {
+          "code": "69",
+          "name_ar": "الضرائب عن النتائج وما يماثلها",
+          "name_fr": "Impôts sur les résultats et assimilés",
+          "description_ar": "ضرائب على النتائج وما يماثلها.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "692",
+          "name_ar": "فرض الضريبة المؤجلة عن الأصول",
+          "name_fr": "Imposition différée actif",
+          "description_ar": "ضريبة مؤجلة ناتجة عن فروق مؤقتة تخص الأصول.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "69"
+        },
+        {
+          "code": "693",
+          "name_ar": "فرض الضريبة المؤجلة عن الخصوم",
+          "name_fr": "Imposition différée passif",
+          "description_ar": "ضريبة مؤجلة ناتجة عن فروق مؤقتة تخص الخصوم.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "69"
+        },
+        {
+          "code": "695",
+          "name_ar": "الضرائب عن الأرباح المبنية على نتائج الأنشطة العادية",
+          "name_fr": "Impôts sur les bénéfices basés sur le résultat des activités ordinaires",
+          "description_ar": "ضريبة على أرباح الأنشطة العادية (الضريبة على أرباح الشركات أو الدخل الإجمالي).",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "69"
+        },
+        {
+          "code": "698",
+          "name_ar": "الضرائب الأخرى عن النتائج",
+          "name_fr": "Autres impôts sur les résultats",
+          "description_ar": "ضرائب أخرى على النتائج.",
+          "normal_balance_ar": "مدين",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "69"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name_ar": "حسابات المنتوجات",
+      "name_fr": "Comptes de produits",
+      "color": "#ee95cd",
+      "accounts": [
+        {
+          "code": "70",
+          "name_ar": "المبيعات وأداء الخدمات",
+          "name_fr": "Ventes de marchandises et produits fabriqués, ventes de prestations de service et produits annexes",
+          "description_ar": "إيرادات بيع البضائع والمنتجات المصنعة وأداء الخدمات؛ الحساب الرئيسي لرقم الأعمال.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "r",
+          "statement_note_ar": "جدول النتائج: رقم الأعمال",
+          "parent": ""
+        },
+        {
+          "code": "700",
+          "name_ar": "المبيعات من البضائع",
+          "name_fr": "Ventes de marchandises",
+          "description_ar": "مبيعات البضائع كما اشتُريت.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "701",
+          "name_ar": "المبيعات من المنتجات التامة الصنع",
+          "name_fr": "Ventes de produits finis",
+          "description_ar": "مبيعات المنتجات التامة الصنع.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "702",
+          "name_ar": "المبيعات من المنتجات الوسيطة",
+          "name_fr": "Ventes de produits intermédiaires",
+          "description_ar": "مبيعات المنتجات الوسيطة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "703",
+          "name_ar": "المبيعات من المنتجات المتبقية",
+          "name_fr": "Ventes de produits résiduels",
+          "description_ar": "مبيعات المنتجات المتبقية (مخلفات ومواد مسترجعة).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "704",
+          "name_ar": "مبيعات الأشغال",
+          "name_fr": "Vente de travaux",
+          "description_ar": "مبيعات أشغال أُنجزت للزبائن.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "705",
+          "name_ar": "مبيعات الدراسات",
+          "name_fr": "Vente d'études",
+          "description_ar": "مبيعات دراسات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "706",
+          "name_ar": "تقديم الخدمات الأخرى",
+          "name_fr": "Autres prestations de services",
+          "description_ar": "إيرادات تقديم الخدمات الأخرى.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "708",
+          "name_ar": "منتوجات الأنشطة الملحقة",
+          "name_fr": "Produits des activités annexes",
+          "description_ar": "منتوجات أنشطة ملحقة غير رئيسية (إيجار، نقل...).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "709",
+          "name_ar": "التخفيضات والتنزيلات والمحسومات الممنوحة",
+          "name_fr": "Rabais, remises et ristournes accordés",
+          "description_ar": "تخفيضات وتنزيلات وتسهيلات منحتها المؤسسة للزبائن، وتُخصم من المبيعات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "70"
+        },
+        {
+          "code": "72",
+          "name_ar": "الإنتاج المخزَّن أو المنتقَص من المخزون",
+          "name_fr": "Production stockée ou déstockée",
+          "description_ar": "تغيّر مخزون المنتجات وقيد التنفيذ: موجب عند الزيادة وسالب عند النقصان (فروعه 723 و724).",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": "r",
+          "statement_note_ar": "جدول النتائج: إنتاج السنة المالية (تغير المخزونات)",
+          "parent": ""
+        },
+        {
+          "code": "723",
+          "name_ar": "تغير المخزونات الجارية",
+          "name_fr": "Variation de stocks d'encours",
+          "description_ar": "تغير مخزون الإنتاج قيد التنفيذ بين أول السنة وآخرها.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "72"
+        },
+        {
+          "code": "724",
+          "name_ar": "تغير المخزونات من المنتجات",
+          "name_fr": "Variation de stocks de produits",
+          "description_ar": "تغير مخزون المنتجات التامة والوسيطة بين أول السنة وآخرها.",
+          "normal_balance_ar": "مدين أو دائن حسب الحالة",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "72"
+        },
+        {
+          "code": "73",
+          "name_ar": "الإنتاج المثبَّت",
+          "name_fr": "Production immobilisée",
+          "description_ar": "ما أنتجته المؤسسة لحاجتها الخاصة وأدرجته ضمن التثبيتات (فروعه 731 و732).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "r",
+          "statement_note_ar": "جدول النتائج: إنتاج السنة المالية (الإنتاج المثبّت)",
+          "parent": ""
+        },
+        {
+          "code": "731",
+          "name_ar": "الإنتاج المثبت للأصول المعنوية",
+          "name_fr": "Production immobilisée d'actifs incorporels",
+          "description_ar": "إنتاج المؤسسة لنفسها من تثبيتات معنوية، ويُدرج في التثبيتات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "73"
+        },
+        {
+          "code": "732",
+          "name_ar": "الإنتاج المثبت للأصول العينية",
+          "name_fr": "Production immobilisée d'actifs corporels",
+          "description_ar": "إنتاج المؤسسة لنفسها من تثبيتات عينية، ويُدرج في التثبيتات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "73"
+        },
+        {
+          "code": "74",
+          "name_ar": "إعانات الاستغلال",
+          "name_fr": "Subvention d'exploitation",
+          "description_ar": "إعانات تتلقاها المؤسسة من الدولة أو غيرها لدعم نشاطها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "r",
+          "statement_note_ar": "جدول النتائج: منتوجات الاستغلال",
+          "parent": ""
+        },
+        {
+          "code": "741",
+          "name_ar": "إعانة التوازن",
+          "name_fr": "Subvention d'équilibre",
+          "description_ar": "إعانة تُمنح لتغطية عجز استغلال المؤسسة وتوازنها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "74"
+        },
+        {
+          "code": "748",
+          "name_ar": "إعانات أخرى للإستغلال",
+          "name_fr": "Autres subventions d'exploitation",
+          "description_ar": "إعانات أخرى للاستغلال.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "74"
+        },
+        {
+          "code": "75",
+          "name_ar": "المنتوجات العملياتية الأخرى",
+          "name_fr": "Autres produits opérationnels",
+          "description_ar": "منتوجات عملياتية أخرى غير المبيعات والإنتاج المثبت والإعانات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "751",
+          "name_ar": "الأتاوى عن الإمتياز والبراءات والتراخيص والبرامج المعلوماتية والقيم المماثلة",
+          "name_fr": "Redevances pour concession brevets, licences, logiciels et valeurs similaires",
+          "description_ar": "أتاوى تقبضها المؤسسة عن امتيازات وبراءات وبرامج تمنحها للغير.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "75"
+        },
+        {
+          "code": "752",
+          "name_ar": "فوائض القيمة عن خروج الأصول المثبتة غير المالية",
+          "name_fr": "Plus values sur sorties d'actifs immobilisés non financiers",
+          "description_ar": "فوائض قيمة عند التنازل عن تثبيتات غير مالية بسعر أعلى من قيمتها المحاسبية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "75"
+        },
+        {
+          "code": "753",
+          "name_ar": "أتعاب الحضور وأتعاب أعضاء الإداريين أو المسيرين",
+          "name_fr": "Jeton de présence et rémunérations d'administrateurs ou de gérants",
+          "description_ar": "أتعاب حضور وأتعاب إداريين أو مسيّرين تقبضها المؤسسة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "75"
+        },
+        {
+          "code": "754",
+          "name_ar": "أقساط إعانات الإستثمار المحولة لنتيجة السنة المالية",
+          "name_fr": "Quotes – parts de subventions d'investissement virée au résultat de l'exercice",
+          "description_ar": "حصة السنة من إعانات الاستثمار المحوَّلة من الأموال الخاصة إلى النتيجة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "75"
+        },
+        {
+          "code": "755",
+          "name_ar": "قسط النتيجة عن العمليات التي تمت بصورة مشتركة",
+          "name_fr": "Quote–part de résultat sur opérations faites en commun",
+          "description_ar": "حصة المؤسسة من أرباح عمليات مشتركة مع غيرها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "75"
+        },
+        {
+          "code": "756",
+          "name_ar": "المدخولات عن الحسابات الدائنة المهتلكة",
+          "name_fr": "Rentrées sur créances amorties",
+          "description_ar": "مبالغ قُبضت عن حقوق سبق إهتلاكها (شُطبت) كخسارة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "75"
+        },
+        {
+          "code": "757",
+          "name_ar": "المنتوجات الإستثنائية عن عمليات التسيير",
+          "name_fr": "Produits exceptionnels sur opérations de gestion",
+          "description_ar": "منتوجات استثنائية تتعلق بعمليات التسيير.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "75"
+        },
+        {
+          "code": "758",
+          "name_ar": "المنتوجات الأخرى للتسيير الجاري",
+          "name_fr": "Autres produits de gestion courante",
+          "description_ar": "منتوجات أخرى للتسيير الجاري.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "75"
+        },
+        {
+          "code": "76",
+          "name_ar": "المنتوجات المالية",
+          "name_fr": "Produits financiers",
+          "description_ar": "فوائد وأرباح التوظيفات وأرباح الصرف ونحوها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": "r",
+          "statement_note_ar": "جدول النتائج: المنتوجات المالية",
+          "parent": ""
+        },
+        {
+          "code": "761",
+          "name_ar": "منتوجات المساهمات",
+          "name_fr": "Produits des participations",
+          "description_ar": "عائدات المساهمات في مؤسسات أخرى (أرباح موزعة).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "76"
+        },
+        {
+          "code": "762",
+          "name_ar": "عائدات الأصول المالية",
+          "name_fr": "Revenus des actifs financiers",
+          "description_ar": "عائدات الأصول المالية (فوائد وأرباح سندات).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "76"
+        },
+        {
+          "code": "763",
+          "name_ar": "عائدات الحسابات الدائنة",
+          "name_fr": "Revenus de créances",
+          "description_ar": "عائدات الحسابات الدائنة (فوائد القروض الممنوحة).",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "76"
+        },
+        {
+          "code": "765",
+          "name_ar": "فارق التقييم عن الأصول المالية – فوائض القيمة",
+          "name_fr": "Ecart d'évaluation sur actifs financiers, Plus–values",
+          "description_ar": "فوائض القيمة الناتجة عن تقييم أصول مالية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "76"
+        },
+        {
+          "code": "766",
+          "name_ar": "أرباح الصرف",
+          "name_fr": "Gains de change",
+          "description_ar": "أرباح ناتجة عن فروق الصرف.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "76"
+        },
+        {
+          "code": "767",
+          "name_ar": "الأرباح الصافية عن عمليات التنازل عن أصول مالية",
+          "name_fr": "Profits nets sur cession d'actifs financiers",
+          "description_ar": "أرباح صافية عند التنازل عن أصول مالية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "76"
+        },
+        {
+          "code": "768",
+          "name_ar": "المنتوجات المالية الأخرى",
+          "name_fr": "Autres produits financiers",
+          "description_ar": "منتوجات مالية أخرى.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "76"
+        },
+        {
+          "code": "77",
+          "name_ar": "العناصر غير العادية المنتجات",
+          "name_fr": "Eléments extraordinaires (Produits)",
+          "description_ar": "عناصر غير عادية في منتوجات المؤسسة.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "78",
+          "name_ar": "الإسترجاعات عن خسائر القيمة و المؤونات",
+          "name_fr": "Reprises sur pertes de valeur et provisions",
+          "description_ar": "استرجاعات خسائر القيمة والمؤونات التي زال سببها.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": ""
+        },
+        {
+          "code": "781",
+          "name_ar": "إسترجاعات الإستغلال عن خسائر القيمة والمؤونات – الأصول غير الجارية",
+          "name_fr": "Reprises d'exploitation sur pertes de valeur et provisions actifs non courant",
+          "description_ar": "استرجاعات استغلال عن خسائر قيمة ومؤونات الأصول غير الجارية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "78"
+        },
+        {
+          "code": "785",
+          "name_ar": "إسترجاعات الإستغلال عن خسائر القيمة والمؤونات الأصول الجارية",
+          "name_fr": "Reprises d'exploitation sur pertes de valeur et provisions – actifs courants",
+          "description_ar": "استرجاعات استغلال عن خسائر قيمة ومؤونات الأصول الجارية.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "78"
+        },
+        {
+          "code": "786",
+          "name_ar": "الإسترجاعات المالية عن خسائر القيمة والمؤونات",
+          "name_fr": "Reprises financières sur pertes de valeur et provisions",
+          "description_ar": "استرجاعات مالية عن خسائر قيمة ومؤونات.",
+          "normal_balance_ar": "دائن",
+          "statement_flag": null,
+          "statement_note_ar": "",
+          "parent": "78"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "title_ar": "بيع بالأجل",
+      "prompt_ar": "بيع بضاعة بالأجل إلى زبون بمبلغ 100,000.00 دج (بدون رسم، تبسيطاً).",
+      "lines": [
+        {
+          "account": "41",
+          "side": "d",
+          "amount": 100000
+        },
+        {
+          "account": "70",
+          "side": "c",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "title_ar": "تحصيل من زبون",
+      "prompt_ar": "تحصيل 60,000.00 دج من زبون عن طريق البنك.",
+      "lines": [
+        {
+          "account": "51",
+          "side": "d",
+          "amount": 60000
+        },
+        {
+          "account": "41",
+          "side": "c",
+          "amount": 60000
+        }
+      ]
+    },
+    {
+      "title_ar": "تغذية الصندوق",
+      "prompt_ar": "سحب 20,000.00 دج نقداً من البنك لتغذية الصندوق.",
+      "lines": [
+        {
+          "account": "53",
+          "side": "d",
+          "amount": 20000
+        },
+        {
+          "account": "51",
+          "side": "c",
+          "amount": 20000
+        }
+      ]
+    }
+  ],
+  "trial_balance": [
+    {
+      "account": "21",
+      "side": "d",
+      "amount": 1000000
+    },
+    {
+      "account": "281",
+      "side": "c",
+      "amount": 200000
+    },
+    {
+      "account": "30",
+      "side": "d",
+      "amount": 300000
+    },
+    {
+      "account": "41",
+      "side": "d",
+      "amount": 250000
+    },
+    {
+      "account": "51",
+      "side": "d",
+      "amount": 150000
+    },
+    {
+      "account": "53",
+      "side": "d",
+      "amount": 50000
+    },
+    {
+      "account": "101",
+      "side": "c",
+      "amount": 880000
+    },
+    {
+      "account": "40",
+      "side": "c",
+      "amount": 150000
+    },
+    {
+      "account": "16",
+      "side": "c",
+      "amount": 400000
+    },
+    {
+      "account": "70",
+      "side": "c",
+      "amount": 900000
+    },
+    {
+      "account": "60",
+      "side": "d",
+      "amount": 500000
+    },
+    {
+      "account": "63",
+      "side": "d",
+      "amount": 250000
+    },
+    {
+      "account": "66",
+      "side": "d",
+      "amount": 30000
+    }
+  ],
+  "quiz": [
+    {
+      "prompt_ar": "في أي صنف تُسجَّل حسابات الأعباء؟",
+      "options": [
+        "الصنف 4",
+        "الصنف 6",
+        "الصنف 7"
+      ],
+      "correct_index": 1,
+      "hint_ar": "الأعباء تغذي جدول حسابات النتائج.",
+      "explanation_ar": "حسابات الأعباء هي الصنف 6 وحسابات المنتوجات الصنف 7، وكلاهما يغذي جدول حسابات النتائج."
+    },
+    {
+      "prompt_ar": "ما الرصيد الطبيعي لحساب الموردين (40)؟",
+      "options": [
+        "مدين",
+        "دائن"
+      ],
+      "correct_index": 1,
+      "hint_ar": "الموردون ديون على المؤسسة.",
+      "explanation_ar": "الموردون التزام على المؤسسة: يزيد حسابهم بالدائن عند الشراء بالأجل وينقص بالمدين عند التسديد."
+    },
+    {
+      "prompt_ar": "أين يظهر حساب البنوك (51) في الميزانية؟",
+      "options": [
+        "الأصول الجارية",
+        "الخصوم غير الجارية",
+        "جدول حسابات النتائج"
+      ],
+      "correct_index": 0,
+      "hint_ar": "هي أموال المؤسسة المودعة لدى البنك.",
+      "explanation_ar": "الأموال المودعة لدى البنوك أصل من أصول الخزينة ضمن الأصول الجارية."
+    },
+    {
+      "prompt_ar": "كيف يظهر حساب اهتلاكات التثبيتات (28) في الميزانية؟",
+      "options": [
+        "يُضاف إلى التثبيتات",
+        "يُخصم من التثبيتات",
+        "يُدرج في الخصوم"
+      ],
+      "correct_index": 1,
+      "hint_ar": "يعبّر عن استهلاك قيمة التثبيت.",
+      "explanation_ar": "مجمّع الاهتلاك يُخصم من التثبيتات للوصول إلى قيمتها الصافية."
+    },
+    {
+      "prompt_ar": "عند بيع بضاعة بالأجل، ما الطرف المدين في القيد المبسط؟",
+      "options": [
+        "الزبائن (41)",
+        "المبيعات (70)",
+        "الصندوق (53)"
+      ],
+      "correct_index": 0,
+      "hint_ar": "اكتسبت المؤسسة حقاً على الزبون.",
+      "explanation_ar": "يزيد حساب الزبائن بالمدين لأن للمؤسسة مستحقاً عليهم، ويُقيَّد الإيراد 70 بالدائن."
+    },
+    {
+      "prompt_ar": "بيعت بضاعة بالأجل لزبون (بدون رسم، تبسيطاً). ما القيد الصحيح؟",
+      "options": [
+        "مدين 411 — دائن 700",
+        "مدين 700 — دائن 411",
+        "مدين 53 — دائن 411",
+        "مدين 411 — دائن 600"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الزبون صار مديناً للمؤسسة، والبضاعة المبيعة منتوج.",
+      "explanation_ar": "يُدين حساب الزبائن 411 بقيمة البيع ويُدائن حساب مبيعات البضائع 700."
+    },
+    {
+      "prompt_ar": "حصّلت المؤسسة دين زبون بشيك أُودع في البنك. ما القيد الصحيح؟",
+      "options": [
+        "مدين 512 — دائن 411",
+        "مدين 411 — دائن 512",
+        "مدين 53 — دائن 700",
+        "مدين 512 — دائن 700"
+      ],
+      "correct_index": 0,
+      "hint_ar": "البنك زاد، ودين الزبون انقضى.",
+      "explanation_ar": "يُدين حساب البنك 512 ويُدائن حساب الزبائن 411 لانقضاء الدين."
+    },
+    {
+      "prompt_ar": "دُفعت أجور المستخدمين نقداً من الصندوق (بدون أعباء اجتماعية، تبسيطاً). ما القيد الصحيح؟",
+      "options": [
+        "مدين 631 — دائن 53",
+        "مدين 53 — دائن 631",
+        "مدين 421 — دائن 631",
+        "مدين 631 — دائن 512"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الأجور عبء، والصندوق نقص.",
+      "explanation_ar": "يُدين عبء أجور المستخدمين 631 ويُدائن الصندوق 53."
+    },
+    {
+      "prompt_ar": "سُحب مبلغ من البنك لتغذية الصندوق (تبسيطاً دون حساب التحويلات الداخلية 58). ما القيد الصحيح؟",
+      "options": [
+        "مدين 53 — دائن 512",
+        "مدين 512 — دائن 53",
+        "مدين 53 — دائن 411",
+        "مدين 631 — دائن 53"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الصندوق زاد والبنك نقص.",
+      "explanation_ar": "يُدين الصندوق 53 ويُدائن البنك 512. وقد تُستعمل التحويلات الداخلية 58 كحساب وسيط."
+    },
+    {
+      "prompt_ar": "سُجّل قسط اهتلاك السنة للتثبيتات العينية. ما القيد الصحيح؟",
+      "options": [
+        "مدين 681 — دائن 281",
+        "مدين 281 — دائن 681",
+        "مدين 211 — دائن 281",
+        "مدين 681 — دائن 211"
+      ],
+      "correct_index": 0,
+      "hint_ar": "المخصص عبء، والاهتلاك المتراكم يُخصم من التثبيت.",
+      "explanation_ar": "يُدين عبء المخصصات 681 ويُدائن اهتلاك التثبيتات العينية 281."
+    },
+    {
+      "prompt_ar": "اقترضت المؤسسة قرضاً طويل الأجل من بنك وأودعته في حسابها. ما القيد الصحيح؟",
+      "options": [
+        "مدين 512 — دائن 164",
+        "مدين 164 — دائن 512",
+        "مدين 512 — دائن 661",
+        "مدين 53 — دائن 101"
+      ],
+      "correct_index": 0,
+      "hint_ar": "البنك زاد ودين القرض ظهر.",
+      "explanation_ar": "يُدين البنك 512 ويُدائن حساب الاقتراضات لدى مؤسسات القرض 164."
+    },
+    {
+      "prompt_ar": "سدّد الشركاء رأس المال المكتتب نقداً (تبسيطاً). ما القيد الصحيح؟",
+      "options": [
+        "مدين 53 — دائن 101",
+        "مدين 101 — دائن 53",
+        "مدين 53 — دائن 106",
+        "مدين 101 — دائن 12"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الصندوق زاد وحقوق الشركاء ظهرت.",
+      "explanation_ar": "يُدين الصندوق 53 ويُدائن رأس المال الصادر 101."
+    },
+    {
+      "prompt_ar": "اشترت المؤسسة معدات صناعية بالأجل. ما القيد الصحيح؟",
+      "options": [
+        "مدين 215 — دائن 404",
+        "مدين 215 — دائن 401",
+        "مدين 605 — دائن 404",
+        "مدين 404 — دائن 215"
+      ],
+      "correct_index": 0,
+      "hint_ar": "المعدات تثبيت، والمورد مورّد تثبيتات.",
+      "explanation_ar": "يُدين حساب المنشآت والمعدات 215 ويُدائن موردي التثبيتات 404 (وليس 401 لأنه للمخزونات والخدمات)."
+    },
+    {
+      "prompt_ar": "دُفع إيجار الشهر بشيك بنكي. ما القيد الصحيح؟",
+      "options": [
+        "مدين 613 — دائن 512",
+        "مدين 512 — دائن 613",
+        "مدين 613 — دائن 53",
+        "مدين 614 — دائن 411"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الإيجار عبء خدمات خارجية، والدفع من البنك.",
+      "explanation_ar": "يُدين الإيجارات 613 ويُدائن البنك 512."
+    },
+    {
+      "prompt_ar": "سُدّد دين مورد بتحويل بنكي. ما القيد الصحيح؟",
+      "options": [
+        "مدين 401 — دائن 512",
+        "مدين 512 — دائن 401",
+        "مدين 401 — دائن 53",
+        "مدين 411 — دائن 512"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الدين انقضى والبنك نقص.",
+      "explanation_ar": "يُدين الموردون 401 ويُدائن البنك 512."
+    },
+    {
+      "prompt_ar": "دُفعت فائدة قرض من البنك. ما القيد الصحيح؟",
+      "options": [
+        "مدين 661 — دائن 512",
+        "مدين 512 — دائن 661",
+        "مدين 761 — دائن 512",
+        "مدين 661 — دائن 164"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الفائدة عبء مالي.",
+      "explanation_ar": "يُدين أعباء الفوائد 661 ويُدائن البنك 512."
+    },
+    {
+      "prompt_ar": "قبضت المؤسسة إعانة استغلال في حسابها البنكي. ما القيد الصحيح؟",
+      "options": [
+        "مدين 512 — دائن 74",
+        "مدين 74 — دائن 512",
+        "مدين 512 — دائن 131",
+        "مدين 441 — دائن 74"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الإعانة منتوج استغلال.",
+      "explanation_ar": "يُدين البنك 512 ويُدائن إعانات الاستغلال 74."
+    },
+    {
+      "prompt_ar": "أي صنف يجمع حسابات الأعباء؟",
+      "options": [
+        "الصنف 6",
+        "الصنف 7",
+        "الصنف 4",
+        "الصنف 5"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الأعباء مقابل المنتوجات.",
+      "explanation_ar": "الصنف 6 للأعباء والصنف 7 للمنتوجات."
+    },
+    {
+      "prompt_ar": "ما الحساب الذي يُظهر نتيجة السنة المالية؟",
+      "options": [
+        "12",
+        "11",
+        "10",
+        "69"
+      ],
+      "correct_index": 0,
+      "hint_ar": "يحمل رقم النتيجة بعد الإقفال.",
+      "explanation_ar": "الحساب 12 هو نتيجة السنة المالية، والحساب 11 للأرباح أو الخسائر المرحّلة."
+    },
+    {
+      "prompt_ar": "ما أثر الحساب 281 في الميزانية؟",
+      "options": [
+        "يُخصم من التثبيتات العينية في الأصول",
+        "يُضاف إلى الأموال الخاصة",
+        "يظهر ضمن الخصوم الجارية",
+        "يظهر في جدول النتائج كمنتوج"
+      ],
+      "correct_index": 0,
+      "hint_ar": "هو اهتلاك متراكم.",
+      "explanation_ar": "الاهتلاك المتراكم يظهر في عمود الاهتلاكات والمؤونات ويُخصم من القيمة الخام للأصل."
+    },
+    {
+      "prompt_ar": "ما طبيعة الحساب 409 «الموردون المدينون» في الغالب؟",
+      "options": [
+        "أصل: مبالغ دُفعت مقدماً للموردين",
+        "خصم: ديون للموردين",
+        "منتوج للمؤسسة",
+        "أموال خاصة"
+      ],
+      "correct_index": 0,
+      "hint_ar": "«المدينون» تعني أنهم مدينون للمؤسسة.",
+      "explanation_ar": "الموردون المدينون حقوق للمؤسسة على مورديها (تسبيقات أو تخفيضات متوقعة)."
+    },
+    {
+      "prompt_ar": "ما الفرق بين الحسابين 411 و419؟",
+      "options": [
+        "411 ديون الزبائن (مدين) و419 تسبيقات مستلمة منهم (دائن)",
+        "411 دائن و419 مدين",
+        "كلاهما من حسابات الأعباء",
+        "كلاهما من الأموال الخاصة"
+      ],
+      "correct_index": 0,
+      "hint_ar": "الأول حق على الزبون والثاني التزام تجاهه.",
+      "explanation_ar": "411 يسجل ما يدين به الزبائن للمؤسسة، و419 يسجل ما قبضته المؤسسة مقدماً أو ما يجب منحه لهم."
+    },
+    {
+      "prompt_ar": "أي حساب يسجل التخفيضات التي حصلت عليها المؤسسة على مشترياتها؟",
+      "options": [
+        "609",
+        "709",
+        "600",
+        "619"
+      ],
+      "correct_index": 0,
+      "hint_ar": "هي تخفيض من أعباء الشراء.",
+      "explanation_ar": "609 للتخفيضات المحصَّل عليها على المشتريات، و709 لتلك الممنوحة للزبائن، و619 للخدمات الخارجية."
+    },
+    {
+      "prompt_ar": "أي حساب مما يلي رصيده الطبيعي دائن؟",
+      "options": [
+        "701 مبيعات المنتجات التامة",
+        "601 المواد الأولية",
+        "215 المنشآت التقنية",
+        "512 بنوك الحسابات الجارية"
+      ],
+      "correct_index": 0,
+      "hint_ar": "المنتوجات تُقيَّد في الجهة الدائنة.",
+      "explanation_ar": "حسابات المنتوجات (الصنف 7) رصيدها دائن، أما المشتريات والمنشآت والبنوك فمدينة غالباً."
+    },
+    {
+      "prompt_ar": "ما الذي يسجله الحساب 709؟",
+      "options": [
+        "تخفيضات وتنزيلات منحتها المؤسسة للزبائن",
+        "تخفيضات حصلت عليها المؤسسة من مورديها",
+        "مبيعات الأشغال",
+        "مبيعات الدراسات"
+      ],
+      "correct_index": 0,
+      "hint_ar": "«الممنوحة» أي من المؤسسة إلى الزبائن.",
+      "explanation_ar": "709 يُخصم من المبيعات، ورصيده مدين خلافاً لباقي حسابات الصنف 7."
+    },
+    {
+      "prompt_ar": "أين يُسجَّل الرسم على القيمة المضافة المحصَّل من الزبائن؟",
+      "options": [
+        "الحساب 445 (الدولة، الرسوم على رقم الأعمال)",
+        "الحساب 411",
+        "الحساب 70",
+        "الحساب 64"
+      ],
+      "correct_index": 0,
+      "hint_ar": "هو مبلغ تدين به المؤسسة للدولة.",
+      "explanation_ar": "حسابات الرسم على القيمة المضافة تُقيَّد ضمن الحساب 445 لأنه دين أو حق تجاه الدولة."
+    },
+    {
+      "prompt_ar": "أي حساب يسجل حصص الأرباح المستحقة للشركاء ولم تُدفع بعد؟",
+      "options": [
+        "457",
+        "455",
+        "101",
+        "106"
+      ],
+      "correct_index": 0,
+      "hint_ar": "«الحصص الواجب دفعها».",
+      "explanation_ar": "457 للحصص الواجب دفعها، و455 للحسابات الجارية للشركاء."
+    },
+    {
+      "prompt_ar": "بعد إقفال السنة، إلى أين تُرحَّل نتيجة الحساب 12 بحسب قرار التوزيع؟",
+      "options": [
+        "إلى الحساب 11 (ترحيل من جديد) أو الاحتياطيات 106",
+        "إلى الحساب 70",
+        "إلى الحساب 60",
+        "إلى الحساب 512"
+      ],
+      "correct_index": 0,
+      "hint_ar": "تعود إلى الأموال الخاصة.",
+      "explanation_ar": "يُوزَّع الربح بين الاحتياطيات والأرباح المرحّلة (وحصص الشركاء)، فتبقى النتيجة في الأموال الخاصة."
+    },
+    {
+      "prompt_ar": "أي صنفان لا يظهران في الميزانية بل في جدول حسابات النتائج؟",
+      "options": [
+        "الصنفان 6 و7",
+        "الصنفان 1 و2",
+        "الصنف 4",
+        "الصنف 5"
+      ],
+      "correct_index": 0,
+      "hint_ar": "أحدهما أعباء والآخر منتوجات.",
+      "explanation_ar": "حسابات الأعباء والمنتوجات تُقفل في النتيجة، فتظهر في جدول حسابات النتائج لا في الميزانية."
+    }
+  ],
+  "statements": {
+    "bilan_actif": {
+      "title_fr": "BILAN (ACTIF)",
+      "title_ar": "الميزانية (الأصول)",
+      "cols": [
+        "brut",
+        "amort",
+        "net"
+      ],
+      "lines": [
+        {
+          "id": "a_nc",
+          "kind": "header",
+          "fr": "ACTIF NON COURANT",
+          "ar": "الأصول غير الجارية",
+          "lvl": 0
+        },
+        {
+          "id": "a_goodwill",
+          "kind": "item",
+          "fr": "Écarts d'acquisition (ou goodwill)",
+          "ar": "فارق الاقتناء (الشهرة)",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "207",
+              "n": "d"
+            }
+          ],
+          "amort": [
+            {
+              "a": "2807",
+              "n": "c"
+            },
+            {
+              "a": "2907",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_incorp",
+          "kind": "item",
+          "fr": "Immobilisations incorporelles",
+          "ar": "التثبيتات المعنوية",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "20",
+              "n": "d",
+              "x": [
+                "207"
+              ]
+            }
+          ],
+          "amort": [
+            {
+              "a": "280",
+              "n": "c",
+              "x": [
+                "2807"
+              ]
+            },
+            {
+              "a": "290",
+              "n": "c",
+              "x": [
+                "2907"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a_corp",
+          "kind": "item",
+          "fr": "Immobilisations corporelles",
+          "ar": "التثبيتات العينية",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "21",
+              "n": "d"
+            },
+            {
+              "a": "22",
+              "n": "d",
+              "rev": [
+                "229"
+              ]
+            }
+          ],
+          "amort": [
+            {
+              "a": "281",
+              "n": "c"
+            },
+            {
+              "a": "282",
+              "n": "c"
+            },
+            {
+              "a": "291",
+              "n": "c"
+            },
+            {
+              "a": "292",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_encours",
+          "kind": "item",
+          "fr": "Immobilisations en cours",
+          "ar": "التثبيتات الجاري إنجازها",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "23",
+              "n": "d"
+            }
+          ],
+          "amort": [
+            {
+              "a": "293",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_fin",
+          "kind": "header",
+          "fr": "Immobilisations financières",
+          "ar": "التثبيتات المالية",
+          "lvl": 1
+        },
+        {
+          "id": "a_mee",
+          "kind": "item",
+          "fr": "Titres mis en équivalence",
+          "ar": "سندات المؤسسات المشاركة (المعادلة)",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "265",
+              "n": "d"
+            }
+          ]
+        },
+        {
+          "id": "a_part",
+          "kind": "item",
+          "fr": "Autres participations et créances rattachées",
+          "ar": "مساهمات أخرى وحقوق ملحقة بها",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "26",
+              "n": "d",
+              "x": [
+                "265",
+                "269"
+              ]
+            }
+          ],
+          "amort": [
+            {
+              "a": "296",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_titres",
+          "kind": "item",
+          "fr": "Autres titres immobilisés",
+          "ar": "سندات مثبّتة أخرى",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "271",
+              "n": "d"
+            },
+            {
+              "a": "272",
+              "n": "d"
+            },
+            {
+              "a": "273",
+              "n": "d"
+            }
+          ],
+          "amort": [
+            {
+              "a": "297",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_prets",
+          "kind": "item",
+          "fr": "Prêts et autres actifs financiers non courant",
+          "ar": "قروض وأصول مالية أخرى غير جارية",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "274",
+              "n": "d"
+            },
+            {
+              "a": "275",
+              "n": "d"
+            },
+            {
+              "a": "276",
+              "n": "d"
+            }
+          ],
+          "amort": [
+            {
+              "a": "298",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_tnc",
+          "kind": "sum",
+          "fr": "TOTAL ACTIF NON COURANT",
+          "ar": "مجموع الأصول غير الجارية",
+          "lvl": 0,
+          "of": [
+            "a_goodwill",
+            "a_incorp",
+            "a_corp",
+            "a_encours",
+            "a_mee",
+            "a_part",
+            "a_titres",
+            "a_prets"
+          ]
+        },
+        {
+          "id": "a_c",
+          "kind": "header",
+          "fr": "ACTIF COURANT",
+          "ar": "الأصول الجارية",
+          "lvl": 0
+        },
+        {
+          "id": "a_stocks",
+          "kind": "item",
+          "fr": "Stocks et en-cours",
+          "ar": "المخزونات والمنتجات قيد التنفيذ",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "3",
+              "n": "d",
+              "x": [
+                "38",
+                "39"
+              ]
+            }
+          ],
+          "amort": [
+            {
+              "a": "39",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_creances",
+          "kind": "header",
+          "fr": "Créances et emplois assimilés",
+          "ar": "الحقوق والاستخدامات المماثلة",
+          "lvl": 1
+        },
+        {
+          "id": "a_clients",
+          "kind": "item",
+          "fr": "Clients",
+          "ar": "الزبائن",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "41",
+              "n": "d",
+              "split": true
+            }
+          ],
+          "amort": [
+            {
+              "a": "491",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_deb",
+          "kind": "item",
+          "fr": "Autres débiteurs",
+          "ar": "مدينون آخرون",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "40",
+              "n": "d",
+              "split": true
+            },
+            {
+              "a": "42",
+              "n": "d",
+              "split": true
+            },
+            {
+              "a": "43",
+              "n": "d",
+              "split": true
+            },
+            {
+              "a": "45",
+              "n": "d",
+              "split": true
+            },
+            {
+              "a": "46",
+              "n": "d",
+              "split": true
+            }
+          ],
+          "amort": [
+            {
+              "a": "495",
+              "n": "c"
+            },
+            {
+              "a": "496",
+              "n": "c"
+            },
+            {
+              "a": "498",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_imp",
+          "kind": "item",
+          "fr": "Impôts",
+          "ar": "الضرائب",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "44",
+              "n": "d",
+              "split": true
+            }
+          ]
+        },
+        {
+          "id": "a_autres",
+          "kind": "item",
+          "fr": "Autres actifs courants",
+          "ar": "أصول جارية أخرى",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "48",
+              "n": "d",
+              "split": true
+            }
+          ]
+        },
+        {
+          "id": "a_dispo",
+          "kind": "header",
+          "fr": "Disponibilités et assimilés",
+          "ar": "الموجودات وما يماثلها",
+          "lvl": 1
+        },
+        {
+          "id": "a_plac",
+          "kind": "item",
+          "fr": "Placements et autres actifs financiers courant",
+          "ar": "توظيفات وأصول مالية جارية أخرى",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "50",
+              "n": "d",
+              "rev": [
+                "509"
+              ]
+            },
+            {
+              "a": "52",
+              "n": "d",
+              "split": true
+            }
+          ],
+          "amort": [
+            {
+              "a": "59",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_treso",
+          "kind": "item",
+          "fr": "Trésorerie",
+          "ar": "الخزينة",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "51",
+              "n": "d",
+              "split": true
+            },
+            {
+              "a": "53",
+              "n": "d"
+            },
+            {
+              "a": "54",
+              "n": "d"
+            }
+          ]
+        },
+        {
+          "id": "a_tc",
+          "kind": "sum",
+          "fr": "TOTAL ACTIF COURANT",
+          "ar": "مجموع الأصول الجارية",
+          "lvl": 0,
+          "of": [
+            "a_stocks",
+            "a_clients",
+            "a_deb",
+            "a_imp",
+            "a_autres",
+            "a_plac",
+            "a_treso"
+          ]
+        },
+        {
+          "id": "a_total",
+          "kind": "sum",
+          "fr": "TOTAL GENERAL ACTIF",
+          "ar": "المجموع العام للأصول",
+          "lvl": 0,
+          "of": [
+            "a_tnc",
+            "a_tc"
+          ]
+        }
+      ]
+    },
+    "bilan_passif": {
+      "title_fr": "BILAN (PASSIF)",
+      "title_ar": "الميزانية (الخصوم)",
+      "cols": [
+        "val"
+      ],
+      "lines": [
+        {
+          "id": "p_cp",
+          "kind": "header",
+          "fr": "CAPITAUX PROPRES",
+          "ar": "الأموال الخاصة",
+          "lvl": 0
+        },
+        {
+          "id": "p_capital",
+          "kind": "item",
+          "fr": "Capital émis",
+          "ar": "رأس المال الصادر",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "101",
+              "n": "c"
+            },
+            {
+              "a": "109",
+              "n": "d",
+              "sign": -1
+            }
+          ]
+        },
+        {
+          "id": "p_reserves",
+          "kind": "item",
+          "fr": "Primes et réserves",
+          "ar": "علاوات واحتياطات",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "103",
+              "n": "c"
+            },
+            {
+              "a": "106",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "p_reeval",
+          "kind": "item",
+          "fr": "Ecarts de réévaluation",
+          "ar": "فوارق إعادة التقييم",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "104",
+              "n": "c",
+              "signed": true
+            },
+            {
+              "a": "105",
+              "n": "c",
+              "signed": true
+            }
+          ]
+        },
+        {
+          "id": "p_resultat",
+          "kind": "item",
+          "fr": "Résultat net",
+          "ar": "النتيجة الصافية",
+          "lvl": 1,
+          "ref": "x_net"
+        },
+        {
+          "id": "p_report",
+          "kind": "item",
+          "fr": "Autres capitaux propres - Report à nouveau",
+          "ar": "أموال خاصة أخرى - ترحيل من جديد",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "11",
+              "n": "c",
+              "signed": true
+            }
+          ]
+        },
+        {
+          "id": "p_t1",
+          "kind": "sum",
+          "fr": "TOTAL I",
+          "ar": "المجموع I",
+          "lvl": 0,
+          "of": [
+            "p_capital",
+            "p_reserves",
+            "p_reeval",
+            "p_resultat",
+            "p_report"
+          ]
+        },
+        {
+          "id": "p_nc",
+          "kind": "header",
+          "fr": "PASSIFS NON-COURANTS",
+          "ar": "الخصوم غير الجارية",
+          "lvl": 0
+        },
+        {
+          "id": "p_emprunts",
+          "kind": "item",
+          "fr": "Emprunts et dettes financières",
+          "ar": "قروض وديون مالية",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "16",
+              "n": "c",
+              "rev": [
+                "169"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p_imp_nc",
+          "kind": "item",
+          "fr": "Impôts (différés et provisionnés)",
+          "ar": "ضرائب (مؤجلة ومؤونة)",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "134",
+              "n": "c",
+              "signed": true
+            },
+            {
+              "a": "155",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "p_autres_nc",
+          "kind": "item",
+          "fr": "Autres dettes non courantes",
+          "ar": "ديون أخرى غير جارية",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "17",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "p_prov",
+          "kind": "item",
+          "fr": "Provisions et produits constatés d'avance",
+          "ar": "مؤونات ومنتوجات مثبتة مسبقاً",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "131",
+              "n": "c",
+              "signed": true
+            },
+            {
+              "a": "132",
+              "n": "c",
+              "signed": true
+            },
+            {
+              "a": "138",
+              "n": "c",
+              "signed": true
+            },
+            {
+              "a": "153",
+              "n": "c"
+            },
+            {
+              "a": "156",
+              "n": "c"
+            },
+            {
+              "a": "158",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "p_t2",
+          "kind": "sum",
+          "fr": "TOTAL PASSIFS NON-COURANTS II",
+          "ar": "مجموع الخصوم غير الجارية II",
+          "lvl": 0,
+          "of": [
+            "p_emprunts",
+            "p_imp_nc",
+            "p_autres_nc",
+            "p_prov"
+          ]
+        },
+        {
+          "id": "p_c",
+          "kind": "header",
+          "fr": "PASSIFS COURANTS",
+          "ar": "الخصوم الجارية",
+          "lvl": 0
+        },
+        {
+          "id": "p_four",
+          "kind": "item",
+          "fr": "Fournisseurs et comptes rattachés",
+          "ar": "الموردون والحسابات الملحقة",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "40",
+              "n": "c",
+              "split": true
+            }
+          ]
+        },
+        {
+          "id": "p_imp",
+          "kind": "item",
+          "fr": "Impôts",
+          "ar": "الضرائب",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "44",
+              "n": "c",
+              "split": true
+            }
+          ]
+        },
+        {
+          "id": "p_autres",
+          "kind": "item",
+          "fr": "Autres dettes",
+          "ar": "ديون أخرى",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "41",
+              "n": "c",
+              "split": true
+            },
+            {
+              "a": "42",
+              "n": "c",
+              "split": true
+            },
+            {
+              "a": "43",
+              "n": "c",
+              "split": true
+            },
+            {
+              "a": "45",
+              "n": "c",
+              "split": true
+            },
+            {
+              "a": "46",
+              "n": "c",
+              "split": true
+            },
+            {
+              "a": "48",
+              "n": "c",
+              "split": true
+            },
+            {
+              "a": "52",
+              "n": "c",
+              "split": true
+            }
+          ]
+        },
+        {
+          "id": "p_tresor",
+          "kind": "item",
+          "fr": "Trésorerie Passif",
+          "ar": "خزينة الخصوم",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "51",
+              "n": "c",
+              "split": true
+            }
+          ]
+        },
+        {
+          "id": "p_t3",
+          "kind": "sum",
+          "fr": "TOTAL PASSIFS COURANTS III",
+          "ar": "مجموع الخصوم الجارية III",
+          "lvl": 0,
+          "of": [
+            "p_four",
+            "p_imp",
+            "p_autres",
+            "p_tresor"
+          ]
+        },
+        {
+          "id": "p_total",
+          "kind": "sum",
+          "fr": "TOTAL GENERAL PASSIF",
+          "ar": "المجموع العام للخصوم",
+          "lvl": 0,
+          "of": [
+            "p_t1",
+            "p_t2",
+            "p_t3"
+          ]
+        }
+      ]
+    },
+    "tcr": {
+      "title_fr": "COMPTE DE RESULTAT (PAR NATURE)",
+      "title_ar": "جدول حسابات النتائج (حسب الطبيعة)",
+      "cols": [
+        "val"
+      ],
+      "lines": [
+        {
+          "id": "x_ca",
+          "kind": "item",
+          "fr": "Chiffre d'affaires",
+          "ar": "رقم الأعمال",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "70",
+              "n": "c",
+              "rev": [
+                "709"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x_var",
+          "kind": "item",
+          "fr": "Variation stocks produits finis et en-cours",
+          "ar": "تغير مخزونات المنتجات التامة والقيد التنفيذ",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "72",
+              "n": "c",
+              "signed": true
+            }
+          ]
+        },
+        {
+          "id": "x_immo",
+          "kind": "item",
+          "fr": "Production immobilisée",
+          "ar": "الإنتاج المثبّت",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "73",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "x_sub",
+          "kind": "item",
+          "fr": "Subventions d'exploitation",
+          "ar": "إعانات الاستغلال",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "74",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "x_prod",
+          "kind": "sum",
+          "fr": "I - Production de l'exercice",
+          "ar": "I - إنتاج السنة المالية",
+          "lvl": 0,
+          "of": [
+            "x_ca",
+            "x_var",
+            "x_immo",
+            "x_sub"
+          ]
+        },
+        {
+          "id": "x_achats",
+          "kind": "item",
+          "fr": "Achats consommés",
+          "ar": "المشتريات المستهلكة",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "60",
+              "n": "d",
+              "sign": -1,
+              "rev": [
+                "603",
+                "609"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x_serv",
+          "kind": "item",
+          "fr": "Services extérieurs et autres consommations",
+          "ar": "الخدمات الخارجية والاستهلاكات الأخرى",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "61",
+              "n": "d",
+              "sign": -1,
+              "rev": [
+                "619"
+              ]
+            },
+            {
+              "a": "62",
+              "n": "d",
+              "sign": -1,
+              "rev": [
+                "629"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x_conso",
+          "kind": "sum",
+          "fr": "II - Consommation de l'exercice",
+          "ar": "II - استهلاك السنة المالية",
+          "lvl": 0,
+          "of": [
+            "x_achats",
+            "x_serv"
+          ]
+        },
+        {
+          "id": "x_va",
+          "kind": "calc",
+          "fr": "III - VALEUR AJOUTEE D'EXPLOITATION (I - II)",
+          "ar": "III - القيمة المضافة للاستغلال",
+          "lvl": 0,
+          "terms": [
+            "+x_prod",
+            "+x_conso"
+          ]
+        },
+        {
+          "id": "x_pers",
+          "kind": "item",
+          "fr": "Charges de personnel",
+          "ar": "أعباء المستخدمين",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "63",
+              "n": "d",
+              "sign": -1
+            }
+          ]
+        },
+        {
+          "id": "x_impt",
+          "kind": "item",
+          "fr": "Impôts, taxes et versements assimilés",
+          "ar": "الضرائب والرسوم والمدفوعات المماثلة",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "64",
+              "n": "d",
+              "sign": -1
+            }
+          ]
+        },
+        {
+          "id": "x_ebe",
+          "kind": "calc",
+          "fr": "IV - EXCEDENT BRUT D'EXPLOITATION",
+          "ar": "IV - الفائض الإجمالي عن الاستغلال",
+          "lvl": 0,
+          "terms": [
+            "+x_va",
+            "+x_pers",
+            "+x_impt"
+          ]
+        },
+        {
+          "id": "x_aop",
+          "kind": "item",
+          "fr": "Autres produits opérationnels",
+          "ar": "منتوجات عملياتية أخرى",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "75",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "x_aco",
+          "kind": "item",
+          "fr": "Autres charges opérationnelles",
+          "ar": "أعباء عملياتية أخرى",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "65",
+              "n": "d",
+              "sign": -1
+            }
+          ]
+        },
+        {
+          "id": "x_dot",
+          "kind": "item",
+          "fr": "Dotations aux amortissements et aux provisions",
+          "ar": "المخصصات للاهتلاكات والمؤونات",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "681",
+              "n": "d",
+              "sign": -1
+            },
+            {
+              "a": "682",
+              "n": "d",
+              "sign": -1
+            },
+            {
+              "a": "685",
+              "n": "d",
+              "sign": -1
+            }
+          ]
+        },
+        {
+          "id": "x_rep",
+          "kind": "item",
+          "fr": "Reprise sur pertes de valeur et provisions",
+          "ar": "استرجاع عن خسائر القيمة والمؤونات",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "781",
+              "n": "c"
+            },
+            {
+              "a": "785",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "x_ro",
+          "kind": "calc",
+          "fr": "V - RESULTAT OPERATIONNEL",
+          "ar": "V - النتيجة العملياتية",
+          "lvl": 0,
+          "terms": [
+            "+x_ebe",
+            "+x_aop",
+            "+x_aco",
+            "+x_dot",
+            "+x_rep"
+          ]
+        },
+        {
+          "id": "x_pf",
+          "kind": "item",
+          "fr": "Produits financiers",
+          "ar": "المنتوجات المالية",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "76",
+              "n": "c"
+            },
+            {
+              "a": "786",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "x_cf",
+          "kind": "item",
+          "fr": "Charges financières",
+          "ar": "الأعباء المالية",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "66",
+              "n": "d",
+              "sign": -1
+            },
+            {
+              "a": "686",
+              "n": "d",
+              "sign": -1
+            }
+          ]
+        },
+        {
+          "id": "x_rf",
+          "kind": "calc",
+          "fr": "VI - RESULTAT FINANCIER",
+          "ar": "VI - النتيجة المالية",
+          "lvl": 0,
+          "terms": [
+            "+x_pf",
+            "+x_cf"
+          ]
+        },
+        {
+          "id": "x_rao",
+          "kind": "calc",
+          "fr": "VII - RESULTAT ORDINAIRE AVANT IMPOTS (V + VI)",
+          "ar": "VII - النتيجة العادية قبل الضرائب",
+          "lvl": 0,
+          "terms": [
+            "+x_ro",
+            "+x_rf"
+          ]
+        },
+        {
+          "id": "x_ie",
+          "kind": "item",
+          "fr": "Impôts exigibles sur résultats ordinaires",
+          "ar": "ضرائب واجبة على النتائج العادية",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "695",
+              "n": "d",
+              "sign": -1,
+              "signed": true
+            },
+            {
+              "a": "698",
+              "n": "d",
+              "sign": -1,
+              "signed": true
+            }
+          ]
+        },
+        {
+          "id": "x_id",
+          "kind": "item",
+          "fr": "Impôts différés (Variations) sur résultats ordinaires",
+          "ar": "ضرائب مؤجلة (تغيرات) على النتائج العادية",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "692",
+              "n": "d",
+              "sign": -1,
+              "signed": true
+            },
+            {
+              "a": "693",
+              "n": "d",
+              "sign": -1,
+              "signed": true
+            }
+          ]
+        },
+        {
+          "id": "x_tp",
+          "kind": "sum",
+          "fr": "TOTAL DES PRODUITS DES ACTIVITES ORDINAIRES",
+          "ar": "مجموع منتوجات الأنشطة العادية",
+          "lvl": 0,
+          "of": [
+            "x_ca",
+            "x_var",
+            "x_immo",
+            "x_sub",
+            "x_aop",
+            "x_rep",
+            "x_pf"
+          ]
+        },
+        {
+          "id": "x_tc",
+          "kind": "sum",
+          "fr": "TOTAL DES CHARGES DES ACTIVITES ORDINAIRES",
+          "ar": "مجموع أعباء الأنشطة العادية",
+          "lvl": 0,
+          "of": [
+            "x_achats",
+            "x_serv",
+            "x_pers",
+            "x_impt",
+            "x_aco",
+            "x_dot",
+            "x_cf",
+            "x_ie",
+            "x_id"
+          ]
+        },
+        {
+          "id": "x_rn",
+          "kind": "calc",
+          "fr": "VIII - RESULTAT NET DES ACTIVITES ORDINAIRES",
+          "ar": "VIII - النتيجة الصافية للأنشطة العادية",
+          "lvl": 0,
+          "terms": [
+            "+x_tp",
+            "+x_tc"
+          ]
+        },
+        {
+          "id": "x_ep",
+          "kind": "item",
+          "fr": "Eléments extraordinaires (produits) (à préciser)",
+          "ar": "عناصر غير عادية (منتوجات)",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "77",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "x_ec",
+          "kind": "item",
+          "fr": "Eléments extraordinaires (charges) (à préciser)",
+          "ar": "عناصر غير عادية (أعباء)",
+          "lvl": 0,
+          "rules": [
+            {
+              "a": "67",
+              "n": "d",
+              "sign": -1
+            }
+          ]
+        },
+        {
+          "id": "x_rex",
+          "kind": "calc",
+          "fr": "IX - RESULTAT EXTRAORDINAIRE",
+          "ar": "IX - النتيجة غير العادية",
+          "lvl": 0,
+          "terms": [
+            "+x_ep",
+            "+x_ec"
+          ]
+        },
+        {
+          "id": "x_net",
+          "kind": "calc",
+          "fr": "X - RESULTAT NET DE L'EXERCICE",
+          "ar": "X - النتيجة الصافية للسنة المالية",
+          "lvl": 0,
+          "terms": [
+            "+x_rn",
+            "+x_rex"
+          ]
+        }
+      ]
+    },
+    "group_accounts": {
+      "10": "حساب مجمِّع: فرِّعه إلى 101 (رأس المال الصادر) أو 106 (الاحتياطيات) ليُوضع في بنده الرسمي",
+      "28": "حساب مجمِّع: فرِّعه إلى 280 (معنوية) أو 281 (عينية) ليُخصم من التثبيت المقابل",
+      "12": "تحسب الأداة النتيجة من حسابات الصنفين 6 و7، فلا يُدخَل الحساب 12 معها",
+      "107": "فارق المعادلة: خاص بالقوائم الموحدة ولا بند له في الشكل الفردي",
+      "108": "حساب المستغل: خاص بالمؤسسات الفردية ولم يُحدَّد بنده هنا",
+      "133": "الضرائب المؤجلة عن الأصول: لا بند لها في الشكل المنقول هنا",
+      "18": "حسابات الارتباط بين المؤسسات: لم يُحدَّد بندها هنا (تُلغى عادة عند التجميع)",
+      "269": "مبالغ الدفع المتبقية على سندات مساهمة غير مسددة: لم يُحدَّد بندها هنا",
+      "279": "مبالغ الدفع المتبقية على سندات مثبتة غير مسددة: لم يُحدَّد بندها هنا",
+      "38": "المشتريات المخزنة: لم يُحدَّد بندها هنا ويلزم تأكيدها من مرجع رسمي",
+      "47": "حساب انتقالي أو انتظاري: يُفترض تسويته قبل إعداد القوائم",
+      "58": "تحويلات داخلية: حساب وسيط يُفترض تصفيته قبل إعداد القوائم"
+    },
+    "source": {
+      "text": "Arrêté du 26 juillet 2008 (annexes: bilan, compte de résultat par nature), d'après une copie dans un mémoire universitaire",
+      "verified_against_official_text": false,
+      "omitted": "lignes réservées aux états consolidés; colonnes Note et N-1; tableau des flux de trésorerie; variation des capitaux propres",
+      "inferred": [
+        "الحسابات 61 و62 و64 و65 و75 و67 و77: بحسب اسم الحساب واسم البند",
+        "الحسابان 686 و786 في الأعباء والمنتوجات المالية، و681 و682 و685 في المخصصات، و781 و785 في الاسترجاعات",
+        "الحسابان 692 و693 في الضرائب المؤجلة، و695 و698 في الضرائب الواجبة",
+        "التثبيتات في شكل امتياز (22) ضمن التثبيتات العينية، وخسائر القيمة (29x) تُخصم في عمود الاهتلاكات والمؤونات",
+        "الحسابات 42 و43 و45 و46: الرصيد المدين في مدينون آخرون والدائن في ديون أخرى",
+        "الحساب 48: الأعباء المعاينة مسبقاً في أصول جارية أخرى، وغيرها في ديون أخرى",
+        "الحسابات 13x و15x في مؤونات ومنتوجات مثبتة مسبقاً (عدا 134 و155 في الضرائب)، و17 في ديون أخرى غير جارية",
+        "الحسابان 104 و105 في فوارق إعادة التقييم، والحساب 109 يُخصم من رأس المال",
+        "الحساب 52 في التوظيفات (مدين) أو ديون أخرى (دائن)، والحساب 59 يُخصم من التوظيفات"
+      ],
+      "guides": [
+        "plan-comptable-scf-algerie-ar.pdf (Winalco): قائمة الحسابات وتسميتها، وتشير إلى القرار المؤرخ في 26 جويلية 2008 (الجريدة الرسمية رقم 19، 25 مارس 2009)",
+        "Guide_SCF_Algerien_Mehana.pdf: دليل عام؛ لم أجد فيه شرحاً لكل حساب، وملحق مدونته المبسطة يخالف المدونة الرسمية في بعض الأرقام فلم أعتمده"
+      ]
+    }
+  }
+}
