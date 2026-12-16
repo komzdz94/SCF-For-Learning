@@ -21,6 +21,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(168deg,#101218 0%,#080
 /* نسيج المخطط الهندسي عند الزاويتين اليسريين */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,transparent 1px,transparent 16px);-webkit-mask-image:radial-gradient(420px 240px at 0 18%,#000,transparent 72%),radial-gradient(420px 140px at 0 94%,#000,transparent 72%);mask-image:radial-gradient(420px 240px at 0 18%,#000,transparent 72%),radial-gradient(420px 140px at 0 94%,#000,transparent 72%)}
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+/* يغطي منطقة الساعة في iPhone كي لا يظهر نص الصفحة خلفها */
+html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#0e1016;z-index:40;pointer-events:none}
+.scrim{display:none}
 .shell{position:relative;z-index:1;display:flex;min-height:100vh}
 .work{flex:1;min-width:0;display:flex;flex-direction:column}
 .mut{margin:0;color:var(--muted);font-size:13px;line-height:24px}.xs{font-size:12px;line-height:20px}
@@ -204,16 +207,31 @@ input,select{color-scheme:dark}option,optgroup{background:#10131a;color:var(--te
 .fatal b{color:var(--negative)}.fatal p{margin:4px 0 0;font-size:13px}
 @media (max-width:1180px){.dash{grid-template-columns:1fr}}
 @media (max-width:900px){
-#sideToggle{display:none}
-.side{flex:0 0 64px;height:100vh;height:100dvh}
-.brand{margin:0 8px;padding:16px 0}.brand b{display:none}.mark img{width:40px;height:auto}
+.shell{padding-inline-start:64px}
+.side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:64px;flex:none;height:auto;z-index:30;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transition:width .3s ease,box-shadow .3s ease}
+.brand{order:-2;margin:0 8px;padding:16px 0}.brand b{display:none}.mark img{width:40px;height:auto}
+#sideToggle{order:-1;display:flex;margin:12px 8px 0;padding:8px;justify-content:center}
+#sideToggle span{display:none}#sideToggle svg{transform:rotate(180deg)}
 .nav{align-items:center;padding:16px 8px;gap:8px}.nav .sep{display:none}
 .nav button{width:46px;height:46px;padding:0;justify-content:center}
+.nav button.grp{justify-content:center}
 .nav button span,.nav .grp .chev{display:none}
 .nav button.on::after{inset-inline-start:-3px}
 .sub-nav{padding-inline-start:0}.sub-nav button{height:42px}
 .side-note{margin:auto 8px 16px;padding:10px;display:grid;place-items:center}
 .side-note>*:not(.ico){display:none}.side-note .ico{display:block}
+.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25;opacity:0;pointer-events:none;transition:opacity .3s}
+body.side-open .scrim{opacity:1;pointer-events:auto}
+body.side-open .side{width:250px;box-shadow:-16px 0 40px rgba(0,0,0,.55)}
+body.side-open .brand{margin:0 23px}body.side-open .brand b{display:block}body.side-open .mark img{width:96px}
+body.side-open #sideToggle{margin:12px 15px 0}body.side-open #sideToggle span{display:inline}body.side-open #sideToggle svg{transform:none}
+body.side-open .nav{align-items:stretch;padding:16px 15px}body.side-open .nav .sep{display:block}
+body.side-open .nav button,body.side-open .nav button.grp{width:auto;padding:0 16px;justify-content:flex-start}
+body.side-open .nav button span{display:inline}body.side-open .nav .grp .chev{display:block}
+body.side-open .nav button.on::after{inset-inline-start:2px}
+body.side-open .sub-nav{padding-inline-start:16px}
+body.side-open .side-note{margin:auto 15px 16px;padding:16px;display:block}
+body.side-open .side-note>*:not(.ico){display:block}body.side-open .side-note .ico{display:none}
 .top{padding:0 16px;height:56px}.pill{display:none}
 main{padding:16px}
 .hero h1{font-size:28px;line-height:40px}
@@ -228,6 +246,7 @@ main{padding:16px}
 <body>
 <noscript><div class="fatal"><b>تحتاج الصفحة إلى JavaScript</b><p>فعّل JavaScript في المتصفح ثم أعد تحميل الصفحة.</p></div></noscript>
 <div class="shell">
+<div class="scrim" id="scrim"></div>
 <aside class="side">
 <div class="brand"><button class="mark" id="home" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><img src="/static/scf-logo.png" alt="شعار النظام المحاسبي المالي SCF" width="336" height="455"></button><b>تعلّم المحاسبة المالية</b></div>
 <nav class="nav" id="tabs" aria-label="التنقل الرئيسي"><span class="sep">مساحة التعلّم</span><button class="on" data-v="coa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5v13c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13"/></svg><span>دليل الحسابات</span></button><span class="sep">التطبيق والتعلّم</span><button data-v="je"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>محاكي القيود</span></button><button class="grp" id="fsGroup" aria-expanded="false" aria-controls="fsSub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>منشئ القوائم المالية</span><svg class=" chev"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="sub-nav" id="fsSub" hidden><button data-v="fs-tcr" data-crumb="منشئ القوائم المالية  /  حساب النتائج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>حساب النتائج</span></button><button data-v="fs-bil" data-crumb="منشئ القوائم المالية  /  الميزانية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg><span>الميزانية</span></button></div><button data-v="lm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"/></svg><span>وضع التعلّم</span></button></nav>
@@ -360,7 +379,7 @@ $('#tabs').addEventListener('click',e=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   fsGroup.classList.toggle('has-on',inFs);
   if(inFs){setGroup(true);$('#v-'+b.dataset.v+' .fs-slot').appendChild(fsEditor)}
-  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);close()});
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);close();closeDrawer()});
 const q=$('#q'),res=$('#res');
 q.addEventListener('input',()=>{const t=nz(q.value.trim());if(!t){res.innerHTML='';return}const r=ALL.filter(x=>nz(x.a[0]+' '+x.a[1]+' '+x.a[2]).includes(t)).slice(0,12);res.innerHTML=r.length?r.map(x=>`<button class="acc" style="--c:${C[x.i].c}" data-i="${x.i}" data-j="${x.j}"><b>${x.a[0]}</b><span>${x.a[1]}<small>${x.a[2]}</small></span></button>`).join(''):'<div class="hint">لا توجد نتائج. جرّب رقماً أو جزءاً من الاسم.</div>'});
 res.addEventListener('click',e=>{const b=e.target.closest('.acc');if(!b)return;pin=true;showClass(+b.dataset.i);openAcc(+b.dataset.i,+b.dataset.j)});
@@ -430,18 +449,23 @@ $('#lmBox').addEventListener('click',e=>{const t=e.target,k=t.closest('[data-k]'
 rLM();
 
 /* الصفحة الرئيسية من شعار SCF + إخفاء الشريط الجانبي والبطاقات */
-function goHome(){close();$('.dash').classList.remove('spaced');$('#tabs [data-v="coa"]').click();q.value='';res.innerHTML='';pin=false;showClass(1);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function goHome(){close();closeDrawer();$('.dash').classList.remove('spaced');$('#tabs [data-v="coa"]').click();q.value='';res.innerHTML='';pin=false;showClass(1);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 $('#home').addEventListener('click',goHome);$('#home2').addEventListener('click',goHome);
 document.querySelectorAll('#tabs button').forEach(b=>b.title=b.textContent.trim());
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('side-open'))setOpen(false);else if(sheet.classList.contains('open'))close()}});
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[data-f="v"]'))e.target.select()});
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const panels=[...document.querySelectorAll('.col-side .gl')];panels.forEach(p=>p.title=p.querySelector('h3').textContent);
+const mq=matchMedia('(max-width:900px)');
+function setOpen(o){document.body.classList.toggle('side-open',o);const b=$('#sideToggle'),t=o?'إغلاق القائمة':'فتح القائمة';b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',t);b.title=t;b.querySelector('span').textContent=o?'إغلاق القائمة':'تصغير القائمة'}
+function closeDrawer(){if(document.body.classList.contains('side-open'))setOpen(false)}
 const setSide=m=>{document.body.classList.toggle('side-min',m);const b=$('#sideToggle'),t=m?'توسيع الشريط الجانبي':'تصغير الشريط الجانبي';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;ls.set('scf.side',m?'1':'0')};
 const setInfo=m=>{document.body.classList.toggle('info-min',m);const b=$('#infoToggle'),t=m?'إظهار البطاقات الجانبية':'إخفاء البطاقات الجانبية';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;
   panels.forEach(p=>{if(m){p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label',p.title)}else{p.removeAttribute('tabindex');p.removeAttribute('role');p.removeAttribute('aria-label')}});ls.set('scf.info',m?'1':'0')};
 setSide(ls.get('scf.side')==='1');setInfo(ls.get('scf.info')==='1');
-$('#sideToggle').addEventListener('click',()=>setSide(!document.body.classList.contains('side-min')));
+$('#sideToggle').addEventListener('click',()=>{if(mq.matches)setOpen(!document.body.classList.contains('side-open'));else setSide(!document.body.classList.contains('side-min'))});
+$('#scrim').addEventListener('click',()=>setOpen(false));
+mq.addEventListener('change',()=>setOpen(false));
 $('#infoToggle').addEventListener('click',()=>setInfo(!document.body.classList.contains('info-min')));
 $('.col-side').addEventListener('click',e=>{const p=e.target.closest('.gl');if(p&&document.body.classList.contains('info-min')){setInfo(false);setTimeout(()=>p.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}),60)}});
 $('.col-side').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&document.body.classList.contains('info-min')&&e.target.classList.contains('gl')){e.preventDefault();e.target.click()}});
