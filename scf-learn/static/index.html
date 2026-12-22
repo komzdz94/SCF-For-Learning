@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SCF Learn — منصة تعليمية للنظام المحاسبي المالي الجزائري</title>
+<meta name="description" content="تعلّم المحاسبة المالية الجزائرية عبر دليل حسابات SCF بالعربية والفرنسية، ومحاكي القيود والاختبارات التفاعلية وإعداد الميزانية وحساب النتائج.">
+<meta property="og:title" content="SCF Learn | تعلّم المحاسبة المالية الجزائرية">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:description" content="ابحث في مدونة الحسابات، تدرّب على القيود وقارن القوائم المالية لسنتين.">
+<meta property="og:image" content="https://scf-for-learning.onrender.com/static/scf-logo.png">
 <link rel="icon" type="image/png" href="/static/scf-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
@@ -57,7 +63,7 @@ main{padding:24px 32px 32px}
 .view[hidden]{display:none}
 /* لوحة الدليل */
 .dash{display:grid;grid-template-columns:minmax(0,1fr) 398px;gap:24px;align-items:start;transition:grid-template-columns .35s ease}
-.dash.spaced{padding-bottom:min(55vh,560px)}
+
 .col-main,.col-side{display:grid;gap:24px;min-width:0}
 .hero{position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:328px;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,transparent 1px,transparent 14px);-webkit-mask-image:linear-gradient(to right,#000,transparent);mask-image:linear-gradient(to right,#000,transparent)}
@@ -65,7 +71,7 @@ main{padding:24px 32px 32px}
 .bc{font-size:13px;color:var(--muted);line-height:24px}
 .hero h1{margin:8px 0 0;font-size:38px;line-height:56px;font-weight:700}
 .lede{margin:0;font-size:15px;color:var(--muted);line-height:24px}
-.draft{margin:8px 0 0;font-size:11px;line-height:20px;color:var(--muted)}
+.guide-meta{margin:8px 0 0;font-size:11px;line-height:20px;color:var(--muted)}
 .search{display:flex;align-items:center;gap:12px;height:44px;margin-top:16px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#0c0e13;color:var(--muted)}
 .search svg{flex:none;width:20px;height:20px}
 .search:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(101,232,214,.18)}
@@ -151,12 +157,6 @@ input,select{color-scheme:dark}option,optgroup{background:#10131a;color:var(--te
 .stmt .na td:first-child{color:var(--muted)}
 .badge:hover{box-shadow:0 0 18px rgba(101,232,214,.4)}
 #accs,#subs{scroll-margin-top:88px}
-#subs{padding:20px 24px 24px;border-color:color-mix(in srgb,var(--c,var(--teal)) 40%,var(--line2));box-shadow:0 0 28px color-mix(in srgb,var(--c,var(--teal)) 16%,transparent),var(--shadow)}
-#subs[hidden]{display:none}
-.subs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
-#subs h2{font-size:18px;line-height:28px}#subs .mut{font-size:12px;line-height:20px}
-#subs h2 .code{margin:0;font-size:inherit;color:var(--c,var(--teal))}
-#subs .acc{padding-inline-start:calc(16px + var(--d,0) * 20px)}
 .shead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .back{font:inherit;font-size:13px;color:var(--text);cursor:pointer;background:color-mix(in srgb,var(--c,var(--teal)) 10%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--teal)) 50%,transparent);border-radius:99px;padding:4px 14px;transition:box-shadow .3s,background .3s}
 .back:hover{background:color-mix(in srgb,var(--c,var(--teal)) 20%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--c,var(--teal)) 40%,transparent)}
@@ -242,6 +242,7 @@ main{padding:16px}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:24px;line-height:36px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="/static/workspace.css">
 </head>
 <body>
 <noscript><div class="fatal"><b>تحتاج الصفحة إلى JavaScript</b><p>فعّل JavaScript في المتصفح ثم أعد تحميل الصفحة.</p></div></noscript>
@@ -249,227 +250,41 @@ main{padding:16px}
 <div class="scrim" id="scrim"></div>
 <aside class="side">
 <div class="brand"><button class="mark" id="home" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><img src="/static/scf-logo.png" alt="شعار النظام المحاسبي المالي SCF" width="336" height="455"></button><b>تعلّم المحاسبة المالية</b></div>
-<nav class="nav" id="tabs" aria-label="التنقل الرئيسي"><span class="sep">مساحة التعلّم</span><button class="on" data-v="coa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5v13c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13"/></svg><span>دليل الحسابات</span></button><span class="sep">التطبيق والتعلّم</span><button data-v="je"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>محاكي القيود</span></button><button class="grp" id="fsGroup" aria-expanded="false" aria-controls="fsSub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>منشئ القوائم المالية</span><svg class=" chev"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="sub-nav" id="fsSub" hidden><button data-v="fs-tcr" data-crumb="منشئ القوائم المالية  /  حساب النتائج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>حساب النتائج</span></button><button data-v="fs-bil" data-crumb="منشئ القوائم المالية  /  الميزانية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg><span>الميزانية</span></button></div><button data-v="lm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"/></svg><span>وضع التعلّم</span></button></nav>
+<nav class="nav" id="tabs" aria-label="التنقل الرئيسي"><span class="sep">مساحة التعلّم</span><button class="on" data-v="coa" aria-label="دليل الحسابات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5v13c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13"/></svg><span>دليل الحسابات</span></button><span class="sep">التطبيق والتعلّم</span><button data-v="je" aria-label="محاكي القيود"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>محاكي القيود</span></button><button class="grp" id="fsGroup" aria-label="منشئ القوائم المالية" aria-expanded="false" aria-controls="fsSub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>منشئ القوائم المالية</span><svg class=" chev"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="sub-nav" id="fsSub" hidden><button data-v="fs-tcr" aria-label="حساب النتائج" data-crumb="منشئ القوائم المالية  /  حساب النتائج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>حساب النتائج</span></button><button data-v="fs-bil" aria-label="الميزانية" data-crumb="منشئ القوائم المالية  /  الميزانية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg><span>الميزانية</span></button></div><button data-v="lm" aria-label="وضع التعلّم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"/></svg><span>وضع التعلّم</span></button></nav>
 <button class="tog side-tog" id="sideToggle" aria-expanded="true" aria-label="تصغير الشريط الجانبي" title="تصغير الشريط الجانبي"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>تصغير القائمة</span></button>
-<div class="gl side-note" title="تنبيه المحتوى: محتوى تعليمي تجريبي. راجع المعلومات مع محاسب قبل الاعتماد."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><b>تنبيه المحتوى</b><p>محتوى تعليمي تجريبي. راجع المعلومات مع محاسب قبل الاعتماد.</p></div>
+<div class="gl side-note" title="دليل الحسابات بالعربية والفرنسية مع أمثلة تطبيقية"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><b>نصيحة للبحث</b><p>اكتب رقم الحساب أو جزءاً من اسمه بالعربية أو الفرنسية.</p></div>
 </aside>
 <div class="work">
-<header class="top"><span class="crumb" id="crumb">مساحة التعلّم  /  دليل المحاسبة المالية SCF</span><span class="pill">المحاسبة المالية الجزائرية</span><button class="badge" id="home2" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية">SCF</button></header>
+<header class="top"><span class="crumb" id="crumb">مساحة التعلّم  /  دليل المحاسبة المالية SCF</span><span class="pill">المحاسبة المالية الجزائرية</span><button class="chip" id="theme" aria-pressed="false">وضع فاتح</button><button class="badge" id="home2" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية">SCF</button></header>
 <main>
 <div class="view" id="v-coa"><div class="dash">
 <div class="col-main">
-<section class="gl hero"><div class="bc">مساحة التعلّم  /  المرجع المحاسبي</div><h1>دليل المدونة المحاسبية SCF</h1><p class="lede">استكشف أصناف الحسابات، وافهم وظيفة كل حساب ومكانه في الكشوف المالية.</p><p class="draft">نسخة تعليمية • المحتوى مسودة ويحتاج مراجعة محاسب</p><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="ابحث برقم الحساب أو الاسم العربي أو الفرنسي" aria-label="بحث في الحسابات"></label></section>
+<section class="gl hero"><div class="bc">مساحة التعلّم  /  المرجع المحاسبي</div><h1>دليل المدونة المحاسبية SCF</h1><p class="lede">استكشف أصناف الحسابات، وافهم وظيفة كل حساب ومكانه في الكشوف المالية.</p><p class="guide-meta">339 حساباً بالعربية والفرنسية · <a href="/about">عن المنصة</a></p><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="ابحث برقم الحساب أو الاسم العربي أو الفرنسي" aria-label="بحث في الحسابات"></label></section>
 <div id="res" class="list"></div>
 <div><h2 class="sec">أصناف الحسابات</h2><p class="mut">اختر فئة لعرض الحسابات التابعة لها</p></div>
-<div class="grid" id="grid"><p class="mut">جارٍ تحميل المحتوى…</p></div>
+<div class="grid" id="grid" aria-busy="true"></div>
 <section id="accs" class="gl"><h2>حسابات الصنف المحدد</h2><p class="mut">اختر أحد أصناف الحسابات لعرض قائمة الحسابات وأسمائها بالفرنسية.</p></section>
-<section id="subs" class="gl" hidden></section>
+
 </div>
 <div class="col-side"><button class="tog info-tog" id="infoToggle" aria-expanded="true" aria-label="إخفاء البطاقات الجانبية" title="إخفاء البطاقات الجانبية"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>إخفاء البطاقات</span></button>
-<section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><h3>ملاحظة اليوم</h3><p class="mut xs">مرجع SCF</p><div class="hr"></div><p class="tip">ابدأ بتحديد طبيعة الحساب، ثم راجع أثره على الميزانية أو جدول حسابات النتائج قبل تسجيل العملية.</p><div class="lesson"><span class="num">01</span><span class="mut xs">فكرة أساسية لكل جلسة</span></div></section>
+<section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><h3>ملاحظة اليوم</h3><p class="mut xs">مرجع SCF</p><div class="hr"></div><p class="tip">ابدأ بتحديد طبيعة الحساب، ثم راجع أثره على الميزانية أو جدول حسابات النتائج قبل تسجيل العملية.</p><div class="lesson"><span class="num">01</span><span class="mut xs">نصيحة تتغيّر كل يوم</span></div></section>
 <section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg><h3>مسار الحسابات</h3><p class="mut">سبع فئات مرتبة من رأس المال إلى الأعباء والمنتوجات.</p><div class="prog"><i></i></div><div class="stat"><b>7</b><span class="mut">أصناف في دليل SCF</span></div></section>
 <section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg><h3>كيف تستخدم الدليل؟</h3><ol class="steps"><li><span class="num">01</span>ابحث برقم الحساب أو اسمه</li><li><span class="num">02</span>اختر الصنف المناسب</li><li><span class="num">03</span>افتح الحساب لمراجعة تفاصيله</li></ol></section>
-<section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>نشاط التعلّم</h3><p class="mut">الفئات جاهزة للاستكشاف</p><div class="hr"></div><div class="stat big"><b>7</b><span>أصناف حسابات</span></div><p class="mut xs">تقدّم منظم • جلسة تلو الأخرى</p></section>
+<section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>نشاط التعلّم</h3><p class="mut">نتائجك في هذا المتصفح</p><div class="hr"></div><div class="stat big"><b id="rounds">0</b><span>جولات مكتملة</span></div><p class="mut xs">ابدأ جولة في وضع التعلّم</p></section>
 </div></div></div>
-<section class="view" id="v-je" hidden><h1>محاكي القيود</h1><p class="sub">اختر عملية جاهزة أو ابدأ قيداً حراً، ثم عدّل الحسابات والمبالغ وراقب التوازن. المحاكي تعليمي ولا يُرحّل إلى دفاتر فعلية.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div></section>
-<section class="view" id="v-fs-tcr" hidden><h1>حساب النتائج</h1><p class="sub">جدول حسابات النتائج حسب الطبيعة، يُولَّد من ميزان المراجعة أدناه. عدّل الأرصدة أو أضف حسابات. الناتج مسودة تعليمية غير معتمدة مهنياً.</p><div class="fs-slot"><div id="fsEditor"><div class="chips"><button class="chip" id="fsLoad">تحميل حالة تدريبية</button><button class="chip" id="fsAdd">إضافة حساب</button></div><div id="fsBox" class="panel"></div></div></div><div id="outTcr"></div></section>
-<section class="view" id="v-fs-bil" hidden><h1>الميزانية</h1><p class="sub">الميزانية (الأصول ثم الخصوم)، تُولَّد من ميزان المراجعة نفسه. عدّل الأرصدة أو أضف حسابات. الناتج مسودة تعليمية غير معتمدة مهنياً.</p><div class="fs-slot"></div><div id="outBil"></div></section>
+<section class="view" id="v-je" hidden><h1>محاكي القيود</h1><p class="sub">اختر تمريناً، ثم ابحث عن الحسابات واكتب المبالغ. يبدأ التدريب بقيود بسيطة وينتهي بقيود مركّبة.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div></section>
+<section class="view" id="v-fs-tcr" hidden><h1>حساب النتائج</h1><p class="sub">جدول حسابات النتائج حسب الطبيعة، يُولَّد من ميزان المراجعة أدناه. عدّل الأرصدة أو أضف حسابات. اختر السنة السابقة للمقارنة أو احفظ الجدول بصيغة PDF.</p><div class="fs-slot"><div id="fsEditor"><div class="chips"><button class="chip on" id="current" aria-pressed="true">السنة N</button><button class="chip" id="prior" aria-pressed="false">السنة N-1</button><button class="chip" id="fsLoad">تحميل حالة تدريبية</button><button class="chip" id="fsAdd">إضافة حساب</button><button class="chip" id="fsClear">إفراغ السنة</button><button class="chip" id="fsPrint">طباعة / حفظ PDF</button></div>
+<p class="mut" id="yearNote"></p>
+<div id="fsBox" class="panel"></div></div></div><div id="outTcr"></div></section>
+<section class="view" id="v-fs-bil" hidden><h1>الميزانية</h1><p class="sub">الميزانية (الأصول ثم الخصوم)، تُولَّد من ميزان المراجعة نفسه. عدّل الأرصدة أو أضف حسابات. اختر السنة السابقة للمقارنة أو احفظ الجدول بصيغة PDF.</p><div class="fs-slot"></div><div id="outBil"></div></section>
 <section class="view" id="v-lm" hidden><h1>وضع التعلم</h1><p class="sub">أسئلة قصيرة عن حسابات المدونة كلها، مع تلميح وتفسير بعد كل إجابة. اختر المجال وعدد الأسئلة ثم ابدأ.</p><div id="lmBox" class="panel"></div></section>
 </main>
 </div></div>
+<datalist id="accounts"></datalist>
 <div class="sheet" id="sheet" role="dialog" aria-label="تفاصيل الحساب"></div>
-<script>
-/* أي عطل يظهر كرسالة مرئية بدل صفحة فارغة */
-(function(){function fatal(m){if(document.querySelector('.fatal[data-js]'))return;var d=document.createElement('div');d.className='fatal';d.setAttribute('data-js','1');d.setAttribute('role','alert');var t=document.createElement('b');t.textContent='تعذّر تشغيل الصفحة';var p=document.createElement('p');p.textContent=m;d.appendChild(t);d.appendChild(p);document.body.insertBefore(d,document.body.firstChild)}
-window.addEventListener('error',function(e){fatal(e.message||'خطأ غير معروف')});
-window.addEventListener('unhandledrejection',function(e){fatal(String(e.reason&&e.reason.message||e.reason))})})();
-</script>
+<script src="/static/errors.js"></script>
 <script src="/static/statements.js"></script>
-<script>
-(async function(){
-if(!window.SCFEngine)throw new Error('تعذّر تحميل ملف المحرك (statements.js). افتح الموقع عبر رابطه، وليس كملف محلي. وللعرض بلا خادم استعمل ملف scf-learn-offline.html.');
-const {buildStatements}=window.SCFEngine;
-const content=await fetch('/api/content',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('الخادم أعاد الحالة '+r.status);return r.json()}).catch(e=>{throw new Error('تعذّر تحميل المحتوى من الخادم. إن فتحتَ الملف مباشرة من الحاسوب فافتح الموقع عبر رابطه، وإن كان الخادم قد نام فانتظر نحو دقيقة ثم أعد تحميل الصفحة. ('+(e&&e.message||e)+')')});
-const {C,OPS,TB,Q,ST}=content;
-const $=s=>document.querySelector(s),grid=$('#grid'),accs=$('#accs'),subsBox=$('#subs'),sheet=$('#sheet');
-const canHover=matchMedia('(hover:hover)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,goTo=el=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-let pin=false;
-grid.innerHTML=C.map((k,i)=>`<button class="card" style="--c:${k.c}" data-i="${i}"><span class="n">${k.n}</span><b>${k.ar}</b><small>${k.fr}</small><em>${k.a.filter(a=>!a[7]).length} حسابات</em></button>`).join('');
-const subs=n=>n===1?'حساب فرعي واحد':n===2?'حسابان فرعيان':n<=10?n+' حسابات فرعية':n+' حساباً فرعياً';
-const navStack=[];
-let shown=-1;
-function showClass(i){shown=i;subsBox.hidden=true;
-  document.querySelectorAll('.card').forEach((b,j)=>b.classList.toggle('on',j===i));
-  const k=C[i];accs.style.setProperty('--c',k.c);
-  accs.innerHTML=`<h2>حسابات الصنف المحدد</h2><p class="mut">الصنف ${k.n}: ${k.ar} · ${k.fr}</p><div class="list">`+
-  k.a.map((a,j)=>{if(a[7])return'';const n=k.a.filter(x=>x[7]===a[0]).length;return`<button class="acc" data-i="${i}" data-j="${j}"><b>${a[0]}</b><span>${a[1]}<small>${a[2]}${n?` · ${subs(n)}`:''}</small></span></button>`}).join('')+'</div>';
-  document.documentElement.style.setProperty('--p',(k.n/7).toFixed(3));
-}
-showClass(1);
-const crumb=$('#crumb');$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)crumb.textContent='مساحة التعلّم  /  '+(b.dataset.v==='coa'?'دليل المحاسبة المالية SCF':(b.dataset.crumb||b.textContent.trim()))});
-grid.addEventListener('mouseover',e=>{const b=e.target.closest('.card');if(b&&canHover&&!pin)showClass(+b.dataset.i)});
-grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b){pin=true;showClass(+b.dataset.i);$('.dash').classList.add('spaced');goTo(accs)}});
-const where=code=>{const out=[],T={bilan_actif:['a','الميزانية (الأصول)'],bilan_passif:['p','الميزانية (الخصوم)'],tcr:['r','جدول حسابات النتائج']};
- for(const[kind,[t,title]]of Object.entries(T))for(const L of ST[kind].lines)for(const[role,rs]of[['brut',L.rules],['amort',L.amort]])for(const r of rs||[])if(code.startsWith(r.a)&&!(r.x||[]).some(x=>code.startsWith(x)))out.push({t,title,line:L.ar,role,split:r.split?r.n:null});
- return out};
-function openAcc(i,j,keepStack){
-  if(!keepStack)navStack.length=0;
-  if(!sheet.contains(document.activeElement))lastFocus=document.activeElement;
-  const prev=navStack[navStack.length-1];
-  const k=C[i],a=k.a[j],w=where(a[0]),types=new Set(w.map(x=>x.t)),box=(t,l)=>`<div class="${types.has(t)?'hit':''}">${l}</div>`;
-  const par=a[7]?k.a.find(x=>x[0]===a[7]):null,kids=k.a.map((x,jj)=>[x,jj]).filter(([x])=>x[7]===a[0]);
-  const ga=ST.group_accounts||{},gk=Object.keys(ga).filter(x=>a[0].startsWith(x)).sort((p,q)=>q.length-p.length)[0];
-  const place=w.length?w.map(x=>`<p style="margin:4px 0">${x.title} ← ${x.line}${x.role==='amort'?' (يُخصم)':''}${x.split?` (عند الرصيد ${x.split==='d'?'المدين':'الدائن'})`:''}</p>`).join(''):`<p style="margin-top:8px">${gk?ga[gk]:kids.length?'حساب رئيسي: يُحدَّد بند القوائم بحسب حسابه الفرعي':'لا بند له في الشكل المعتمد هنا، فيظهر كحساب غير مصنَّف'}</p>`;
-  sheet.style.setProperty('--c',k.c);sheet.dataset.i=i;sheet.dataset.j=j;
-  sheet.innerHTML=`<div class="shead"><button class="back" id="back">${prev?'رجوع إلى الحساب '+C[prev[0]].a[prev[1]][0]:a[7]?'رجوع إلى الحساب '+a[7]:'رجوع إلى القائمة الأساسية'}</button><button class="x" id="close">إغلاق</button></div><div class="fr" style="margin:16px 0 0;direction:rtl">الرئيسية ← الصنف ${k.n}${par?' ← '+par[0]:''} ← ${a[0]}</div><span class="code" style="margin-top:0">${a[0]}</span><h3>${a[1]}</h3><div class="fr">${a[2]}</div>
-  <h4>وظيفة الحساب</h4><p>${a[3]||'لا شرح تفصيلي لهذا الحساب بعد. الاسم مأخوذ من مدونة SCF.'}</p>
-  <h4>الرصيد الطبيعي</h4><p><span class="bal">${a[4]}</span></p>
-  <h4>مكانه في الكشوف المالية</h4><div class="rep">${box('a','الميزانية<br>الأصول')}${box('p','الميزانية<br>الخصوم')}${box('r','جدول<br>حسابات النتائج')}</div>${place}`+
-  (kids.length?`<h4>الحسابات الفرعية (${kids.length})</h4><div class="list">${kids.map(([x,jj])=>`<button class="acc" data-i="${i}" data-j="${jj}"><b>${x[0]}</b><span>${x[1]}<small>${x[2]}</small></span></button>`).join('')}</div>`:'')+
-  `<h4>حالة المحتوى</h4><p><span class="bal">مسودة: لم تُراجَع بعد</span></p>`;
-  sheet.classList.add('open');$('#close').focus();
-}
-accs.addEventListener('click',e=>{const b=e.target.closest('.acc');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j,k=C[i];
-  if(k.a.some(x=>x[7]===k.a[j][0]))showSubs(i,j);else{subsBox.hidden=true;accs.querySelectorAll('.acc').forEach(x=>x.classList.toggle('sel',x===b));openAcc(i,j)}});
-/* الحسابات الفرعية تظهر أسفل القائمة، بلون الصنف التابعة له */
-function showSubs(i,j){
-  const k=C[i],a=k.a[j],map=new Map(k.a.map(x=>[x[0],x])),desc=[];
-  for(let t=j+1;t<k.a.length&&k.a[t][0].startsWith(a[0]);t++)desc.push([k.a[t],t]);
-  const depth=x=>{let d=0,p=x[7];while(p&&p!==a[0]){d++;p=(map.get(p)||[])[7]}return d};
-  subsBox.style.setProperty('--c',k.c);
-  subsBox.innerHTML=`<div class="subs-head"><div><h2>الحسابات الفرعية للحساب <span class="code">${a[0]}</span></h2><p class="mut">${a[1]} · ${a[2]}</p></div><button class="chip" id="explain" data-i="${i}" data-j="${j}">شرح الحساب</button></div><div class="list">`+desc.map(([x,t])=>`<button class="acc" style="--d:${depth(x)}" data-i="${i}" data-j="${t}"><b>${x[0]}</b><span>${x[1]}<small>${x[2]}</small></span></button>`).join('')+'</div>';
-  subsBox.hidden=false;$('.dash').classList.add('spaced');
-  accs.querySelectorAll('.acc').forEach(b=>b.classList.toggle('sel',+b.dataset.j===j));
-  goTo(subsBox);
-}
-subsBox.addEventListener('click',e=>{const x=e.target.closest('#explain,.acc');if(x)openAcc(+x.dataset.i,+x.dataset.j)});
-let lastFocus=null;
-const close=()=>{sheet.classList.remove('open');if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true})};
-function goBack(){
-  const i=+sheet.dataset.i,j=+sheet.dataset.j,k=C[i];
-  if(navStack.length){const p=navStack.pop();openAcc(p[0],p[1],true);return}
-  const par=k.a[j][7];
-  if(par){openAcc(i,k.a.findIndex(x=>x[0]===par),true);return}
-  backToList()}
-function backToList(){
-  const i=+sheet.dataset.i,k=C[i];let t=+sheet.dataset.j;close();
-  if(shown!==i)showClass(i);
-  while(k.a[t][7])t=k.a.findIndex(x=>x[0]===k.a[t][7]);
-  const row=accs.querySelector(`.acc[data-j="${t}"]`);goTo(accs);
-  if(row){row.classList.remove('pulse');void row.offsetWidth;row.classList.add('pulse')}
-}
-sheet.addEventListener('click',e=>{if(e.target.closest('#close'))close();else if(e.target.closest('#back'))goBack();const b=e.target.closest('.acc');if(b){navStack.push([+sheet.dataset.i,+sheet.dataset.j]);openAcc(+b.dataset.i,+b.dataset.j,true)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-const ALL=C.flatMap((k,i)=>k.a.map((a,j)=>({i,j,a})));
-const nz=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
-const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),r2=n=>Math.round(n*100)/100,X=c=>ALL.find(x=>x.a[0]===c);
-const opt=s=>C.map(k=>`<optgroup label="الصنف ${k.n} — ${k.ar}">`+k.a.map(a=>`<option value="${a[0]}"${a[0]===s?' selected':''}>${a[0]} — ${a[1]}</option>`).join('')+'</optgroup>').join('');
-const set=(r,v)=>{r.length=0;r.push(...v.map(([c,s,v])=>({c,s,v})))};
-const rowH=(l,n)=>`<div class="row"><select data-n="${n}" data-f="c" aria-label="الحساب">${opt(l.c)}</select><select data-n="${n}" data-f="s" aria-label="الجهة"><option value="d"${l.s==='d'?' selected':''}>مدين</option><option value="c"${l.s==='c'?' selected':''}>دائن</option></select><input type="text" inputmode="decimal" autocomplete="off" value="${fmt(l.v)}" data-n="${n}" data-f="v" aria-label="المبلغ"><button class="chip" data-del="${n}">حذف</button></div>`;
-const parseAmt=s=>{s=String(s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-1776).replace(/[\u066C,\s]/g,'').replace('\u066B','.');const n=parseFloat(s);return isFinite(n)&&n>0?r2(n):0};
-const keep=(box,fn)=>{const a=document.activeElement,s=a&&box.contains(a)?(a.id?'#'+a.id:a.dataset.f?`[data-n="${a.dataset.n}"][data-f="${a.dataset.f}"]`:a.dataset.del!=null?`[data-del="${a.dataset.del}"]`:null):null;fn();if(s){const e=box.querySelector(s);if(e)e.focus()}};
-const bind=(box,r,fn)=>{box.addEventListener('change',e=>{const t=e.target,n=t.dataset.n;if(n==null)return;r[n][t.dataset.f]=t.dataset.f==='v'?parseAmt(t.value):t.value;setTimeout(()=>keep(box,fn),0)});box.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){r.splice(+b.dataset.del,1);keep(box,fn)}})};
-/* tabs + search */
-const fsEditor=$('#fsEditor'),fsSub=$('#fsSub'),fsGroup=$('#fsGroup');
-const setGroup=o=>{fsSub.hidden=!o;fsGroup.setAttribute('aria-expanded',String(o))};
-$('#tabs').addEventListener('click',e=>{
-  if(e.target.closest('#fsGroup')){setGroup(fsSub.hidden);return}
-  const b=e.target.closest('[data-v]');if(!b)return;
-  const inFs=b.dataset.v.startsWith('fs-');
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  fsGroup.classList.toggle('has-on',inFs);
-  if(inFs){setGroup(true);$('#v-'+b.dataset.v+' .fs-slot').appendChild(fsEditor)}
-  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);close();closeDrawer()});
-const q=$('#q'),res=$('#res');
-q.addEventListener('input',()=>{const t=nz(q.value.trim());if(!t){res.innerHTML='';return}const r=ALL.filter(x=>nz(x.a[0]+' '+x.a[1]+' '+x.a[2]).includes(t)).slice(0,12);res.innerHTML=r.length?r.map(x=>`<button class="acc" style="--c:${C[x.i].c}" data-i="${x.i}" data-j="${x.j}"><b>${x.a[0]}</b><span>${x.a[1]}<small>${x.a[2]}</small></span></button>`).join(''):'<div class="hint">لا توجد نتائج. جرّب رقماً أو جزءاً من الاسم.</div>'});
-res.addEventListener('click',e=>{const b=e.target.closest('.acc');if(!b)return;pin=true;showClass(+b.dataset.i);openAcc(+b.dataset.i,+b.dataset.j)});
-/* journal simulator */
-const lines=[];let cur=-1;
-const eff=l=>{const a=X(l.c).a;return l.s===(a[4]==='مدين'?'d':'c')?'يزيد':'ينقص'};
-const why=l=>{const a=X(l.c).a;return a[4]==='غير محدد'?`${a[1]}: رصيده الطبيعي غير محدد في هذه المسودة.`:a[4].length>4?`${a[1]}: رصيده الطبيعي «${a[4]}»، لذا يُحدَّد الأثر بحسب الحالة.`:`${a[1]}: رصيده الطبيعي ${a[4]}، فتسجيل المبلغ في ${l.s==='d'?'المدين':'الدائن'} ${eff(l)} رصيده.`};
-function rJE(){
- const S=s=>r2(lines.filter(l=>l.s===s).reduce((t,l)=>t+l.v,0)),D=S('d'),K=S('c'),ok=D===K&&D>0,sol=cur>=0?OPS[cur][2]:null,key=a=>{const m={};a.forEach(l=>{const[c,s,v]=Array.isArray(l)?l:[l.c,l.s,l.v],k=c+'|'+s;m[k]=(m[k]||0)+Math.round(v*100)});return JSON.stringify(Object.entries(m).filter(e=>e[1]>0).sort())},same=sol&&key(lines)===key(sol);
- $('#jeBox').innerHTML=(cur>=0?`<p><b>العملية:</b> ${OPS[cur][1]}</p>`:'<p>قيد حر: اختر الحسابات والمبالغ التي تريدها.</p>')+lines.map((l,n)=>rowH(l,n)+`<div class="why">${why(l)}</div>`).join('')+`<div class="chips"><button class="chip" id="jeAdd">إضافة سطر</button>${sol?'<button class="chip" id="jeSol">اعرض الحل النموذجي</button>':''}<button class="chip" id="jeRst">إعادة ضبط</button></div><div class="tot ${ok?'ok':'bad'}">مدين ${fmt(D)} دج — دائن ${fmt(K)} دج — ${ok?'القيد متوازن':'غير متوازن، الفرق '+fmt(Math.abs(D-K))}</div>`+(ok&&sol?`<div class="tot ${same?'ok':'bad'}">${same?'مطابق للحل النموذجي':'متوازن لكنه يختلف عن الحل النموذجي: راجع اختيار الحسابات'}</div>`:'')+'<p class="why">التوازن شرط لازم وليس دليلاً كافياً على صحة المعالجة.</p>';
-}
-const blank=()=>set(lines,[['41','d',0],['70','c',0]]);
-$('#ops').innerHTML=OPS.map((o,n)=>`<button class="chip" data-n="${n}">${o[0]}</button>`).join('')+'<button class="chip" data-n="-1">قيد حر</button>';
-$('#ops').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;cur=+b.dataset.n;blank();rJE()});
-$('#jeBox').addEventListener('click',e=>{const i=e.target.id;if(i==='jeAdd')lines.push({c:'41',s:'d',v:0});else if(i==='jeSol')set(lines,OPS[cur][2]);else if(i==='jeRst')blank();else return;keep($('#jeBox'),rJE)});
-bind($('#jeBox'),lines,rJE);blank();rJE();
-/* financial statements builder */
-const fsr=[];
-function rFS(){
- const R=buildStatements(ST,fsr),f=c=>!c?'—':c<0?'('+fmt(-c/100)+')':fmt(c/100);
- const tbl=(L,res)=>`<div class="scroll"><table class="stmt"><caption>${L.title_fr}<small>${L.title_ar}</small></caption><thead><tr><th>Libellé · البند</th>${L.cols.length>1?'<th>Brut</th><th>Amort./Prov.</th><th>Net</th>':'<th>N</th>'}</tr></thead><tbody>`+res.rows.map(r=>`<tr class="k-${r.kind} lv${r.lvl}${r.kind==='item'&&!r.covered?' na':''}"><td>${r.fr}<small>${r.ar}</small></td>`+(r.kind==='header'?`<td colspan="${L.cols.length}"></td>`:L.cols.map(c=>`<td class="n">${f(r[c])}</td>`).join(''))+'</tr>').join('')+'</tbody></table></div>';
- const tbMsg=R.checks.tbBalanced?'':`ميزان المراجعة غير متوازن، الفرق ${fmt(Math.abs(R.totals.D-R.totals.K)/100)}`;
- const incomplete=R.unmapped.length?'مسودة غير مكتملة: توجد حسابات بلا بند':'';
- const balMsg=!tbMsg&&!R.checks.bilanBalanced?`الأصول لا تساوي الخصوم، الفرق ${fmt(Math.abs(R.assets-R.liabilities)/100)}`:'';
- const msgsT=[tbMsg,incomplete].filter(Boolean),msgsB=[tbMsg,balMsg,incomplete].filter(Boolean);
- const diag=(R.unmapped.length?`<p class="why">${R.unmapped.map(u=>'<b>'+u.code+'</b>: '+u.reason).join('<br>')}</p>`:'')+(R.warnings.length?`<p class="why">تنبيه: ${R.warnings.map(w=>w.code+' ('+w.reason+')').join('، ')}</p>`:'');
- const common='البنود الباهتة لا حسابات لها في المدونة الحالية فتظهر فارغة. الشكل مأخوذ من ملحقات قرار 26 جويلية 2008 كما نُقلت في مرجع جامعي، ولم يُطابَق بعد مع نص الجريدة الرسمية. التسميات العربية ترجمة غير رسمية. لا يوجد عمود N-1. مسودة تعليمية غير معتمدة مهنياً.';
- $('#fsBox').innerHTML=fsr.map(rowH).join('')+`<div class="tot ${R.checks.tbBalanced?'ok':'bad'}">ميزان المراجعة: مدين ${fmt(R.totals.D/100)} — دائن ${fmt(R.totals.K/100)} ${R.checks.tbBalanced?'(متوازن)':'(غير متوازن)'}</div>`;
- $('#outTcr').innerHTML=tbl(ST.tcr,R.tcr)+`<div class="tot ${msgsT.length?'bad':'ok'}">${msgsT.length?msgsT.join(' · '):'النتيجة الصافية للسنة المالية '+fmt(R.result/100)}</div>`+diag+`<p class="why">الأعباء تُعرض بإشارة سالبة (اصطلاح عرض). ${common}</p>`;
- $('#outBil').innerHTML=tbl(ST.bilan_actif,R.actif)+tbl(ST.bilan_passif,R.passif)+`<div class="tot ${msgsB.length?'bad':'ok'}">${msgsB.length?msgsB.join(' · '):'الأصول = الخصوم'}</div>`+diag+`<p class="why">${common} لا يوجد جدول التدفقات النقدية ولا جدول تغير الأموال الخاصة.</p>`;
-}
-$('#fsLoad').onclick=()=>{set(fsr,TB);rFS()};$('#fsAdd').onclick=()=>{fsr.push({c:'51',s:'d',v:0});rFS()};
-bind($('#fsBox'),fsr,rFS);set(fsr,TB);rFS();
-/* learning mode: أسئلة مصاغة يدوياً + أسئلة تُولَّد من المدونة كلها (اسم، رقم، وظيفة) */
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const mk=(p,opts,ci,h,e)=>{const ord=shuf(opts.map((_,k)=>k));return[p,ord.map(k=>opts[k]),ord.indexOf(ci),h,e]};
-const flat=C.flatMap((k,i)=>k.a.map(a=>({i,k,a})));
-const lm={cls:0,count:10,level:'all'};let QS=[],qi=-1,sc=0,ans=-1;
-function genQ(x,pool){
-  const {a,k}=x,same=pool.filter(y=>y.k===k&&y.a[0]!==a[0]),near=same.filter(y=>y.a[0].length===a[0].length);
-  const pick=(arr,f)=>{const seen=new Set([f(x)]),out=[];for(const y of shuf(arr)){const v=f(y);if(v&&!seen.has(v)){seen.add(v);out.push(v)}if(out.length===3)break}return out};
-  const types=['name','code'];if(a[3]&&a[3].length>20)types.push('desc');
-  const t=types[Math.floor(Math.random()*types.length)],hint=`الصنف ${k.n}: ${k.ar}`,info=`${a[0]} — ${a[1]} (${a[2]}). ${a[3]||''}`.trim();
-  if(t==='name'){const d=pick(same.length>=3?same:pool,y=>y.a[1]);return d.length<3?null:mk(`ما اسم الحساب رقم ${a[0]}؟`,[a[1],...d],0,hint,info)}
-  if(t==='code'){const d=pick(near.length>=3?near:same.length>=3?same:pool,y=>y.a[0]);return d.length<3?null:mk(`ما رقم الحساب «${a[1]}»؟`,[a[0],...d],0,hint,info)}
-  const d=pick(same.length>=3?same:pool,y=>y.a[3]);return d.length<3?null:mk(`أي وصف يطابق الحساب ${a[0]} («${a[1]}»)؟`,[a[3],...d],0,hint,info)}
-function buildQS(){
-  const pool=flat.filter(x=>(!lm.cls||x.k.n===lm.cls)&&(lm.level==='all'||!x.a[7])),out=[];
-  if(!lm.cls)shuf(Q).slice(0,Math.round(lm.count*.3)).forEach(z=>out.push(mk(z[0],z[1],z[2],z[3],z[4])));
-  for(const x of shuf(pool)){if(out.length>=lm.count)break;const z=genQ(x,pool.length>=12?pool:flat);if(z)out.push(z)}
-  return shuf(out)}
-function rLM(){const b=$('#lmBox');
- if(qi<0){const chip=(on,attr,v,t)=>`<button class="chip${on?' on':''}" ${attr}="${v}">${t}</button>`;
-  b.innerHTML=`<h2>اختر المجال</h2><p class="why">الأسئلة تغطي أسماء الحسابات وأرقامها ووظائفها من المدونة كلها، وتُختار عشوائياً في كل جولة، ومعها أسئلة قيود ومفاهيم عند اختيار «كل الأصناف».</p><h3 class="lmh">الصنف</h3><div class="chips">`+[0,1,2,3,4,5,6,7].map(n=>chip(lm.cls===n,'data-cls',n,n?'الصنف '+n:'كل الأصناف')).join('')+`</div><h3 class="lmh">عدد الأسئلة</h3><div class="chips">`+[5,10,20].map(n=>chip(lm.count===n,'data-cnt',n,n)).join('')+`</div><h3 class="lmh">الحسابات</h3><div class="chips">`+chip(lm.level==='all','data-lvl','all','كل الحسابات')+chip(lm.level==='main','data-lvl','main','الرئيسية فقط (رقمان)')+`</div><div class="lm-go"><button class="chip primary" id="lmStart">ابدأ</button></div>`;return}
- if(qi>=QS.length){fetch('/api/attempts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score:sc,total:QS.length})}).catch(()=>{});b.innerHTML=`<h2>النتيجة: ${sc} من ${QS.length}</h2><p>${sc===QS.length?'أحسنت.':'راجع بطاقات الحسابات المرتبطة بالأسئلة التي أخطأت فيها، ثم جرّب جولة جديدة.'}</p><button class="chip" id="lmRs">جولة جديدة</button>`;return}
- const z=QS[qi];b.innerHTML=`<p class="why">السؤال ${qi+1} من ${QS.length} · أسئلة مسودة غير معتمدة</p><h2>${z[0]}</h2>`+z[1].map((o,k)=>`<button class="opt${ans<0?'':k===z[2]?' right':k===ans?' wrong':''}" data-k="${k}"${ans<0?'':' disabled'}>${o}${ans>=0&&k===z[2]?' ✓':''}</button>`).join('')+(ans<0?'<button class="chip" id="lmHint">تلميح</button><p class="why" id="hint"></p>':`<div class="tot ${ans===z[2]?'ok':'bad'}">${ans===z[2]?'إجابة صحيحة':'إجابة خاطئة'}: ${z[4]}</div><button class="chip" id="lmNext">${qi+1<QS.length?'السؤال التالي':'عرض النتيجة'}</button>`)}
-$('#lmBox').addEventListener('click',e=>{const t=e.target,k=t.closest('[data-k]'),c=t.closest('[data-cls],[data-cnt],[data-lvl]');
- const fa=document.activeElement,sel=fa&&fa.dataset?(fa.id?'#'+fa.id:['cls','cnt','lvl'].map(n=>fa.dataset[n]!=null?`[data-${n}="${fa.dataset[n]}"]`:null).find(Boolean)):null;
- if(c){if(c.dataset.cls!=null)lm.cls=+c.dataset.cls;if(c.dataset.cnt!=null)lm.count=+c.dataset.cnt;if(c.dataset.lvl!=null)lm.level=c.dataset.lvl}
- else if(t.id==='lmStart'){QS=buildQS();qi=0;sc=0;ans=-1}
- else if(k&&ans<0){ans=+k.dataset.k;if(ans===QS[qi][2])sc++}
- else if(t.id==='lmHint'){$('#hint').textContent=QS[qi][3];return}
- else if(t.id==='lmNext'){qi++;ans=-1}
- else if(t.id==='lmRs'){qi=-1;sc=0;ans=-1}
- else return;
- rLM();const nx=$('#lmNext'),el=sel&&$('#lmBox').querySelector(sel);(nx||el||$('#lmBox h2')).focus&&((nx||el||$('#lmBox h2')).tabIndex>=-1,(nx||el||$('#lmBox h2')).focus())});
-rLM();
-
-/* الصفحة الرئيسية من شعار SCF + إخفاء الشريط الجانبي والبطاقات */
-function goHome(){close();closeDrawer();$('.dash').classList.remove('spaced');$('#tabs [data-v="coa"]').click();q.value='';res.innerHTML='';pin=false;showClass(1);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
-$('#home').addEventListener('click',goHome);$('#home2').addEventListener('click',goHome);
-document.querySelectorAll('#tabs button').forEach(b=>b.title=b.textContent.trim());
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('side-open'))setOpen(false);else if(sheet.classList.contains('open'))close()}});
-document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[data-f="v"]'))e.target.select()});
-const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const panels=[...document.querySelectorAll('.col-side .gl')];panels.forEach(p=>p.title=p.querySelector('h3').textContent);
-const mq=matchMedia('(max-width:900px)');
-function setOpen(o){document.body.classList.toggle('side-open',o);const b=$('#sideToggle'),t=o?'إغلاق القائمة':'فتح القائمة';b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',t);b.title=t;b.querySelector('span').textContent=o?'إغلاق القائمة':'تصغير القائمة'}
-function closeDrawer(){if(document.body.classList.contains('side-open'))setOpen(false)}
-const setSide=m=>{document.body.classList.toggle('side-min',m);const b=$('#sideToggle'),t=m?'توسيع الشريط الجانبي':'تصغير الشريط الجانبي';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;ls.set('scf.side',m?'1':'0')};
-const setInfo=m=>{document.body.classList.toggle('info-min',m);const b=$('#infoToggle'),t=m?'إظهار البطاقات الجانبية':'إخفاء البطاقات الجانبية';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;
-  panels.forEach(p=>{if(m){p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label',p.title)}else{p.removeAttribute('tabindex');p.removeAttribute('role');p.removeAttribute('aria-label')}});ls.set('scf.info',m?'1':'0')};
-setSide(ls.get('scf.side')==='1');setInfo(ls.get('scf.info')==='1');
-$('#sideToggle').addEventListener('click',()=>{if(mq.matches)setOpen(!document.body.classList.contains('side-open'));else setSide(!document.body.classList.contains('side-min'))});
-$('#scrim').addEventListener('click',()=>setOpen(false));
-mq.addEventListener('change',()=>setOpen(false));
-$('#infoToggle').addEventListener('click',()=>setInfo(!document.body.classList.contains('info-min')));
-$('.col-side').addEventListener('click',e=>{const p=e.target.closest('.gl');if(p&&document.body.classList.contains('info-min')){setInfo(false);setTimeout(()=>p.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}),60)}});
-$('.col-side').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&document.body.classList.contains('info-min')&&e.target.classList.contains('gl')){e.preventDefault();e.target.click()}});
-})();
-</script>
+<script src="/static/practice.js"></script>
+<script src="/static/app.js"></script>
 </body>
 </html>

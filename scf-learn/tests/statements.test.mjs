@@ -142,3 +142,20 @@ test('حسابات جديدة: خصم الاهتلاك والمؤونة، وإع
   assert.equal(t.x_achats.val, DA(-100));                 // 600 مدين 120 و609 دائن 20
   assert.equal(R.warnings.length, 0);
 });
+
+test('الرسم على المشتريات والخسائر المرحّلة', () => {
+  const r=buildStatements(ST,[{c:'4456',s:'d',v:19},{c:'119',s:'d',v:10},{c:'401',s:'c',v:29}]);
+  assert.equal(r.actif.by.a_imp.net, DA(19));
+  assert.equal(r.passif.by.p_report.val, DA(-10));
+  assert.ok(r.checks.bilanBalanced && r.checks.complete);
+});
+test('احتساب الربح والخسارة بعد الإقفال دون جمع النتيجة مرتين', () => {
+  for (const [c,s,sign] of [['120','c',1],['129','d',-1]]) {
+    const r=buildStatements(ST,[{c,s,v:15}]);
+    assert.equal(r.passif.by.p_resultat.val, DA(15*sign));
+    assert.deepEqual(r.unmapped,[]);
+  }
+  const mixed=buildStatements(ST,[{c:'120',s:'c',v:25},{c:'700',s:'c',v:25}]);
+  assert.equal(mixed.passif.by.p_resultat.val, DA(25));
+  assert.equal(mixed.unmapped[0].code,'120');
+});

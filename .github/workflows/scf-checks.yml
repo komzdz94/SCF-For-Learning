@@ -1,0 +1,63 @@
+name: SCF checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: scf-learn
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: scf_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d scf_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt playwright
+      - name: Test API and calculations
+        run: |
+          python -m pytest -q
+          node --test tests/*.test.mjs
+      - name: Verify PostgreSQL and desktop and mobile layouts
+        env:
+          DATABASE_URL: postgresql://postgres@127.0.0.1:5432/scf_ci
+          SCF_DB: /tmp/scf-ci.db
+        run: |
+          python -m playwright install --with-deps chromium
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 8741 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8741/api/health
+          python tests/check_ui.py
+      - name: Save layout previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scf-layouts
+          path: scf-learn/previews/
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Audit runtime dependencies
+        if: always()
+        run: pipx run pip-audit -r requirements.txt

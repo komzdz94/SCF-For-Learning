@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 data/*.db
 .venv/
+.env
+.env.*
+!.env.example
+data/*.db-*

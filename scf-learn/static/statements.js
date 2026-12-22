@@ -16,6 +16,7 @@ function buildStatements(ST, tb) {
     net.set(l.c, (net.get(l.c) || 0) + (l.s === 'd' ? v : -v));
   }
   const used = new Set(), warnings = [];
+  const hasActivity = [...net].some(([code, amount]) => /^[67]/.test(code) && amount !== 0);
 
   // مجموع ما تلتقطه القواعد: a = بادئة الحساب، n = الجهة الطبيعية، split = خذ الجزء الواقع في هذه الجهة فقط
   const take = (rules = []) => rules.reduce((sum, r) => {
@@ -38,6 +39,7 @@ function buildStatements(ST, tb) {
       if (L.kind === 'item') {
         r.covered = !!(L.rules || L.ref);
         if (multi) { r.brut = take(L.rules); r.amort = take(L.amort); r.net = r.brut - r.amort; }
+        else if (L.closed_rules && !hasActivity) r.val = take(L.closed_rules);
         else r.val = L.ref ? refs[L.ref].val : take(L.rules);
       } else if (L.kind === 'sum') {
         for (const c of layout.cols) r[c] = L.of.reduce((t, id) => t + by[id][c], 0);

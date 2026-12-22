@@ -1,0 +1,10 @@
+data/*.db*
+.env
+.env.*
+.venv
+.pytest_cache
+**/__pycache__
+*.pyc
+.git
+scf-learn-offline.html
+*.zip

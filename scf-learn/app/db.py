@@ -29,8 +29,39 @@ def init():
     Path(db_path()).parent.mkdir(parents=True, exist_ok=True)
     with conn() as c:
         c.executescript((ROOT / "app" / "schema.sql").read_text("utf-8"))
-        if c.execute("SELECT COUNT(*) FROM accounts").fetchone()[0] == 0:
+        c.execute("BEGIN IMMEDIATE")
+        if c.execute("PRAGMA user_version").fetchone()[0] < 1:
             seed(c)
+            c.execute("PRAGMA user_version=1")
+    if os.getenv("DATABASE_URL"):
+        with postgres() as pg:
+            pg.execute("""
+                CREATE TABLE IF NOT EXISTS scf_quiz_attempts (
+                    id BIGSERIAL PRIMARY KEY,
+                    score INTEGER NOT NULL,
+                    total INTEGER NOT NULL CHECK (total BETWEEN 1 AND 1000),
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    legacy_id BIGINT UNIQUE,
+                    CHECK (score BETWEEN 0 AND total)
+                )
+            """)
+
+
+def postgres():
+    import psycopg
+    return psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=8)
+
+
+def import_attempts():
+    """One-time, repeatable import from the original SQLite database."""
+    with conn() as local, postgres() as pg:
+        rows = local.execute("SELECT id, score, total, created_at FROM quiz_attempts")
+        with pg.cursor() as cursor:
+            cursor.executemany("""
+                INSERT INTO scf_quiz_attempts (legacy_id, score, total, created_at)
+                VALUES (%s, %s, %s, %s) ON CONFLICT (legacy_id) DO NOTHING
+            """, (tuple(row) for row in rows))
+            return cursor.rowcount
 
 
 def money(cents):
@@ -61,11 +92,19 @@ def content():
 
 
 def add_attempt(score, total):
+    if os.getenv("DATABASE_URL"):
+        with postgres() as pg:
+            return pg.execute("INSERT INTO scf_quiz_attempts(score,total) VALUES(%s,%s) RETURNING id",
+                              (score, total)).fetchone()[0]
     with conn() as c:
         return c.execute("INSERT INTO quiz_attempts(score,total) VALUES(?,?)", (score, total)).lastrowid
 
 
 def stats():
-    with conn() as c:
-        r = c.execute("SELECT COUNT(*) n, COALESCE(SUM(score),0) s, COALESCE(SUM(total),0) t FROM quiz_attempts").fetchone()
-    return {"attempts": r["n"], "average_percent": round(100 * r["s"] / r["t"], 1) if r["t"] else None}
+    remote = bool(os.getenv("DATABASE_URL"))
+    with postgres() if remote else conn() as c:
+        table = "scf_quiz_attempts" if remote else "quiz_attempts"
+        count, score, total = c.execute(
+            f"SELECT COUNT(*), COALESCE(SUM(score),0), COALESCE(SUM(total),0) FROM {table}"
+        ).fetchone()
+    return {"attempts": count, "average_percent": round(100 * score / total, 1) if total else None}
