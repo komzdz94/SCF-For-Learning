@@ -35,6 +35,11 @@ def init():
             c.execute("PRAGMA user_version=1")
     if os.getenv("DATABASE_URL"):
         with postgres() as pg:
+            # An existing schema only needs a runtime role with DML privileges.
+            # Even CREATE TABLE IF NOT EXISTS checks CREATE on the schema.
+            if pg.execute("SELECT to_regclass('scf_quiz_attempts')").fetchone()[0] is not None:
+                pg.execute("SELECT id, score, total FROM scf_quiz_attempts LIMIT 0")
+                return
             pg.execute("""
                 CREATE TABLE IF NOT EXISTS scf_quiz_attempts (
                     id BIGSERIAL PRIMARY KEY,

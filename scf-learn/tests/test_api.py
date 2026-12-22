@@ -211,8 +211,13 @@ def test_postgres_routing_and_import(client, monkeypatch):
     monkeypatch.setattr(db, "postgres", lambda: pg)
     monkeypatch.setenv("DATABASE_URL", "postgresql://example.invalid/scf")
     connection = pg.__enter__.return_value
+    connection.execute.return_value.fetchone.return_value = (None,)
     db.init()
     assert "CREATE TABLE IF NOT EXISTS scf_quiz_attempts" in connection.execute.call_args.args[0]
+    connection.execute.reset_mock()
+    connection.execute.return_value.fetchone.return_value = ("scf_quiz_attempts",)
+    db.init()
+    assert all(call.args[0].startswith("SELECT") for call in connection.execute.call_args_list)
     cursor = connection.cursor.return_value.__enter__.return_value
     cursor.rowcount = 1
     source = []
