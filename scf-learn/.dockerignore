@@ -8,3 +8,5 @@ data/*.db*
 .git
 scf-learn-offline.html
 *.zip
+static/pdfjs/
+previews/

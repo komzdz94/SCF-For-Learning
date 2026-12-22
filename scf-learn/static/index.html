@@ -273,10 +273,50 @@ main{padding:16px}
 <section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>نشاط التعلّم</h3><p class="mut">نتائجك في هذا المتصفح</p><div class="hr"></div><div class="stat big"><b id="rounds">0</b><span>جولات مكتملة</span></div><p class="mut xs">ابدأ جولة في وضع التعلّم</p></section>
 </div></div></div>
 <section class="view" id="v-je" hidden><h1>محاكي القيود</h1><p class="sub">اختر تمريناً، ثم ابحث عن الحسابات واكتب المبالغ. يبدأ التدريب بقيود بسيطة وينتهي بقيود مركّبة.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div></section>
-<section class="view" id="v-fs-tcr" hidden><h1>حساب النتائج</h1><p class="sub">جدول حسابات النتائج حسب الطبيعة، يُولَّد من ميزان المراجعة أدناه. عدّل الأرصدة أو أضف حسابات. اختر السنة السابقة للمقارنة أو احفظ الجدول بصيغة PDF.</p><div class="fs-slot"><div id="fsEditor"><div class="chips"><button class="chip on" id="current" aria-pressed="true">السنة N</button><button class="chip" id="prior" aria-pressed="false">السنة N-1</button><button class="chip" id="fsLoad">تحميل حالة تدريبية</button><button class="chip" id="fsAdd">إضافة حساب</button><button class="chip" id="fsClear">إفراغ السنة</button><button class="chip" id="fsPrint">طباعة / حفظ PDF</button></div>
-<p class="mut" id="yearNote"></p>
-<div id="fsBox" class="panel"></div></div></div><div id="outTcr"></div></section>
-<section class="view" id="v-fs-bil" hidden><h1>الميزانية</h1><p class="sub">الميزانية (الأصول ثم الخصوم)، تُولَّد من ميزان المراجعة نفسه. عدّل الأرصدة أو أضف حسابات. اختر السنة السابقة للمقارنة أو احفظ الجدول بصيغة PDF.</p><div class="fs-slot"></div><div id="outBil"></div></section>
+<section class="view" id="v-fs-tcr" hidden>
+<h1>حساب النتائج</h1>
+<p class="sub">أدخل الأعباء من الصنف 6 والمنتوجات من الصنف 7. تنتقل النتيجة الصافية تلقائياً إلى ميزانية السنة نفسها.</p>
+<div class="fs-slot">
+<div id="fsEditor">
+  <div class="fs-toolbar">
+    <div class="chips period" role="group" aria-label="سنة الإدخال">
+      <button class="chip on" id="current" aria-pressed="true">السنة N</button>
+      <button class="chip" id="prior" aria-pressed="false">السنة N-1</button>
+    </div>
+    <div class="chips">
+      <button class="chip" id="fsLoad">تحميل حالة تدريبية</button>
+      <button class="chip primary" id="fsImport">استيراد ملف</button>
+      <button class="chip" id="fsPrint">طباعة / حفظ PDF</button>
+    </div>
+  </div>
+  <div id="fsNotice" role="status"></div>
+  <div id="fsSummary" class="fs-summary"></div>
+  <section class="panel fs-panel">
+    <div class="fs-heading">
+      <div><h2 id="fsTitle"></h2><p class="mut" id="yearNote"></p></div>
+      <label class="clear-year"><select id="fsClear" aria-label="إفراغ السنة">
+        <option value="" selected disabled>إفراغ السنة</option>
+        <option value="0">إفراغ السنة N</option>
+        <option value="1">إفراغ السنة N-1</option>
+      </select></label>
+    </div>
+    <div id="fsBox"></div>
+    <button class="chip" id="fsAdd">+ إضافة حساب</button>
+    <div id="fsTotal" role="status"></div>
+  </section>
+</div>
+</div>
+<div id="outTcr"></div>
+</section>
+<section class="view" id="v-fs-bil" hidden>
+<h1>الميزانية</h1>
+<p class="sub">أدخل أرصدة الأصول والخصوم من الأصناف 1 إلى 5. يُحسب صافي الأصول بعد خصم الاهتلاكات وخسائر القيمة.</p>
+<div class="fs-slot"></div><div id="outBil"></div>
+</section>
+<dialog id="fsDialog" aria-labelledby="fsDialogTitle">
+  <div class="fs-heading"><h2 id="fsDialogTitle"></h2><button id="fsClose" class="chip" aria-label="إغلاق النافذة">إغلاق</button></div>
+  <div id="fsBody"></div>
+</dialog>
 <section class="view" id="v-lm" hidden><h1>وضع التعلم</h1><p class="sub">أسئلة قصيرة عن حسابات المدونة كلها، مع تلميح وتفسير بعد كل إجابة. اختر المجال وعدد الأسئلة ثم ابدأ.</p><div id="lmBox" class="panel"></div></section>
 </main>
 </div></div>
@@ -285,6 +325,8 @@ main{padding:16px}
 <script src="/static/errors.js"></script>
 <script src="/static/statements.js"></script>
 <script src="/static/practice.js"></script>
-<script src="/static/app.js"></script>
+<script src="/static/imports.js"></script>
+<script src="/static/financial.js"></script>
+<script src="/static/app.js"></script></script>
 </body>
 </html>

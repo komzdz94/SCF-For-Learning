@@ -310,6 +310,87 @@ a{color:var(--teal)}
   .tot,.why{font-size:9pt;break-inside:avoid}
   .view h1{font-size:16pt}
 }
+
+/* Statement editor */
+.fs-toolbar,.fs-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fs-toolbar{margin:20px 0 16px}
+.period{background:var(--inner);border:1px solid var(--line);border-radius:15px;padding:4px;gap:4px}
+.period .chip{font-size:14px;padding:6px 14px;border-color:transparent;background:transparent}
+#fsEditor .chip.primary,#fsDialog .chip.primary{background:var(--teal);color:#092723;border-color:var(--teal)}
+.light #fsEditor .chip.primary,.light #fsDialog .chip.primary{color:white}
+#fsNotice:not(:empty){margin-block:12px;font-size:14px;color:var(--teal)}
+.fs-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fs-summary>div{min-width:0;border:1px solid var(--line);background:var(--glass);padding:14px 20px;border-radius:18px}
+.fs-summary small{display:block;font-size:13px;color:var(--muted)}
+.fs-summary b{display:block;font-size:clamp(16px,1.5vw,23px);overflow-wrap:anywhere;text-align:right;font-variant-numeric:tabular-nums}
+.fs-summary>div:last-child{border-color:color-mix(in srgb,var(--teal) 34%,transparent);color:var(--teal)}
+.fs-heading h2{font-size:18px;margin:0}
+.fs-heading{margin-bottom:16px}
+.clear-year select,.picker-controls select,.picker-controls input,.account-select{
+  border:1px solid var(--line);border-radius:12px;background:var(--inner);font:inherit;font-size:14px;
+  min-width:0;padding:9px 12px;color:var(--text)
+}
+.clear-year select,.account-select,.pick-item{cursor:pointer}
+.clear-year select{color:var(--negative)}
+#fsBox .row{grid-template-columns:minmax(0,1fr) minmax(90px,14%) minmax(145px,22%) 64px;gap:12px;margin:0;padding-block:12px;border-bottom:1px solid var(--line)}
+#fsBox .row-titles{font-size:12px;padding-block:6px;color:var(--muted);border-top:1px solid var(--line)}
+#fsBox .row-titles span:nth-child(3){text-align:left}
+#fsBox .row-titles span:last-child{visibility:hidden}
+#fsBox .row select,#fsBox .row input,.account-select,#fsBox .remove-row{min-height:44px}
+.account-select{display:flex;align-items:center;gap:10px;width:100%;text-align:start}
+.account-select b,.pick-item b{font-variant-numeric:tabular-nums;color:var(--teal)}
+.account-select span,.pick-item span{min-width:0;overflow-wrap:anywhere}
+.account-select i{margin-inline-start:auto;flex:none;width:8px;height:8px;transform:rotate(45deg);border:solid var(--muted);border-width:0 2px 2px 0}
+.account-select:hover,.pick-item:is(:hover,:focus-visible),.pick-item[aria-pressed=true]{border-color:var(--teal)}
+.account-place:not(:empty){margin-block-start:4px;font-size:12px}
+#fsBox .remove-row{padding-inline:6px;color:var(--muted)}
+#fsBox .remove-row:hover,.chip.danger{color:var(--negative);border-color:var(--negative)}
+#fsAdd{margin-top:14px;color:var(--teal)}
+#fsTotal{margin-bottom:0;font-size:14px}
+.output-warnings{display:none}
+#fsDialog{width:min(620px,94vw);max-width:100%;max-height:88vh;max-height:88dvh;padding:22px;border-radius:22px;
+  background:#151a23;color:var(--text);border:1px solid var(--line2);box-shadow:var(--shadow);overscroll-behavior:contain}
+#fsDialog::backdrop{background:#050913aa;backdrop-filter:blur(4px)}
+.light #fsDialog{background:#fff}
+#fsDialog .fs-heading{flex-wrap:nowrap}
+#fsClose{flex:none}
+.picker-controls{display:flex;gap:8px;margin-bottom:14px}
+.picker-controls input{flex:1;min-width:0}
+.pick-list{display:grid;gap:5px;max-height:52vh;max-height:52dvh;overflow:auto;overscroll-behavior:contain;padding:4px}
+.pick-item{display:flex;align-items:center;width:100%;background:var(--inner);color:var(--text);border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;padding:9px 12px;text-align:start;gap:10px}
+.pick-item b{min-width:45px;direction:ltr}
+.pick-item small{display:block;text-align:right;color:var(--muted)}
+.dialog-actions{margin-block:18px}
+.file-spec{border-inline-start:2px solid var(--teal);padding-inline:12px;margin:10px 0;font-size:14px}
+#fileResult{overflow-wrap:anywhere;font-size:14px}
+.preview-table{max-height:30vh;overflow:auto}
+.import-count{color:var(--positive)}
+@media(max-width:900px){
+  #fsBox .row{grid-template-columns:minmax(75px,1fr) minmax(0,1.6fr) 53px;gap:8px}
+  #fsBox .row-titles{display:none}
+  .fs-summary>div{padding:10px}
+  .fs-summary{gap:8px}
+  #fsDialog input,#fsDialog select{font-size:16px}
+}
+@media(max-width:600px){
+  .fs-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fs-summary>div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .fs-summary small{font-size:12px}
+  #fsSummary b{font-size:15px}
+  #fsDialog{padding:16px}
+  .picker-controls{flex-direction:column}
+  .picker-controls input{flex:auto}
+  .fs-toolbar>.chips:not(.period){display:grid;grid-template-columns:1fr 1fr;width:100%}
+  #fsPrint{grid-column:1/-1}
+  .period{width:100%}
+  .period button{flex:1}
+  .fs-heading h2{font-size:16px}
+  #fsBox .remove-row{font-size:12px}
+}
+@media(max-width:380px){
+  #fsBox .row{grid-template-columns:1fr 1fr}
+}
+@media print{.output-warnings{display:block}}
 </style>
 </head>
 <body>
@@ -341,10 +422,50 @@ a{color:var(--teal)}
 <section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>نشاط التعلّم</h3><p class="mut">نتائجك في هذا المتصفح</p><div class="hr"></div><div class="stat big"><b id="rounds">0</b><span>جولات مكتملة</span></div><p class="mut xs">ابدأ جولة في وضع التعلّم</p></section>
 </div></div></div>
 <section class="view" id="v-je" hidden><h1>محاكي القيود</h1><p class="sub">اختر تمريناً، ثم ابحث عن الحسابات واكتب المبالغ. يبدأ التدريب بقيود بسيطة وينتهي بقيود مركّبة.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div></section>
-<section class="view" id="v-fs-tcr" hidden><h1>حساب النتائج</h1><p class="sub">جدول حسابات النتائج حسب الطبيعة، يُولَّد من ميزان المراجعة أدناه. عدّل الأرصدة أو أضف حسابات. اختر السنة السابقة للمقارنة أو احفظ الجدول بصيغة PDF.</p><div class="fs-slot"><div id="fsEditor"><div class="chips"><button class="chip on" id="current" aria-pressed="true">السنة N</button><button class="chip" id="prior" aria-pressed="false">السنة N-1</button><button class="chip" id="fsLoad">تحميل حالة تدريبية</button><button class="chip" id="fsAdd">إضافة حساب</button><button class="chip" id="fsClear">إفراغ السنة</button><button class="chip" id="fsPrint">طباعة / حفظ PDF</button></div>
-<p class="mut" id="yearNote"></p>
-<div id="fsBox" class="panel"></div></div></div><div id="outTcr"></div></section>
-<section class="view" id="v-fs-bil" hidden><h1>الميزانية</h1><p class="sub">الميزانية (الأصول ثم الخصوم)، تُولَّد من ميزان المراجعة نفسه. عدّل الأرصدة أو أضف حسابات. اختر السنة السابقة للمقارنة أو احفظ الجدول بصيغة PDF.</p><div class="fs-slot"></div><div id="outBil"></div></section>
+<section class="view" id="v-fs-tcr" hidden>
+<h1>حساب النتائج</h1>
+<p class="sub">أدخل الأعباء من الصنف 6 والمنتوجات من الصنف 7. تنتقل النتيجة الصافية تلقائياً إلى ميزانية السنة نفسها.</p>
+<div class="fs-slot">
+<div id="fsEditor">
+  <div class="fs-toolbar">
+    <div class="chips period" role="group" aria-label="سنة الإدخال">
+      <button class="chip on" id="current" aria-pressed="true">السنة N</button>
+      <button class="chip" id="prior" aria-pressed="false">السنة N-1</button>
+    </div>
+    <div class="chips">
+      <button class="chip" id="fsLoad">تحميل حالة تدريبية</button>
+      <button class="chip primary" id="fsImport">استيراد ملف</button>
+      <button class="chip" id="fsPrint">طباعة / حفظ PDF</button>
+    </div>
+  </div>
+  <div id="fsNotice" role="status"></div>
+  <div id="fsSummary" class="fs-summary"></div>
+  <section class="panel fs-panel">
+    <div class="fs-heading">
+      <div><h2 id="fsTitle"></h2><p class="mut" id="yearNote"></p></div>
+      <label class="clear-year"><select id="fsClear" aria-label="إفراغ السنة">
+        <option value="" selected disabled>إفراغ السنة</option>
+        <option value="0">إفراغ السنة N</option>
+        <option value="1">إفراغ السنة N-1</option>
+      </select></label>
+    </div>
+    <div id="fsBox"></div>
+    <button class="chip" id="fsAdd">+ إضافة حساب</button>
+    <div id="fsTotal" role="status"></div>
+  </section>
+</div>
+</div>
+<div id="outTcr"></div>
+</section>
+<section class="view" id="v-fs-bil" hidden>
+<h1>الميزانية</h1>
+<p class="sub">أدخل أرصدة الأصول والخصوم من الأصناف 1 إلى 5. يُحسب صافي الأصول بعد خصم الاهتلاكات وخسائر القيمة.</p>
+<div class="fs-slot"></div><div id="outBil"></div>
+</section>
+<dialog id="fsDialog" aria-labelledby="fsDialogTitle">
+  <div class="fs-heading"><h2 id="fsDialogTitle"></h2><button id="fsClose" class="chip" aria-label="إغلاق النافذة">إغلاق</button></div>
+  <div id="fsBody"></div>
+</dialog>
 <section class="view" id="v-lm" hidden><h1>وضع التعلم</h1><p class="sub">أسئلة قصيرة عن حسابات المدونة كلها، مع تلميح وتفسير بعد كل إجابة. اختر المجال وعدد الأسئلة ثم ابدأ.</p><div id="lmBox" class="panel"></div></section>
 </main>
 </div></div>
@@ -472,11 +593,602 @@ root.SCFPractice={digits,amount,evaluate};
 if(typeof module!=='undefined' && module.exports) module.exports=root.SCFPractice;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
+<script>
+(function(root){
+'use strict';
+const {amount,digits,evaluate}=root.SCFPractice;
+const MAX_ROWS=500;
+const sectionOf=code=>/^[67]/.test(code)?'income':'balance';
+const labels={balance:'الميزانية',income:'حساب النتائج'};
+const fail=msg=>{throw new Error(msg)};
+const clean=s=>digits(s??'').replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g,'').trim();
+const normalize=s=>clean(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065fـ]/g,'')
+  .replace(/ة/g,'ه').replace(/[\s°º_.:/()\-]/g,'');
+const columns={
+  code:['رقم الحساب','رمز الحساب','الحساب','حساب','رقم','كود الحساب','code','compte','n° compte','n° de compte','numéro de compte','numéro du compte','code compte','account','account code','account number'],
+  debit:['مدين','المدين','رصيد مدين','الرصيد المدين','débit','debit balance','solde débiteur','débiteur'],
+  credit:['دائن','الدائن','رصيد دائن','الرصيد الدائن','crédit','credit balance','solde créditeur','créditeur'],
+  side:['الجهة','جهة','الجانب','الطرف','sens','side','d/c','nature'],
+  value:['المبلغ','مبلغ','الرصيد','montant','amount','solde','balance','value'],
+};
+const aliases=new Map(Object.entries(columns).flatMap(([key,list])=>list.map(s=>[normalize(s),key])));
+const column=s=>aliases.get(normalize(s).replace(/(دج|dzd|da)$/,''));
+function header(row){
+  const fields=row.map(column);
+  const index=Object.fromEntries(fields.map((name,i)=>[name,i]).filter(([k])=>k));
+  if(index.code==null)return null;
+  if((index.debit!=null&&index.credit!=null)||(index.side!=null&&index.value!=null)){
+    if(fields.filter(Boolean).length!==Object.keys(index).length||index.debit!=null&&index.value!=null)
+      fail('توجد أعمدة أرصدة متكررة. استورد سنة واحدة في كل مرة.');
+    return index;
+  }
+  return null;
+}
+function readCSV(text){
+  const input=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  if(input.includes('\0'))fail('اختر ملفاً نصياً بترميز UTF-8.');
+  const records=input.split('\n').filter(l=>l.trim()).slice(0,15);
+  const sep=['\t',';',',','،'].find(s=>records.some(line=>line.split(s).length>=3));
+  if(!sep)fail('لم أجد أعمدة الحساب والمدين والدائن. نزّل النموذج لمعرفة التنسيق.');
+  const rows=[];
+  let row=[],cell='',quoted=false;
+  for(let i=0;i<=input.length;i++){
+    const ch=input[i]??'\n';
+    if(ch==='"'&&quoted&&input[i+1]==='"'){cell+='"';i++;continue}
+    if(ch==='"'&&(quoted||!cell.trim())){quoted=!quoted;continue}
+    if(!quoted&&(ch===sep||ch==='\n')){
+      row.push(cell.trim());cell='';
+      if(row.length>64)fail('الملف يحتوي على أعمدة كثيرة. احتفظ بأعمدة الأرصدة فقط.');
+      if(ch==='\n'){rows.push(row);row=[]}
+      if(rows.length>MAX_ROWS+50)fail('الحد الأقصى 500 سطر من الأرصدة.');
+    }else cell+=ch;
+  }
+  if(quoted)fail('علامات التنصيص في الملف غير مكتملة.');
+  return rows;
+}
+function numeric(value){
+  let s=clean(value).replace(/\s*(?:DA|DZD|دج)$/i,'').trim();
+  if(!s||/^[-—–]$/.test(s))return 0;
+  if(/^\d{1,3}(?:[\s\u202f]\d{3})+(?:[.,٫]\d{1,2})?$/.test(s))s=s.replace(/\s/g,'');
+  if(/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(s))s=s.replaceAll('.','');
+  if(/^\d+,\d{1,2}$/.test(s))s=s.replace(',','.');
+  const res=amount(s);
+  if(res.error)fail(res.error);
+  return res.v;
+}
+function decodeRow(row,index){
+  const c=clean(row[index.code]);
+  if(!/^\d{2,}$/.test(c))fail('رقم الحساب غير صالح.');
+  if(index.debit!=null){
+    const d=numeric(row[index.debit]),k=numeric(row[index.credit]);
+    if(d&&k)fail('أدخل الرصيد في جهة واحدة فقط.');
+    if(!d&&!k&&!clean(row[index.debit])&&!clean(row[index.credit]))fail('المبلغ مفقود.');
+    return {c,s:k?'c':'d',v:d||k};
+  }
+  const side=normalize(row[index.side]);
+  const s=['d','مدين','المدين','debit','debiteur'].includes(side)?'d':
+          ['c','دائن','الدائن','credit','crediteur'].map(normalize).includes(side)?'c':'';
+  if(!s)fail('الجهة يجب أن تكون مدين أو دائن.');
+  if(!clean(row[index.value]))fail('المبلغ مفقود.');
+  return {c,s,v:numeric(row[index.value])};
+}
+function analyze(matrix,section,lookup){
+  const rows=[],errors=[],seen=new Set();
+  let index,zeroCount=0;
+  for(const [i,row] of matrix.entries()){
+    if(!row.some(x=>clean(x)))continue;
+    const declared=normalize(row.join(' '));
+    if(['الميزانية','bilan','bilan actif','bilan passif','حساب النتائج','جدول حساب النتائج','compte de résultat','tcr'].map(normalize).includes(declared)){
+      const kind=/^(bilan|الميزاني)/.test(declared)?'balance':'income';
+      if(kind!==section)fail('عنوان الوثيقة يخص '+labels[kind]+'، والقسم المفتوح هو '+labels[section]+'.');
+      continue;
+    }
+    const head=header(row);
+    if(head){index=head;continue}
+    if(!index){
+      if(i<10&&!row.some(v=>/^\d{2,4}$/.test(clean(v))))continue;
+      fail('تعذّر تحديد الأعمدة. استعمل رقم الحساب، مدين، دائن أو رقم الحساب، الجهة، المبلغ.');
+    }
+    try{
+      const entry=decodeRow(row,index);
+      if(!lookup(entry.c))fail('الحساب '+entry.c+' غير موجود في الدليل.');
+      const target=sectionOf(entry.c);
+      if(target!==section)fail('الحساب '+entry.c+' يخصّ '+labels[target]+' وليس '+labels[section]+'.');
+      if(!entry.v){zeroCount++;continue}
+      if(seen.has(entry.c))fail('الحساب '+entry.c+' مكرّر. اجمع رصيده في سطر واحد.');
+      seen.add(entry.c);
+      rows.push(entry);
+    }catch(e){errors.push('السطر '+(i+1)+' — '+e.message)}
+  }
+  if(!index)fail('لم أجد جدول أرصدة بعناوين واضحة. جرّب النموذج المتاح.');
+  if(rows.length>MAX_ROWS)fail('الحد الأقصى 500 رصيد.');
+  if(!rows.length&&!errors.length)fail('الجدول فارغ أو كل أرصدته صفر.');
+  if(evaluate(rows).invalid)fail('مجموع الأرصدة أكبر من الحد المسموح.');
+  return {rows,errors,zeroCount};
+}
+
+// Only read the worksheet, shared strings and workbook metadata, never embedded files.
+async function readXLSX(buffer){
+  const view=new DataView(buffer),entries=new Map();
+  const u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true);
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  const bad=()=>fail('تعذّرت قراءة ملف Excel. احفظه بصيغة XLSX دون تشفير أو استعمل CSV.');
+  if(buffer.byteLength<22)bad();
+  let end=buffer.byteLength-22;
+  while(end>0&&end>buffer.byteLength-65558&&u32(end)!==0x06054b50)end--;
+  if(u32(end)!==0x06054b50||u16(end+10)>500)bad();
+  let pos=u32(end+16);
+  for(let n=0;n<u16(end+10);n++){
+    if(u32(pos)!==0x02014b50)bad();
+    const len=u16(pos+28),name=decoder.decode(buffer.slice(pos+46,pos+46+len));
+    if(entries.has(name))bad();
+    entries.set(name,{method:u16(pos+10),size:u32(pos+20),offset:u32(pos+42)});
+    pos+=46+len+u16(pos+30)+u16(pos+32);
+  }
+  async function xml(name){
+    const e=entries.get(name);
+    if(!e||u32(e.offset)!==0x04034b50)bad();
+    const start=e.offset+30+u16(e.offset+26)+u16(e.offset+28);
+    if(start+e.size>buffer.byteLength||![0,8].includes(e.method))bad();
+    let stream=new Blob([buffer.slice(start,start+e.size)]).stream();
+    if(e.method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));
+    const reader=stream.getReader(),chunks=[];
+    let size=0;
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      size+=value.byteLength;
+      if(size>3*1024*1024){await reader.cancel();fail('ورقة Excel كبيرة جداً. انسخ الأرصدة إلى ملف أصغر.')}
+      chunks.push(value);
+    }
+    const str=await new Blob(chunks).text();
+    if(/<!DOCTYPE|<!ENTITY/i.test(str))bad();
+    const doc=new DOMParser().parseFromString(str,'application/xml');
+    if(doc.querySelector('parsererror'))bad();
+    return doc;
+  }
+  const tags=(node,name)=>Array.from(node.getElementsByTagNameNS('*',name));
+  const texts=node=>tags(node,'t').map(t=>t.textContent).join('');
+  const wb=await xml('xl/workbook.xml');
+  const sheet=tags(wb,'sheet').find(s=>!['hidden','veryHidden'].includes(s.getAttribute('state')));
+  if(!sheet)bad();
+  const rid=sheet.getAttribute('r:id')||sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+  const link=tags(await xml('xl/_rels/workbook.xml.rels'),'Relationship').find(r=>r.getAttribute('Id')===rid);
+  const path=link?.getAttribute('Target')?.replace(/^\/?xl\//,'');
+  if(!path||!/^worksheets\/[\w.-]+\.xml$/.test(path))bad();
+  const strings=entries.has('xl/sharedStrings.xml')?tags(await xml('xl/sharedStrings.xml'),'si').map(texts):[];
+  const rows=tags(await xml('xl/'+path),'row');
+  if(rows.length>MAX_ROWS+50)fail('الورقة طويلة جداً. الحد الأقصى 500 رصيد.');
+  return rows.map(row=>{
+    const cells=[];
+    for(const cell of tags(row,'c')){
+      const type=cell.getAttribute('t');
+      const ref=cell.getAttribute('r')?.match(/^[A-Z]+/)?.[0];
+      const col=ref?[...ref].reduce((a,v)=>a*26+v.charCodeAt(0)-64,0)-1:cells.length;
+      if(col>=64)fail('احتفظ بأعمدة الحسابات والأرصدة فقط.');
+      if(tags(cell,'f').length)fail('تحتوي الورقة على صيغ. انسخ النتائج كقيم ثابتة قبل الاستيراد.');
+      const raw=tags(cell,'v')[0]?.textContent??'';
+      cells[col]=type==='s'?strings[Number(raw)]:type==='inlineStr'?texts(cell):raw;
+    }
+    return Array.from(cells,v=>v??'');
+  });
+}
+
+function pdfTable(pages){
+  const matrix=[];
+  let found=false;
+  for(const items of pages){
+    const lines=[];
+    const tokens=items.filter(t=>clean(t.str)).map(t=>({s:clean(t.str),x:t.transform[4],y:t.transform[5],w:t.width}));
+    tokens.sort((a,b)=>b.y-a.y);
+    for(const token of tokens){
+      if(!lines.length||Math.abs(lines.at(-1)[0].y-token.y)>3)lines.push([]);
+      lines.at(-1).push(token);
+    }
+    let anchors=null;
+    for(const line of lines){
+      line.sort((a,b)=>a.x-b.x);
+      const spans=[];
+      for(const t of line){
+        const last=spans.at(-1);
+        if(last&&t.x-last.end<4){last.s+=' '+t.s;last.end=Math.max(last.end,t.x+t.w)}
+        else spans.push({...t,end:t.x+t.w});
+      }
+      const values=spans.map(t=>t.s);
+      const text=values.join(' ');
+      if(header(values)){
+        anchors=spans.map(t=>(t.x+t.end)/2);
+        matrix.push(values);
+        found=true;
+        continue;
+      }
+      if(!anchors){
+        if(/^\d{2,}[\s;,]/.test(text)&&/\d[.,]\d/.test(text))
+          fail('وجدت أرصدة دون رؤوس أعمدة واضحة. كرّر عناوين الجدول في كل صفحة.');
+        if(/^(bilan|tcr|compte de résultat|الميزانية|حساب النتائج)$/i.test(text))matrix.push([text]);
+        continue;
+      }
+      if(!/\d/.test(text)||/^(?:page|صفحة)\s*\d+/i.test(text))continue;
+      const row=anchors.map(()=>'');
+      for(const t of spans){
+        const distances=anchors.map(x=>Math.abs(x-(t.x+t.end)/2));
+        const i=distances.indexOf(Math.min(...distances));
+        row[i]=(row[i]+' '+t.s).trim();
+      }
+      matrix.push(row);
+    }
+  }
+  if(!found)fail('لم أجد جدولاً نصياً بعناوين الحساب والمدين والدائن. الصور وملفات المسح الضوئي لا تدعم الاستخراج المباشر.');
+  return matrix;
+}
+async function readPDF(buffer){
+  if(location.protocol==='file:')fail('افتح المنصة المتصلة لقراءة PDF أو استعمل Excel أو CSV هنا.');
+  const dir='/static/pdfjs/';
+  const pdfjs=await import(dir+'pdf.mjs').catch(()=>fail('تعذّر تحميل قارئ PDF. جرّب متصفحاً محدثاً أو استعمل Excel أو CSV.'));
+  pdfjs.GlobalWorkerOptions.workerSrc=dir+'pdf.worker.mjs';
+  const task=pdfjs.getDocument({data:new Uint8Array(buffer),isEvalSupported:false,disableFontFace:true,
+    useSystemFonts:false,useWasm:false,isOffscreenCanvasSupported:false,stopAtErrors:true});
+  try{
+    const pdf=await task.promise;
+    if(pdf.numPages>15)fail('اختر ملف PDF فيه 15 صفحة على الأكثر.');
+    const pages=[];
+    let count=0;
+    for(let n=1;n<=pdf.numPages;n++){
+      const page=await pdf.getPage(n);
+      const data=await page.getTextContent();
+      count+=data.items.length;
+      if(count>16000)fail('ملف PDF كبير جداً. اختر الصفحات الخاصة بالأرصدة فقط.');
+      pages.push(data.items);
+      page.cleanup();
+    }
+    return pdfTable(pages);
+  }finally{await task.destroy()}
+}
+async function parseFile(file){
+  if(!file.size||file.size>5*1024*1024)fail('اختر ملفاً غير فارغ لا يتجاوز 5 ميغابايت.');
+  const ext=file.name.toLowerCase().split('.').pop();
+  const buffer=await file.arrayBuffer();
+  try{
+    if(ext==='xlsx')return await readXLSX(buffer);
+    if(ext==='pdf')return await readPDF(buffer);
+    if(['csv','txt','tsv'].includes(ext))return readCSV(new TextDecoder('utf-8',{fatal:true}).decode(buffer));
+    fail('اختر PDF نصياً أو Excel بصيغة XLSX أو CSV.');
+  }catch(e){
+    if(/[\u0600-\u06ff]/.test(e.message))throw e;
+    fail('تعذّر تحليل الملف. تأكد من الصيغة ومن عدم وجود تشفير. احفظ CSV بترميز UTF-8.');
+  }
+}
+const api={analyze,parseFile,readCSV,readXLSX,pdfTable,sectionOf,labels};
+root.SCFImport=api;
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+<script>
+(function(root){
+'use strict';
+root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
+  const {digits,amount,evaluate}=root.SCFPractice;
+  const {buildStatements}=root.SCFEngine;
+  const {sectionOf,labels,analyze,parseFile}=root.SCFImport;
+  const $=s=>document.querySelector(s);
+  const blank=()=>({c:'',s:'d',v:0});
+  const empty=()=>[blank(),{...blank(),s:'c'}];
+  const years=[0,1].map(()=>({income:empty(),balance:empty()}));
+  const names=['N','N-1'];
+  const box=$('#fsBox'),dialog=$('#fsDialog'),body=$('#fsBody');
+  let section='income',year=0,preview=[],revision=0;
+  const rows=()=>years[year][section];
+  const money=c=>c==null?'—':c<0?'('+fmt(-c/100)+')':fmt(c/100);
+  const title=()=>labels[section]+' · '+names[year];
+  const notice=text=>{$('#fsNotice').textContent=text};
+  const populated=list=>list.some(r=>r.c||r.v||r.error);
+  const sample=kind=>TB.filter(([c])=>sectionOf(c)===kind).map(([c,s,v])=>({c,s,v}));
+  const classes=()=>section==='income'?[6,7]:[1,2,3,4,5];
+  function close(){
+    revision++;
+    if(dialog.open)dialog.close();
+    body.replaceChildren();
+  }
+  function open(name,html){
+    revision++;
+    $('#fsDialogTitle').textContent=name;
+    body.innerHTML=html;
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+  }
+  $('#fsClose').onclick=close;
+  dialog.oncancel=()=>{revision++};
+  function describe(l){
+    if(!l.c)return '';
+    const report=buildStatements(ST,[{...l,v:1}]);
+    const tables=section==='income'?[['',report.tcr]]:[['الأصول · ',report.actif],['الخصوم · ',report.passif]];
+    for(const [place,t] of tables){
+      const item=t.rows.find(r=>r.kind==='item'&&(r.val||r.brut||r.amort));
+      if(item)return place+item.ar+(item.amort?' · خصم':'');
+    }
+    return 'بلا بند مباشر · اختر حساباً تفصيلياً';
+  }
+  function rowHTML(l,i){
+    const a=X(l.c)?.a;
+    return `<div class="row" data-row="${i}">
+      <div class="field">
+        <button class="account-select" data-pick="${i}" aria-haspopup="dialog" aria-label="${a?'تغيير الحساب '+l.c+' '+a[1]:'اختيار حساب للسطر '+(i+1)}">
+          ${a?'<b dir="ltr">'+l.c+'</b><span>'+a[1]+'</span>':'<span>اختر حساباً</span>'}<i aria-hidden="true"></i>
+        </button>
+        <small class="account-place">${describe(l)}</small>
+      </div>
+      <select data-f="s" aria-label="جهة الرصيد للسطر ${i+1}">
+        <option value="d"${l.s==='d'?' selected':''}>مدين</option>
+        <option value="c"${l.s==='c'?' selected':''}>دائن</option>
+      </select>
+      <div class="field">
+        <input data-f="v" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(l.raw??(l.v?fmt(l.v):''))}"
+          aria-label="المبلغ للسطر ${i+1}" aria-invalid="${!!l.error}" aria-describedby="fsError${i}">
+        <small role="alert" id="fsError${i}">${l.error||''}</small>
+      </div>
+      <button class="chip remove-row" data-remove="${i}" aria-label="حذف السطر ${i+1}">حذف</button>
+    </div>`;
+  }
+  function render(){
+    $('#fsTitle').textContent=section==='balance'?'أرصدة الميزانية':'أرصدة الأعباء والمنتوجات';
+    $('#yearNote').textContent=names[year]+' · '+(section==='balance'?'الأصناف 1 إلى 5':'الصنفان 6 و7')+' · بالدينار الجزائري';
+    for(const [i,id] of ['#current','#prior'].entries()){
+      $(id).classList.toggle('on',year===i);
+      $(id).setAttribute('aria-pressed',String(year===i));
+    }
+    box.innerHTML='<div class="row row-titles" aria-hidden="true"><span>الحساب والبند</span><span>جهة الرصيد</span><span>المبلغ (دج)</span><span>حذف</span></div>'+
+      rows().map(rowHTML).join('');
+    update();
+  }
+  function chooseYear(n){year=n;notice('');render()}
+  function pick(i){
+    const entry=rows()[i];
+    open('اختيار حساب · '+title(),`<div class="picker-controls">
+      <input id="pickText" type="search" placeholder="رقم الحساب أو اسمه بالعربية أو الفرنسية" aria-label="البحث عن حساب" autocomplete="off">
+      <select id="pickClass" aria-label="تصفية حسب الصنف"><option value="">كل الأصناف</option>
+      ${classes().map(c=>'<option value="'+c+'">الصنف '+c+'</option>').join('')}</select>
+      </div><div id="pickList" class="pick-list"></div>`);
+    const search=$('#pickText'),filter=$('#pickClass'),list=$('#pickList');
+    function refresh(){
+      const term=nz(digits(search.value).trim());
+      const options=ALL.filter(({a})=>sectionOf(a[0])===section&&a[0].startsWith(filter.value)&&
+        nz(a.slice(0,3).join(' ')).includes(term));
+      list.innerHTML=options.map(({a})=>`<button class="pick-item" data-code="${a[0]}" aria-pressed="${a[0]===entry.c}">
+        <b>${a[0]}</b><span>${a[1]}<small dir="ltr">${a[2]}</small></span></button>`).join('')||
+        '<p class="mut">لا يوجد حساب مطابق في '+labels[section]+'. راجع الرقم أو الصنف.</p>';
+      list.scrollTop=0;
+    }
+    refresh();
+    search.oninput=refresh;
+    filter.onchange=refresh;
+    search.onkeydown=e=>{
+      if(e.key==='Enter'){e.preventDefault();list.querySelector('button')?.click()}
+      if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('button')?.focus()}
+    };
+    list.onkeydown=e=>{
+      if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+      e.preventDefault();
+      if(e.key==='ArrowDown')e.target.nextElementSibling?.focus();
+      else (e.target.previousElementSibling||search).focus();
+    };
+    list.onclick=e=>{
+      const option=e.target.closest('[data-code]');
+      if(!option)return;
+      const code=option.dataset.code;
+      if(entry.c!==code){
+        entry.c=code;
+        const normal=X(code).a[4];
+        if(normal==='دائن'||normal==='مدين')entry.s=normal==='دائن'?'c':'d';
+      }
+      close();notice('');render();
+      box.querySelector('[data-row="'+i+'"] [data-f="v"]').focus({preventScroll:true});
+    };
+    search.focus();
+  }
+  box.onclick=e=>{
+    const pickBtn=e.target.closest('[data-pick]'),remove=e.target.closest('[data-remove]');
+    if(pickBtn)pick(+pickBtn.dataset.pick);
+    if(remove){
+      rows().splice(+remove.dataset.remove,1);
+      if(!rows().length)rows().push(blank());
+      notice('');render();
+    }
+  };
+  box.oninput=({target:t})=>{
+    const row=t.closest('[data-row]');
+    if(!row)return;
+    const entry=rows()[row.dataset.row];
+    if(t.dataset.f==='v'){
+      const parsed=amount(t.value);
+      entry.raw=t.value;
+      entry.v=parsed.v;
+      entry.error=parsed.error;
+      t.setAttribute('aria-invalid',String(!!entry.error));
+      t.nextElementSibling.textContent=entry.error||'';
+    }else if(t.dataset.f==='s'){
+      entry.s=t.value;
+      row.querySelector('.account-place').textContent=describe(entry);
+    }else return;
+    notice('');update();
+  };
+  box.addEventListener('focusin',e=>{if(e.target.dataset.f==='v')e.target.select()});
+  box.addEventListener('focusout',({target:t})=>{
+    if(t.dataset.f!=='v')return;
+    const entry=rows()[t.closest('[data-row]').dataset.row];
+    if(entry&&!entry.error){delete entry.raw;t.value=entry.v?fmt(entry.v):''}
+  });
+  $('#current').onclick=()=>chooseYear(0);
+  $('#prior').onclick=()=>chooseYear(1);
+  $('#fsPrint').onclick=()=>window.print();
+  $('#fsAdd').onclick=()=>{
+    rows().push(blank());render();
+    box.querySelector('[data-pick="'+(rows().length-1)+'"]').focus();
+    pick(rows().length-1);
+  };
+  $('#fsClear').onchange=e=>{
+    const target=Number(e.target.value);
+    e.target.value='';
+    const clear=()=>{
+      years[target][section]=empty();
+      if(target===0)preview=[];
+      close();chooseYear(target);
+      notice('تم إفراغ '+title()+'. اختر الحسابات وأدخل الأرصدة يدوياً.');
+      box.querySelector('[data-pick]').focus({preventScroll:true});
+    };
+    if(!populated(years[target][section])&&!(target===0&&preview.length))return clear();
+    open('إفراغ '+labels[section]+' · '+names[target],
+      '<p>سيتم حذف أرصدة هذا القسم للسنة المحددة فقط، مع الإبقاء على السنة الأخرى والقسم الآخر.'+
+      (target===0&&preview.length?' ستُلغى معاينة القيد المؤقتة.':'')+'</p><button class="chip danger" id="confirmClear">تأكيد الإفراغ</button>');
+    $('#confirmClear').onclick=clear;
+  };
+  $('#fsLoad').onclick=()=>{
+    const result=buildStatements(ST,sample('income')).result;
+    open('حالة تدريبية · '+names[year],`<p>مؤسسة تجارية حققت مبيعات بقيمة ${fmt(TB.find(([c])=>c==='70')[2])} دج. صافي النتيجة ${money(result)} دج.</p>
+      <p class="mut">استبدل أرصدة القسمين بمثال متكامل ومتوازن، أو حمّل أرصدة ${labels[section]} فقط. السنة الأخرى محفوظة.${!year&&preview.length?' ستُلغى معاينة القيد.':''}</p>
+      <div class="chips dialog-actions"><button class="chip primary" id="loadBoth">تحميل القسمين معاً</button>
+      <button class="chip" id="loadOne">تحميل ${labels[section]} فقط</button></div>`);
+    function apply(both){
+      for(const kind of both?['balance','income']:[section])years[year][kind]=sample(kind);
+      if(!year)preview=[];
+      close();render();
+      notice('تم تحميل الحالة التدريبية في '+(both?'القسمين':labels[section])+' لسنة '+names[year]+'.');
+    }
+    $('#loadBoth').onclick=()=>apply(true);
+    $('#loadOne').onclick=()=>apply(false);
+  };
+
+  // Each statement owns its rows. Only the net result flows from income to equity.
+  function calculate(index,replacement){
+    const data=years[index];
+    const list=kind=>replacement&&section===kind?replacement:data[kind];
+    const balance=list('balance'),income=list('income');
+    const extra=index||replacement?[]:preview;
+    const own=[...list(section),...extra.filter(r=>sectionOf(r.c)===section)];
+    const all=section==='income'?own:[...balance,...income,...extra];
+    const valid=all.filter(r=>r.c&&r.v&&!r.error);
+    const state=evaluate(own);
+    const invalid=evaluate(all).invalid;
+    const report=buildStatements(ST,valid);
+    const notes=[];
+    const hasIncome=valid.some(r=>sectionOf(r.c)==='income');
+    const closed=valid.filter(r=>['120','129'].includes(r.c));
+    if(invalid)notes.push('راجع المبالغ واختر حساباً لكل رصيد، بما في ذلك أرصدة حساب النتائج.');
+    if(section==='balance'&&closed.length&&hasIncome)notes.push('لا تجمع 120 أو 129 مع حسابات الأعباء والمنتوجات. استُخدمت النتيجة المحسوبة فقط.');
+    if(closed.some(r=>r.c==='120')&&closed.some(r=>r.c==='129'))notes.push('راجع نتيجة الإقفال. اختر الربح أو الخسارة للسنة نفسها.');
+    for(const u of [...report.unmapped,...report.warnings])notes.push(u.code+' — '+u.reason);
+    if(section==='balance'&&!state.empty&&!report.checks.bilanBalanced)
+      notes.push('الفرق بين الأصول والخصوم '+money(Math.abs(report.assets-report.liabilities))+' دج.');
+    const metrics=section==='balance'?
+      [['صافي الأصول',report.assets],['مجموع الخصوم',report.liabilities],[hasIncome?'من حساب النتائج':'نتيجة السنة',report.passif.by.p_resultat.val]]:
+      [['المنتوجات',valid.filter(r=>r.c.startsWith('7')).reduce((s,r)=>s+Math.round(r.v*100)*(r.s==='c'?1:-1),0)],
+       ['الأعباء',valid.filter(r=>r.c.startsWith('6')).reduce((s,r)=>s+Math.round(r.v*100)*(r.s==='d'?1:-1),0)],
+       ['النتيجة الصافية',report.result]];
+    return {state,report,notes,metrics,invalid};
+  }
+  function table(layout,current,prior){
+    const assets=layout.cols.length>1;
+    return `<div class="scroll"><table class="stmt"><caption>${layout.title_fr}<small>${layout.title_ar}</small></caption>
+      <thead><tr><th>Libellé · البند</th>${assets?'<th>Brut</th><th>Amort./Prov.</th><th>Net N</th>':'<th>N</th>'}<th dir="ltr">${assets?'Net ':''}N-1</th></tr></thead><tbody>`+
+      current.rows.map(r=>{
+        const prev=prior?.by[r.id]?.[assets?'net':'val'];
+        const cells=r.kind==='header'?`<td colspan="${layout.cols.length+1}"></td>`:
+          [...layout.cols.map(c=>r[c]),prev].map(v=>`<td class="n" dir="ltr">${money(v)}</td>`).join('');
+        return `<tr class="k-${r.kind} lv${r.lvl}${r.kind==='item'&&!r.covered?' na':''}"><td>${r.fr}<small>${r.ar}</small></td>${cells}</tr>`;
+      }).join('')+'</tbody></table></div>';
+  }
+  function update(){
+    const states=[calculate(0),calculate(1)];
+    const {state,metrics,notes,report}=states[year];
+    const R=states[0].report,P=states[1].state.empty?null:states[1].report;
+    $('#fsSummary').innerHTML=metrics.map(([label,value])=>`<div><small>${label}</small><b dir="ltr">${money(value)}</b></div>`).join('');
+    const total=$('#fsTotal');
+    total.className='tot '+(notes.length?'bad':state.empty?'':'ok');
+    total.textContent=notes.length?notes.join(' · '):state.empty?'اختر حساباً وأدخل المبلغ للبدء.':
+      section==='balance'?'الميزانية متوازنة · الأصول = الخصوم':
+      report.result===0?'النتيجة الصافية تساوي صفراً':(report.result>0?'ربح صافٍ':'خسارة صافية')+' · '+money(Math.abs(report.result))+' دج';
+    const diagnostics=states.flatMap((s,i)=>s.notes.map(t=>names[i]+' · '+t));
+    const diag=diagnostics.length?`<div class="tot bad output-warnings">${diagnostics.join('<br>')}</div>`:'';
+    const details=preview.length?`<div class="tot">معاينة القيد المضاف إلى السنة N · ${preview.map(l=>l.c+' '+(l.s==='d'?'مدين':'دائن')+' '+fmt(l.v)).join('، ')} <button data-undo class="chip">إلغاء المعاينة</button></div>`:'';
+    const foot='<p class="why">المبالغ بالدينار الجزائري. القيم السالبة بين قوسين. الشكل من ملحقات قرار 26 جويلية 2008 كما نُقلت في مرجع جامعي. الترجمة تعليمية.</p>';
+    const output=section==='balance'?$('#outBil'):$('#outTcr');
+    output.innerHTML=details+diag+(section==='income'?table(ST.tcr,R.tcr,P?.tcr):
+      table(ST.bilan_actif,R.actif,P?.actif)+table(ST.bilan_passif,R.passif,P?.passif))+foot;
+    $('#fsPrint').disabled=states.some(s=>s.invalid)||states.every(s=>s.state.empty);
+  }
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-undo]')){preview=[];update()}
+  });
+  function downloadTemplate(){
+    const data=sample(section).map(r=>[r.c,r.s==='d'?r.v:'',r.s==='c'?r.v:''].join(';'));
+    const csv=['رقم الحساب;مدين;دائن',...data].join('\r\n');
+    const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;link.download='SCF-'+section+'-'+names[year]+'.csv';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  function previewFile(file,parsed){
+    const result=$('#fileResult');
+    const {rows:loaded,errors,zeroCount}=parsed;
+    if(errors.length){
+      result.innerHTML=`<div class="tot bad">لم يتم الاستيراد. ${errors.length} سطر غير صالح.</div>
+        <ul>${errors.slice(0,12).map(msg=>'<li>'+esc(msg)+'</li>').join('')}</ul>`;
+      return;
+    }
+    const {metrics,notes}=calculate(year,loaded);
+    result.innerHTML=`<p class="import-count">${esc(file.name)} · ${loaded.length} رصيد مطابق لقسم ${labels[section]}${zeroCount?' · أرصدة صفرية مستبعدة '+zeroCount:''}</p>
+      <div class="scroll preview-table"><table class="stmt"><thead><tr><th>الحساب</th><th>الجهة</th><th>المبلغ</th></tr></thead>
+      <tbody>${loaded.map(l=>`<tr><td>${l.c} · ${X(l.c).a[1]}</td><td>${l.s==='d'?'مدين':'دائن'}</td><td dir="ltr">${fmt(l.v)}</td></tr>`).join('')}</tbody></table></div>
+      <p>${metrics.map(([label,v])=>label+' '+money(v)).join(' · ')}</p>
+      ${notes.length?'<div class="tot bad">'+notes.join('<br>')+'</div>':''}
+      <p class="mut">راجع الأرصدة قبل التأكيد. تُستبدل بيانات ${title()} فقط.${year===0&&preview.length?' ستُلغى معاينة القيد.':''}</p>
+      <button class="chip primary" id="applyImport">تأكيد الاستيراد</button>`;
+    $('#applyImport').onclick=()=>{
+      years[year][section]=loaded;
+      if(!year)preview=[];
+      close();render();
+      notice('تم استيراد '+loaded.length+' رصيد في '+title()+'.');
+    };
+  }
+  $('#fsImport').onclick=()=>{
+    open('استيراد أرصدة · '+title(),`<p>اختر جدولاً لسنة واحدة من ${section==='balance'?'الأصناف 1 إلى 5':'الصنفين 6 و7'}.</p>
+      <p class="mut">الأعمدة المطلوبة بالعربية أو الفرنسية أو الإنجليزية</p>
+      <div class="file-spec">رقم الحساب · مدين · دائن<br>أو رقم الحساب · الجهة · المبلغ</div>
+      <p class="mut">Excel ‏(XLSX، أول ورقة ظاهرة) أو CSV بترميز UTF-8${root.SCF_DATA?'':' أو PDF نصّي بجدول واضح'}. الحد 5 ميغابايت. يبقى الملف على جهازك.</p>
+      <div class="chips dialog-actions"><button class="chip primary" id="chooseFile">اختيار ملف من الجهاز</button>
+        <input id="fsFile" type="file" accept=".csv,.tsv,.txt,.xlsx${root.SCF_DATA?'':',.pdf'}" hidden>
+        <button class="chip" id="downloadTemplate">تنزيل نموذج CSV</button></div>
+      <div role="status" id="fileResult"></div>`);
+    const input=$('#fsFile');
+    $('#chooseFile').onclick=()=>input.click();
+    $('#downloadTemplate').onclick=downloadTemplate;
+    input.onchange=async()=>{
+      const file=input.files[0];
+      if(!file)return;
+      input.value='';
+      const token=++revision;
+      $('#fileResult').textContent='جارٍ تحليل الأرصدة…';
+      try{
+        const matrix=await parseFile(file);
+        if(token!==revision||!dialog.open)return;
+        previewFile(file,analyze(matrix,section,X));
+      }catch(e){
+        if(token===revision&&dialog.open)$('#fileResult').textContent='لم يتم الاستيراد. '+e.message;
+      }
+    };
+  };
+  return {
+    close,
+    switchTo(kind){section=kind;notice('');render()},
+    preview(lines){preview=lines.filter(l=>l.v).map(({c,s,v})=>({c,s,v}));year=0}
+  };
+};
+})(window);
+</script>
 <script>window.SCF_DATA={"C":[{"n":1,"ar":"حسابات رؤوس الأموال","fr":"Comptes de capitaux","c":"#f6c56e","a":[["10","رأس المال والاحتياطيات","Capital, réserves et assimilés","يضم رأس المال والعلاوات والاحتياطيات؛ وهو التمويل الدائم الذي قدّمه الشركاء أو راكمته المؤسسة.","دائن","p","الخصوم: الأموال الخاصة",""],["101","رأس المال الصادر","Capital émis ou capital social ou fonds de dotation, ou fonds d'exploitation","رأس المال الذي قدّمه الشركاء أو المساهمون.","دائن","p","الخصوم: الأموال الخاصة (رأس المال الصادر)","10"],["103","العلاوات المرتبطة برأس مال الشركة","Primes liées au capital social","علاوات يدفعها الشركاء فوق القيمة الاسمية للأسهم عند إصدارها أو عند الاندماج أو تقديم الحصص.","دائن","","","10"],["104","فارق التقييم","Ecart d'évaluation","فرق ناتج عن تقييم عناصر الأصول والخصوم بقيمتها العادلة، مثل الحصص العينية المقدمة عند التأسيس.","دائن","","","10"],["105","فارق إعادة التقييم","Ecart de réévaluation","فرق بين القيمة المعاد تقييمها لتثبيت وقيمته المحاسبية الصافية، ويظهر ضمن الأموال الخاصة.","دائن","","","10"],["106","الاحتياطيات","Réserves (légale, statutaire, ordinaire, réglementée)","أرباح محتجزة داخل المؤسسة (قانونية، نظامية، عادية).","دائن","p","الخصوم: الأموال الخاصة (علاوات واحتياطات)","10"],["1061","الاحتياطي القانوني","Réserve légale","الجزء الذي تقتطعه الشركة إجبارياً من أرباحها وفق القانون ويبقى ضمن الأموال الخاصة.","دائن","","","106"],["1062","الاحتياطي النظامي","Réserve statutaire","احتياطي يُكوَّن باقتطاع من الأرباح تطبيقاً للقانون الأساسي للشركة.","دائن","","","106"],["1063","الاحتياطي الاختياري","Réserve facultative","احتياطي تقرر الجمعية العامة تكوينه من الأرباح دون إلزام قانوني أو نظامي.","دائن","","","106"],["107","فارق المعادلة","Ecart d'équivalence","فرق ناتج عن تقييم المؤسسات المشاركة بطريقة المعادلة، ويخص القوائم الموحدة.","دائن","","","10"],["108","حساب المستغل","Compte de l'exploitant","حساب المؤسسة الفردية: يسجّل ما يسحبه صاحبها وما يضعه فيها من أموال.","دائن","","","10"],["109","رأس المال المكتتب (غير المطلوب)","Capital souscrit non appelé","الجزء من رأس المال المكتتب الذي لم يطلبه المسيّرون من الشركاء بعد، ويُخصم من رأس المال الصادر.","مدين","","","10"],["11","الترحيل من جديد","Report à nouveau","الأرباح أو الخسائر المتبقية من سنوات سابقة بعد التوزيع، وتُرحَّل إلى السنة الجديدة.","مدين أو دائن حسب الحالة","","",""],["110","النتيجة الصافية المرحّلة","Report à nouveau (solde créditeur)","رصيد الأرباح المرحّلة من سنوات سابقة بعد التوزيع.","دائن","","","11"],["119","الترحيل من جديد (رصيد مدين)","Report à nouveau (solde débiteur)","يجمع الخسائر المرحّلة من السنوات السابقة التي لم تُغطَّ بعد. يُطرح رصيده من الأموال الخاصة.","مدين","p","الخصوم: ترحيل من جديد","11"],["12","نتيجة السنة المالية","Résultat de l'exercice","يظهر فيه ربح أو خسارة السنة بعد ترصيد حسابات الأعباء والمنتوجات.","دائن عند الربح، مدين عند الخسارة","pr","الخصوم: الأموال الخاصة، وجدول النتائج: النتيجة الصافية",""],["120","نتيجة السنة المالية (ربح)","Résultat de l’exercice (bénéfice)","يسجّل الربح الصافي بعد إقفال حسابات الأعباء والمنتوجات وقبل تخصيص النتيجة. لا تجمعه مع حسابات 6 و7 في الميزان نفسه.","دائن","p","الخصوم: النتيجة الصافية","12"],["129","نتيجة السنة المالية (خسارة)","Résultat de l’exercice (perte)","يسجّل صافي الخسارة بعد الإقفال عندما تتجاوز الأعباء المنتوجات. يخفض الأموال الخاصة ولا يُجمع مع حسابات 6 و7.","مدين","p","الخصوم: النتيجة الصافية","12"],["13","المنتوجات والأعباء المؤجلة – خارج دورة الاستغلال","Produit et charges différés – hors cycle d'exploitation","مجموعة المنتوجات والأعباء المؤجلة، أي التي تخص سنوات قادمة أو تقع خارج دورة الاستغلال.","مدين أو دائن حسب الحالة","","",""],["131","إعانات التجهيز","Subventions d'équipement","إعانات تحصل عليها المؤسسة لشراء تجهيزات، وتُحوَّل تدريجياً إلى النتيجة بقدر اهتلاك التجهيز الممول.","دائن","","","13"],["132","إعانات أخرى للإستثمار","Autres subventions d'investissements","إعانات استثمار أخرى غير إعانات التجهيز، وتُحوَّل إلى النتيجة على مدى حياة الأصل الممول.","دائن","","","13"],["133","الضرائب المؤجلة على الأصول","Impôts différés actif","ضريبة ستسترجعها المؤسسة مستقبلاً بسبب فروق مؤقتة بين القيمة المحاسبية والجبائية (ضرائب مؤجلة أصل).","مدين","","","13"],["134","الضرائب المؤجلة على الخصوم","Impôts différés passif","ضريبة ستدفعها المؤسسة مستقبلاً بسبب فروق مؤقتة بين المحاسبة والجباية (ضرائب مؤجلة خصم).","دائن","","","13"],["138","منتوجات وأعباء مؤجلة أخرى","Autres produits et charges différés","منتوجات أو أعباء مؤجلة أخرى لا تدخل في الحسابات السابقة.","مدين أو دائن حسب الحالة","","","13"],["15","المؤونات للأعباء – الخصوم غير الجارية","Provisions pour charges – passifs non courants","مؤونات لأعباء مؤكدة الوقوع لكن مبلغها أو موعدها غير محدد، وتتجاوز مدتها سنة (خصوم غير جارية).","دائن","","",""],["153","المؤونات للمعاشات والإلتزامات المماثلة","Provisions pour pensions et obligations similaires","مؤونة لمواجهة التزامات المعاشات والتقاعد وما يماثلها لفائدة المستخدمين.","دائن","","","15"],["155","المؤونات للضرائب","Provisions pour impôts","مؤونة لمواجهة ضرائب محتملة لم يتحدد مبلغها النهائي، كنزاع جبائي قائم.","دائن","","","15"],["156","المؤونات لتجديد التثبيتات (الإمتياز)","Provisions pour renouvellement des immobilisations (concession)","مؤونة تُكوَّن لتجديد التثبيتات الممنوحة بعقد امتياز عند انتهاء مدتها.","دائن","","","15"],["158","المؤونات الأخرى للأعباء – الخصوم غير الجارية","Autres provisions pour charges passifs non courants","مؤونات أخرى للأعباء غير الجارية لا تدخل في الحسابات السابقة.","دائن","","","15"],["16","قروض وديون مماثلة","Emprunts et dettes assimilées","قروض بنكية وديون مماثلة تتجاوز مدتها سنة؛ تزيد عند الاقتراض وتنقص عند التسديد.","دائن","p","الخصوم: الخصوم غير الجارية",""],["161","السندات التساهمية","Titres participatifs","سندات تساهمية تصدرها المؤسسة وتمنح حاملها عائداً مرتبطاً بنتائجها.","دائن","","","16"],["162","الإقتراضات السندية القابلة للتحويل","Emprunts obligataires convertibles","قروض تُصدر بسندات يحق لحاملها تحويلها إلى أسهم.","دائن","","","16"],["163","الإقتراضات السندية الأخرى","Autres emprunts obligataires","قروض تُصدر بسندات عادية غير قابلة للتحويل.","دائن","","","16"],["164","الإقتراضات لدى مؤسسات القرض","Emprunts auprès des établissements de crédit","قروض متوسطة وطويلة الأجل لدى البنوك ومؤسسات القرض.","دائن","","","16"],["165","الودائع والكفالات المقبوضة","Dépôts et cautionnements reçus","ودائع وكفالات تتلقاها المؤسسة من الغير كضمان وتلتزم بردّها.","دائن","","","16"],["167","الديون المترتبة على عقد الإيجار – التمويل","Dettes sur contrat de location–financement","ديون ناتجة عن عقود الإيجار التمويلي تمثل قيمة الأصل المؤجَّر المتبقية.","دائن","","","16"],["168","إقتراضات أخرى وديون مماثلة","Autres emprunts et dettes assimilées","اقتراضات وديون مماثلة أخرى لا تدخل في الحسابات السابقة.","دائن","","","16"],["169","علاوات تسديد السندات","Primes de remboursement des obligations","فرق بين قيمة تسديد السندات وقيمة إصدارها، يُهتلك على مدة القرض.","مدين","","","16"],["17","الديون المرتبطة بالمساهمات","Dettes rattachées de participations","ديون المؤسسة تجاه مؤسسات تربطها بها مساهمات.","دائن","","",""],["171","الديون المرتبطة بمساهمات المجمع","Dettes rattachées à des participations groupe","ديون تجاه مؤسسات تنتمي إلى المجمع نفسه بسبب مساهمات.","دائن","","","17"],["172","الديون المرتبطة بمساهمات خارج المجمع","Dettes rattachées à des participations hors groupe","ديون تجاه مؤسسات مساهَم فيها من خارج المجمع.","دائن","","","17"],["173","الديون المرتبطة بشركات في شكل مساهمة","Dettes rattachées à des sociétés en participation","ديون تجاه شركات في شكل مساهمة (محاصة).","دائن","","","17"],["178","الديون الأخرى المرتبطة بمساهمات","Autres dettes rattachées à des participations","ديون أخرى مرتبطة بمساهمات لا تدخل في الحسابات السابقة.","دائن","","","17"],["18","حسابات الإرتباط الخاصة بالمؤسسات والشركات في شكل مساهمة","Comptes de liaison des établissements et sociétés en participation","حسابات ربط بين المؤسسة وفروعها أو الشركات في شكل مساهمة، ولا تظهر عند التجميع.","مدين أو دائن حسب الحالة","","",""],["181","حسابات الإرتباط بين مؤسسات","Comptes de liaison entre établissements","حسابات ربط بين المؤسسات (فروع الكيان الواحد).","مدين أو دائن حسب الحالة","","","18"],["188","حسابات الإرتباط بين شركات في شكل مساهمة","Comptes de liaison entre sociétés en participation","حسابات ربط بين الشركات في شكل مساهمة.","مدين أو دائن حسب الحالة","","","18"]]},{"n":2,"ar":"حسابات التثبيتات","fr":"Immobilisations","c":"#65e8d6","a":[["20","التثبيتات المعنوية","Immobilisations incorporelles","أصول غير ملموسة تدوم أكثر من سنة كالبرمجيات والعلامات والأصل التجاري.","مدين","a","الأصول: الأصول غير الجارية",""],["203","مصاريف التنمية القابلة للتثبيت","Frais de développement immobilisables","مصاريف تنمية استوفت شروط الرسملة فتُسجَّل كتثبيت معنوي.","مدين","","","20"],["204","برمجيات المعلوماتية وما شابهها","Logiciels informatiques et assimilés","برامج المعلوماتية التي تقتنيها المؤسسة أو تنتجها وتستعملها لأكثر من سنة.","مدين","","","20"],["205","الإمتيازات والحقوق المماثلة والبراءات والرخص والعلامات","Concessions et droits similaires, brevets, licences, marques","امتيازات وبراءات اختراع ورخص وعلامات تجارية وحقوق مماثلة مقتناة.","مدين","","","20"],["207","فارق الشراء","Ecart d'acquisition","فرق شراء (شهرة): زيادة تكلفة اقتناء مؤسسة على حصة الأصول والخصوم المحددة فيها.","مدين","","","20"],["208","التثبيتات المعنوية الأخرى","Autres immobilisations incorporelles","تثبيتات معنوية أخرى لا تدخل في الحسابات السابقة.","مدين","","","20"],["21","التثبيتات العينية","Immobilisations corporelles","أصول ملموسة تستعملها المؤسسة أكثر من سنة كالمباني والآلات ومعدات النقل.","مدين","a","الأصول: الأصول غير الجارية",""],["211","الأراضي","Terrains","الأراضي التي تملكها المؤسسة، ولا تُهتلك عادة.","مدين","","","21"],["212","عمليات ترتيب وتهيئة الأراضي","Agencements et aménagements de terrain","أشغال ترتيب وتهيئة الأراضي، كالتسوية والردم وشق الطرق داخلها.","مدين","","","21"],["213","البناءات","Constructions","المباني والبنايات التي تملكها المؤسسة.","مدين","","","21"],["215","المنشآت التقنية، المعدات والأدوات الصناعية","Installations techniques matériel et outillage industriels","منشآت تقنية ومعدات وأدوات صناعية تُستعمل في الإنتاج.","مدين","","","21"],["218","التثبيتات العينية الأخرى","Autres immobilisations corporelles","تثبيتات عينية أخرى كوسائل النقل والأثاث ومعدات المكتب.","مدين","","","21"],["22","التثبيتات في شكل امتياز","Immobilisations en concession","تثبيتات عينية تمنحها جهة عمومية للمؤسسة لاستغلالها بعقد امتياز، وتعود للجهة المانحة عند انتهائه.","مدين","","",""],["221","الأراضي الممنوح إمتيازها","Terrains en concession","أراضٍ ممنوحة للمؤسسة بعقد امتياز.","مدين","","","22"],["222","عمليات ترتيب وتهيئة الأراضي الممنوح إمتيازها","Agencements et aménagements de terrain en concession","أشغال ترتيب وتهيئة أراضٍ ممنوحة بعقد امتياز.","مدين","","","22"],["223","البناءات الممنوح إمتيازها","Constructions en concession","بنايات ممنوحة للمؤسسة بعقد امتياز.","مدين","","","22"],["225","المنشآت (التركيبات) التقنية الممنوح إمتيازها","Installations techniques en concession","منشآت وتجهيزات تقنية ممنوحة بعقد امتياز.","مدين","","","22"],["228","التثبيتات العينية الأخرى الممنوح إمتيازها","Autres immobilisations corporelles en concession","تثبيتات عينية أخرى ممنوحة بعقد امتياز.","مدين","","","22"],["229","حقوق مانح الإمتياز","Droits du concédant","مقابل ما تملكه الجهة المانحة في تثبيتات الامتياز (حقوق مانح الامتياز).","دائن","","","22"],["23","التثبيتات الجاري إنجازها","Immobilisations en cours","تثبيتات قيد الإنجاز لم تدخل بعد في الاستغلال.","مدين","","",""],["232","التثبيتات العينية الجاري إنجازها","Immobilisations corporelles en cours","تثبيتات عينية قيد الإنجاز، كمبنى أو تجهيز يُنجز.","مدين","","","23"],["237","التثبيتات المعنوية الجاري إنجازها","Immobilisations incorporelles en cours","تثبيتات معنوية قيد الإنجاز.","مدين","","","23"],["238","التسبيقات والحسابات المدفوعة عن طلبات بالتثبيتات","Avances et acomptes versés sur commandes d'immobilisations","مبالغ دفعتها المؤسسة مسبقاً للموردين عن طلبات تثبيتات لم تُسلَّم بعد.","مدين","","","23"],["26","مساهمات وحسابات دائنة ملحقة بمساهمات","Participations et créances rattachées à des participations","مساهمات المؤسسة في رؤوس أموال مؤسسات أخرى والحقوق الدائنة المرتبطة بها.","مدين","","",""],["261","سندات الفروع المنتسبة","Titres de filiales","سندات مساهمة في فروع تسيطر عليها المؤسسة.","مدين","","","26"],["262","سندات المساهمة الأخرى","Autres titres de participation","سندات مساهمة أخرى غير الفروع.","مدين","","","26"],["265","سندات المساهمة المقوّمة بواسطة المعادلة (المؤسسات المشاركة)","Titres de participation évalués par équivalence (entreprises associées)","سندات مساهمة في مؤسسات مشاركة تُقوَّم بطريقة المعادلة.","مدين","","","26"],["266","الحسابات الدائنة الملحقة بمساهمات المجمع","Créances rattachées à des participations groupe","حقوق دائنة للمؤسسة على مؤسسات في المجمع مرتبطة بمساهمات.","مدين","","","26"],["267","الحسابات الدائنة الملحقة بمساهمات خارج المجمع","Créances rattachées à des participations hors groupe","حقوق دائنة على مؤسسات خارج المجمع مرتبطة بمساهمات.","مدين","","","26"],["268","الحسابات الدائنة الملحقة بشركات في حالة مساهمة","Créances rattachées à des sociétés en participation","حقوق دائنة على شركات في شكل مساهمة.","مدين","","","26"],["269","عمليات الدفع الباقية الواجب القيام بها عن سندات مساهمة غير مسددة","Versements restant à effectuer sur titres de participation non libérés","الجزء غير المسدد من سندات مساهمة اكتتبت فيها المؤسسة، ويُخصم من قيمتها.","دائن","","","26"],["27","تثبيتات مالية أخرى","Autres immobilisations financières","تثبيتات مالية أخرى: سندات وقروض وودائع تحتفظ بها المؤسسة أكثر من سنة.","مدين","","",""],["271","السندات المثبتة الأخرى غير السندات المثبتة التابعة لنشاط الحافظة","Titres immobilisés autres que les titres immobilisés de l'activité de portefeuille","سندات مثبتة أخرى غير سندات نشاط الحافظة.","مدين","","","27"],["272","السندات التي تمثل حق الدين الدائن (السندات والقسائم)","Titres représentatifs de droit de créance (obligations, bons)","سندات تمثل حق دين (سندات وقسائم) تحتفظ بها المؤسسة أكثر من سنة.","مدين","","","27"],["273","السندات المثبتة التابعة لنشاط الحافظة","Titres immobilisés de l'activité de portefeuille","سندات مثبتة تابعة لنشاط الحافظة.","مدين","","","27"],["274","القروض و الحسابات الدائنة المترتبة على عقد إيجار –التمويل","Prêts et créances sur contrat de location–financement","قروض وحقوق دائنة عن عقود الإيجار التمويلي حين تكون المؤسسة مؤجِّرة.","مدين","","","27"],["275","الودائع والكفالات المدفوعة","Dépôts et cautionnements versés","ودائع وكفالات دفعتها المؤسسة للغير وتسترجعها لاحقاً.","مدين","","","27"],["276","الحسابات الدائنة الأخرى المثبتة","Autres créances immobilisées","حقوق دائنة أخرى مثبتة لا تدخل في الحسابات السابقة.","مدين","","","27"],["279","ما بقي من عمليات الدفع الواجب القيام به عن السندات المثبتة غير المسددة","Versements restant à effectuer sur titres immobilisés non libérés","الجزء غير المسدد من سندات مثبتة اكتتبت فيها المؤسسة، ويُخصم من قيمتها.","دائن","","","27"],["28","اهتلاكات التثبيتات","Amortissement des immobilisations","مجمّع الأقساط السنوية التي تعبّر عن استهلاك قيمة التثبيتات القابلة للاهتلاك.","دائن","a","الأصول: يُخصم من التثبيت للوصول إلى قيمته الصافية",""],["280","اهتلاكات التثبيتات المعنوية","Amortissement des immobilisations incorporelles","يخصم من التثبيتات المعنوية (حساب 20).","دائن","a","الأصول: يُخصم من التثبيتات المعنوية","28"],["2803","إهتلاك مصاريف البحث والتنمية القابلة للتثبيت","Amortissement des frais de recherche et développement immobilisables","الاهتلاك المتراكم لـمصاريف البحث والتنمية القابلة للتثبيت؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","280"],["2804","إهتلاك برمجيات المعلوماتية وما شابهها","Amortissement des logiciels informatiques et assimilés","الاهتلاك المتراكم لـبرمجيات المعلوماتية وما شابهها؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","280"],["2805","إهتلاك الإمتيازات والحقوق المماثلة والبراءات، والرخص والعلامات","Amortissement concessions et droits similaires, brevets, licences, marques","الاهتلاك المتراكم لـالإمتيازات والحقوق المماثلة والبراءات، والرخص والعلامات؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","280"],["2807","إهتلاك فارق الإقتناء (goodwill)","Amortissement écart d'acquisition (goodwill)","الاهتلاك المتراكم لـفارق الإقتناء (goodwill)؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","280"],["2808","إهتلاك التثبيتات المعنوية الأخرى","Amortissement autres immobilisations incorporelles","الاهتلاك المتراكم لـالتثبيتات المعنوية الأخرى؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","280"],["281","اهتلاكات التثبيتات العينية","Amortissement des immobilisations corporelles","يخصم من التثبيتات العينية (حساب 21).","دائن","a","الأصول: يُخصم من التثبيتات العينية","28"],["2812","إهتلاك أعمال ترتيب وتهيئة الأراضي","Amortissement agencements et aménagements de terrain","الاهتلاك المتراكم لـأعمال ترتيب وتهيئة الأراضي؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","281"],["2813","إهتلاك البناءات","Amortissement constructions","الاهتلاك المتراكم لـالبناءات؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","281"],["2815","إهتلاك المنشآت التقنية","Amortissement installations techniques","الاهتلاك المتراكم لـالمنشآت التقنية؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","281"],["2818","إهتلاك التثبيتات العينية الأخرى","Amortissement autres immobilisations corporelles","الاهتلاك المتراكم لـالتثبيتات العينية الأخرى؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","281"],["282","إهتلاك التثبيتات الموضوعة موضع إمتياز","Amortissement des immobilisations mises en concession","الاهتلاك المتراكم لـالتثبيتات الموضوعة موضع إمتياز؛ يُخصم من قيمة الأصل الخام في الميزانية.","دائن","","","28"],["29","خسائر القيمة عن التثبيتات","Pertes de valeur sur immobilisations","خسائر القيمة المسجلة عن التثبيتات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","",""],["290","خسائر القيمة عن التثبيتات المعنوية","Pertes de valeur sur immobilisations incorporelles","خسائر القيمة المسجلة عن التثبيتات المعنوية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","29"],["2903","خسائر القيمة عن مصاريف البحث والتنمية القابلة للتثبيت","Pertes de valeur sur frais de recherche et développement immobilisables","خسائر القيمة المسجلة عن مصاريف البحث والتنمية القابلة للتثبيت؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","290"],["2904","خسائر القيمة عن برمجيات المعلوماتية وما شابهها","Pertes de valeur sur logiciels informatiques et assimilés","خسائر القيمة المسجلة عن برمجيات المعلوماتية وما شابهها؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","290"],["2905","خسائر القيمة عن الإمتيازات والحقوق المماثلة والبراءات والرخص والعلامات","Pertes de valeur sur concessions et droits similaires, brevets, licences, marques","خسائر القيمة المسجلة عن الإمتيازات والحقوق المماثلة والبراءات والرخص والعلامات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","290"],["2907","خسائر القيمة عن فارق الشراء","Pertes de valeur sur écart d'acquisition","خسائر القيمة المسجلة عن فارق الشراء؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","290"],["2908","خسائر القيمة عن التثبيتات المعنوية الأخرى","Pertes de valeur sur autres immobilisations incorporelles","خسائر القيمة المسجلة عن التثبيتات المعنوية الأخرى؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","290"],["291","خسائر القيمة عن التثبيتات العينية","Pertes de valeur sur immobilisations corporelles","خسائر القيمة المسجلة عن التثبيتات العينية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","29"],["2912","خسائر القيمة عن أعمال ترتيب وتهيئة الأراضي","Pertes de valeur sur agencements et aménagements de terrain","خسائر القيمة المسجلة عن أعمال ترتيب وتهيئة الأراضي؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","291"],["2913","خسائر القيمة عن البناءات","Pertes de valeur sur constructions","خسائر القيمة المسجلة عن البناءات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","291"],["2915","خسائر القيمة عن المنشآت التقنية","Pertes de valeur sur installations techniques","خسائر القيمة المسجلة عن المنشآت التقنية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","291"],["2918","خسائر القيمة عن التثبيتات العينية الأخرى","Pertes de valeur sur autres immobilisations corporelles","خسائر القيمة المسجلة عن التثبيتات العينية الأخرى؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","291"],["292","خسائر القيمة عن التثبيتات الموضوعة موضع إمتياز","Pertes de valeur sur immobilisations mises en concession","خسائر القيمة المسجلة عن التثبيتات الموضوعة موضع إمتياز؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","29"],["293","خسائر القيمة عن التثبيتات الجاري إنجازها","Pertes de valeur sur immobilisation en cours","خسائر القيمة المسجلة عن التثبيتات الجاري إنجازها؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","29"],["296","خسائر القيمة عن المساهمات والحسابات الدائنة المرتبطة بالمساهمات","Pertes de valeur sur participations et créances rattachées à participations","خسائر القيمة المسجلة عن المساهمات والحسابات الدائنة المرتبطة بالمساهمات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","29"],["297","خسائر القيمة عن السندات الأخرى المثبتة","Pertes de valeur sur autres titres immobilisés","خسائر القيمة المسجلة عن السندات الأخرى المثبتة؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","29"],["298","خسائر القيمة عن الأصول المالية الأخرى المثبتة","Pertes de valeur sur autres actifs financiers immobilisés","خسائر القيمة المسجلة عن الأصول المالية الأخرى المثبتة؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","29"]]},{"n":3,"ar":"حسابات المخزونات","fr":"Stocks et en-cours","c":"#ba9ffa","a":[["30","مخزونات البضائع","Stocks de marchandises","بضائع مشتراة بغرض إعادة بيعها على حالها.","مدين","a","الأصول: الأصول الجارية",""],["31","مواد أولية ولوازم","Matières premières et fournitures","مواد تدخل في التصنيع ولوازم تُستهلك في الإنتاج.","مدين","a","الأصول: الأصول الجارية",""],["32","التموينات الأخرى","Autres approvisionnements","تموينات استهلاكية غير المواد الأولية الأساسية، كالمواد واللوازم الاستهلاكية والتغليف.","مدين","","",""],["321","المواد القابلة للإستهلاك","Matières consommables","مواد تُستهلك في الإنتاج أو الاستغلال كالوقود والزيوت.","مدين","","","32"],["322","اللوازم القابلة للإستهلاك","Fournitures consommables","لوازم تُستهلك مثل اللوازم المكتبية وقطع الغيار الصغيرة.","مدين","","","32"],["326","التغليفات","Emballages","مواد التغليف المستعملة في تعبئة المنتجات.","مدين","","","32"],["33","سلع قيد الإنتاج","En cours de productions de biens","سلع قيد الإنتاج: منتجات وأشغال لم تكتمل عند تاريخ الجرد.","مدين","","",""],["331","المنتجات الجاري إنجازها","Produits en cours","منتجات قيد التصنيع لم تكتمل.","مدين","","","33"],["335","الأشغال الجاري إنجازها","Travaux en cours","أشغال قيد الإنجاز لم تكتمل.","مدين","","","33"],["34","خدمات قيد الإنتاج","En cours de production de services","خدمات قيد الإنتاج: دراسات وخدمات لم تكتمل عند الجرد.","مدين","","",""],["341","الدراسات الجاري إنجازها","Etudes en cours","دراسات لم تكتمل بعد.","مدين","","","34"],["345","الخدمات الجاري تقديمها","Prestations de services en cours","خدمات جارٍ تقديمها لم تكتمل بعد.","مدين","","","34"],["35","مخزونات المنتجات","Stocks de produits","منتجات تامة أو نصف مصنعة جاهزة للبيع أو لمزيد من التصنيع.","مدين","a","الأصول: الأصول الجارية",""],["351","المنتجات الوسيطة","Produits intermédiaires","منتجات وسيطة تُستعمل في إنتاج لاحق أو تُباع.","مدين","","","35"],["355","المنتجات المصنعة","Produits finis","منتجات مصنَّعة تامة جاهزة للبيع.","مدين","","","35"],["358","المنتجات المتبقية أو المواد المسترجعة (النفايات، السقطات)","Produits résiduels ou matières de récupération (déchets, rebuts)","مخلفات ومواد مستردة (نفايات وسقطات) تنتج عن الإنتاج.","مدين","","","35"],["36","المخزونات المتأتية من التثبيتات","Stocks provenant d'immobilisations","مخزونات ناتجة عن تثبيتات خرجت من الاستعمال وأُعدّت للبيع.","مدين","","",""],["37","المخزونات في الخارج (التي هي في الطريق، في المستودع أو في الإيداع)","Stocks à l'extérieur (en cours de route en dépôt ou en consignation)","مخزونات خارج مخازن المؤسسة: في الطريق أو عند الغير أو في الإيداع.","مدين","","",""],["38","المشتريات المخزنة","Achats stockés","مشتريات أُدخلت في المخزون؛ حساب انتقالي تُحوَّل منه القيمة إلى حسابات المخزون. (الشرح من اسم الحساب فقط ويحتاج تأكيداً.)","مدين أو دائن حسب الحالة","","",""],["380","البضائع المخزنة","Marchandises stockées","بضائع مخزنة.","مدين أو دائن حسب الحالة","","","38"],["381","المواد الأولية واللوازم المخزنة","Matières premières et fournitures stockées","مواد أولية ولوازم مخزنة.","مدين أو دائن حسب الحالة","","","38"],["382","التموينات الأخرى المخزنة","Autre approvisionnements stockés","تموينات أخرى مخزنة.","مدين أو دائن حسب الحالة","","","38"],["39","خسائر القيمة عن المخزونات والمنتوجات قيد التنفيذ","Pertes de valeurs sur stocks et en cours","خسائر القيمة المسجلة عن المخزونات والمنتوجات قيد التنفيذ؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","",""],["390","خسائر القيمة عن مخزونات البضائع","Pertes de valeurs sur stocks de marchandises","خسائر القيمة المسجلة عن مخزونات البضائع؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","39"],["391","خسائر القيمة عن المواد الأولية والتوريدات","Pertes de valeurs sur matières premières et fournitures","خسائر القيمة المسجلة عن المواد الأولية والتوريدات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","39"],["392","خسائر القيمة عن التموينات الأخرى","Pertes de valeurs sur autres approvisionnements","خسائر القيمة المسجلة عن التموينات الأخرى؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","39"],["393","خسائر القيمة عن إنتاج السلع الجاري إنجازه","Pertes de valeurs sur en cours de production de biens","خسائر القيمة المسجلة عن إنتاج السلع الجاري إنجازه؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","39"],["394","خسائر القيمة عن إنتاج الخدمات الجاري إنجازه","Pertes de valeurs sur en cours de production de services","خسائر القيمة المسجلة عن إنتاج الخدمات الجاري إنجازه؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","39"],["395","خسائر القيمة عن المخزونات من المنتجات","Pertes de valeurs sur stocks de produits","خسائر القيمة المسجلة عن المخزونات من المنتجات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","39"],["397","خسائر القيمة عن المخزونات الخارجية","Pertes de valeurs sur stocks à l'extérieur","خسائر القيمة المسجلة عن المخزونات الخارجية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","39"]]},{"n":4,"ar":"حسابات الغير","fr":"Comptes de tiers","c":"#82baff","a":[["40","الموردون والحسابات الملحقة","Fournisseurs et comptes rattachés","ديون المؤسسة تجاه موردي السلع والخدمات؛ تزيد عند الشراء بالأجل وتنقص عند التسديد.","دائن","p","الخصوم: الخصوم الجارية",""],["401","موردو المخزونات والخدمات","Fournisseurs de stocks et services","ديون المؤسسة تجاه الموردين عن مخزونات وخدمات مفوترة وغير مسددة.","دائن","","","40"],["403","موردو السندات الواجب دفعها","Fournisseurs, effets à payer","سندات (كمبيالات) سلّمتها المؤسسة لمورديها وتنتظر تاريخ استحقاقها.","دائن","","","40"],["404","موردو التثبيتات","Fournisseurs d'immobilisations","ديون تجاه موردي التثبيتات (المعدات والبنايات).","دائن","","","40"],["405","موردو تثبيتات السندات المطلوب دفعها","Fournisseurs d'immobilisations effets à payer","سندات واجبة الدفع لموردي التثبيتات.","دائن","","","40"],["408","موردو الفواتير التي لم تصل إلى صاحبها","Fournisseurs factures non parvenues","ديون مستحقة لموردين لم تصل فواتيرها بعد، وتُسجَّل عند الجرد.","دائن","","","40"],["409","الموردون المدينون: التسبيقات والمدفوعات على الحساب، RRR الواجب الحصول عليه، والحسابات الدائنة الأخرى","Fournisseurs débiteurs avances et acomptes versés RRR à obtenir, autres créances","مبالغ دفعتها المؤسسة مقدماً للموردين، وتخفيضات متوقعة منهم وحقوق أخرى عليهم.","مدين","","","40"],["41","الزبائن والحسابات الملحقة","Clients et comptes rattachés","مستحقات المؤسسة على زبائنها من المبيعات بالأجل؛ تزيد عند البيع وتنقص عند التحصيل.","مدين","a","الأصول: الأصول الجارية",""],["411","الزبائن","Clients","ديون الزبائن الناتجة عن مبيعات مفوترة وغير محصلة.","مدين","","","41"],["413","الزبائن والسندات المطلوب تحصيلها","Clients, effets à recevoir","سندات (كمبيالات) مطلوب تحصيلها من الزبائن.","مدين","","","41"],["416","الزبائن المشكوك فيهم","Clients douteux","زبائن يُشك في قدرتهم على السداد، ويُنقل إليهم رصيد الدين المتنازع عليه.","مدين","","","41"],["417","الحسابات الدائنة عن أشغال أو خدمات جار إنجازها","Créance sur travaux ou prestations en cours","حقوق على الزبائن عن أشغال أو خدمات أُنجزت جزئياً ولم تُفوتر بعد.","مدين","","","41"],["418","الزبائن – المنتجات التي لم تعد فواتيرها بعد","Clients produits non encore facturés","مبيعات أُنجزت ولم تصدر فواتيرها بعد عند الجرد.","مدين","","","41"],["419","الزبائن الدائنون – التسبيقات المستلمة RRR المطلوب منحه والموجودات الأخرى الواجب إعدادها","Clients créditeurs – avances reçues RRR à accorder et autres avoirs à établir","مبالغ قبضتها المؤسسة مقدماً من الزبائن، وتخفيضات واجبة لهم وموجودات لم تصدر بعد.","دائن","","","41"],["42","المستخدمون والحسابات الملحقة","Personnel et comptes rattachés","حسابات العاملين: الأجور المستحقة والتسبيقات وما يتعلق بهم.","مدين أو دائن حسب الحالة","","",""],["421","المستخدمون – الأجور المستحقة","Personnel, rémunérations dues","أجور ومرتبات مستحقة للعاملين ولم تُدفع بعد.","دائن","","","42"],["422","أموال الخدمات الاجتماعية","Fonds des œuvres sociales","أموال مخصصة للأعمال الاجتماعية لفائدة العاملين.","دائن","","","42"],["423","مشاركة الأجراء في النتيجة","Participation des salaires au résultat","حصة العاملين المستحقة من نتيجة المؤسسة.","دائن","","","42"],["425","المستخدمون – التسبيقات والمدفوعات على الحساب الممنوحة","Personnel, avances et acomptes accordés","تسبيقات ومبالغ منحتها المؤسسة للعاملين على حسابهم.","مدين","","","42"],["426","المستخدمون – الودائع المستلمة","Personnel, dépôts reçus","ودائع تلقتها المؤسسة من العاملين وتلتزم بردّها.","دائن","","","42"],["427","المستخدمون – الإعتراضات على الأجور","Personnel, oppositions sur salaires","مبالغ محجوزة من أجور العاملين بقرار قضائي أو اعتراض.","دائن","","","42"],["428","المستخدمون – الأعباء الواجب دفعها والمنتوجات المطلوب إستلامها","Personnel, charges à payer et produits à recevoir","أعباء مستحقة للعاملين لم تُدفع، ومنتوجات مستحقة لم تُقبض، تُسجَّل عند الجرد.","مدين أو دائن حسب الحالة","","","42"],["43","الهيئات الإجتماعية والحسابات الملحقة","Organismes sociaux et comptes rattachés","حسابات الهيئات الاجتماعية: اشتراكات الضمان الاجتماعي وما شابهها.","مدين أو دائن حسب الحالة","","",""],["431","الضمان الإجتماعي","Sécurité sociale","اشتراكات مستحقة للضمان الاجتماعي.","دائن","","","43"],["432","الهيئات الإجتماعية الأخرى","Autres organismes sociaux","اشتراكات مستحقة لهيئات اجتماعية أخرى (تقاعد، تأمين...).","دائن","","","43"],["438","الهيئات الإجتماعية – الأعباء الواجب دفعها والمنتوجات المطلوب إستلامها","Organismes sociaux, charges à payer et produits à recevoir","أعباء مستحقة للهيئات الاجتماعية ومنتوجات مستحقة منها لم تُقبض.","مدين أو دائن حسب الحالة","","","43"],["44","الدولة والجماعات العمومية","Etat, collectivités publiques, organismes internationaux et comptes rattachés","علاقة المؤسسة بالدولة: الرسم على القيمة المضافة والضرائب والرسوم المستحقة أو القابلة للاسترجاع.","مدين أو دائن حسب الحالة","ap","الأصول أو الخصوم حسب رصيد الحساب",""],["441","الدولة والجماعات العمومية الأخرى، الإعانات المطلوب إستلامها","Etat et autres collectivités publiques, subvention à recevoir","إعانات وأموال مستحقة للمؤسسة من الدولة أو الجماعات العمومية ولم تُقبض بعد.","مدين","","","44"],["442","الدولة الضرائب والرسوم القابلة للتحصيل من أطراف أخرى","Etat, impôts et taxes recouvrables sur des tiers","ضرائب ورسوم مستحقة للدولة يمكن تحصيلها من أطراف أخرى (الغير).","مدين","","","44"],["443","العمليات الخاصة مع الدولة والجماعات العمومية","Opération particulières avec l'Etat et les collectivités publiques","عمليات خاصة مع الدولة والجماعات العمومية لا تدخل في الحسابات الأخرى.","مدين أو دائن حسب الحالة","","","44"],["444","الدولة – الضرائب على النتائج","Etat, impôts sur les résultats","ضريبة الأرباح المستحقة للدولة، أو الدفعات المقدمة منها على النتيجة.","مدين أو دائن حسب الحالة","","","44"],["445","الدولة – الرسوم على رقم الأعمال","Etat, taxes sur chiffre d'affaires","رسوم على رقم الأعمال (الرسم على القيمة المضافة): المحصَّل منها دائن والقابل للاسترجاع مدين.","مدين أو دائن حسب الحالة","","","44"],["4456","الدولة — الرسم على القيمة المضافة القابل للاسترجاع","État, TVA déductible","يُسجّل في المدين الرسم القابل للخصم على المشتريات المستوفية للشروط. يُسوّى عند التصريح بالرسم على القيمة المضافة.","مدين","a","الأصول الجارية: الضرائب","445"],["4457","الدولة — الرسم على القيمة المضافة المحصَّل","Etat, TVA collectée","الرسم على القيمة المضافة الذي حصّلته المؤسسة من زبائنها وتدين به للدولة.","دائن","","","445"],["446","الهيئات الدولية","Organismes internationaux","حسابات مع هيئات دولية.","مدين أو دائن حسب الحالة","","","44"],["447","الضرائب الأخرى والرسوم والتسديدات المماثلة","Autres impôts, taxes et versements assimilés","ضرائب ورسوم أخرى ومدفوعات مماثلة مستحقة للدولة (غير النتائج ورقم الأعمال).","دائن","","","44"],["448","الدولة ، الأعباء الواجب دفعها والمنتوجات المطلوب إستلامها (خارج الضرائب)","Etat, charges à payer et produits à recevoir (hors impôts)","أعباء مستحقة للدولة ومنتوجات مستحقة منها لم تُقبض (خارج الضرائب).","مدين أو دائن حسب الحالة","","","44"],["45","المجمع والشركاء","Groupe et associés","عمليات المؤسسة مع المجمع الذي تنتمي إليه ومع الشركاء.","مدين أو دائن حسب الحالة","","",""],["451","عمليات المجمع","Opérations groupe","عمليات جارية بين مؤسسات المجمع.","مدين أو دائن حسب الحالة","","","45"],["455","الشركاء – الحسابات الجارية","Associés – comptes courants","الحسابات الجارية للشركاء: مبالغ يضعها الشركاء في المؤسسة أو يسحبونها.","دائن","","","45"],["456","الشركاء العمليات عن رأس المال","Associés, opération sur le capital","عمليات الشركاء المتعلقة برأس المال كالاكتتابات غير المسددة.","مدين أو دائن حسب الحالة","","","45"],["457","الشركاء – الحصص الواجب دفعها","Associés, dividendes à payer","حصص أرباح مستحقة للشركاء لم تُدفع بعد.","دائن","","","45"],["458","الشركاء-العمليات التي تمت بالإشتراك معا أو في تجمع","Associés, opération faites en commun ou en groupement","عمليات مع الشركاء تتم بالاشتراك أو في شكل تجمع.","مدين أو دائن حسب الحالة","","","45"],["46","مختلف الدائنين ومختلف المدينين","Débiteurs divers et créditeurs divers","حسابات دائنين ومدينين مختلفين لا تدخل في حسابات الغير الأخرى.","مدين أو دائن حسب الحالة","","",""],["462","الحسابات الدائنة عن عمليات التنازل عن تثبيتات","Créances, sur cessions d'immobilisations","حقوق على المشترين عن التنازل عن تثبيتات.","مدين","","","46"],["464","الديون عن عمليات إقتناء قيم منقولة توظيفية، وأدوات مالية مشتقة","Dettes sur acquisitions valeurs mobilières de placement et instruments financiers dérivés","ديون عن اقتناء قيم منقولة للتوظيف وأدوات مالية مشتقة.","دائن","","","46"],["465","الحسابات الدائنة عن عمليات التنازل عن قيم منقولة توظيفية، وأدوات مالية مشتقة","Créances sur cession valeurs mobilières de placement et instruments financiers dérivés","حقوق عن التنازل عن قيم منقولة للتوظيف وأدوات مالية مشتقة.","مدين","","","46"],["467","الحسابات الأخرى الدائنة أو المدينة","Autres comptes débiteurs ou créditeurs","حسابات أخرى مدينة أو دائنة لا تدخل في السابقة.","مدين أو دائن حسب الحالة","","","46"],["468","الأعباء الواجب دفعها والمنتوجات المطلوب إستلامها","Divers charges à payer et produits à recevoir","أعباء أخرى واجبة الدفع ومنتوجات مطلوب استلامها تُسجَّل عند الجرد.","مدين أو دائن حسب الحالة","","","46"],["47","الحسابات الإنتقالية أو الإنتظارية","Comptes transitoires ou d'attente","حسابات انتقالية أو انتظارية تُسجَّل فيها عمليات لم يتحدد حسابها النهائي، ويجب تسويتها قبل الإقفال.","مدين أو دائن حسب الحالة","","",""],["48","الأعباء أو المنتوجات المعاينة مسبقا والمؤونات","Charges ou produits constatés d'avance et provisions","أعباء ومنتوجات معاينة مسبقاً ومؤونات الخصوم الجارية.","مدين أو دائن حسب الحالة","","",""],["481","المؤونات – الخصوم الجارية","Provisions – passifs courants","مؤونات لأعباء جارية يُتوقع حدوثها خلال سنة.","دائن","","","48"],["486","الأعباء المعاينة مسبقا","Charges constatées d'avance","أعباء دُفعت في السنة الحالية وتخص سنة لاحقة.","مدين","","","48"],["487","المنتوجات المعاينة مسبقا","Produits constatés d'avance","منتوجات قُبضت في السنة الحالية وتخص سنة لاحقة.","دائن","","","48"],["49","خسائر القيمة عن حسابات الغير","Pertes de valeur sur comptes de tiers","خسائر قيمة تُسجَّل عند تراجع قيمة حقوق المؤسسة على الغير (زبائن وشركاء ومدينين).","دائن","","",""],["491","خسائر القيمة عن حسابات الزبائن","Pertes de valeur sur comptes de clients","خسائر القيمة المسجلة عن حسابات الزبائن؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","49"],["495","خسائر القيمة عن حسابات المجمع وعن الشركاء","Pertes de valeur sur comptes du groupe et sur associés","خسائر القيمة المسجلة عن حسابات المجمع وعن الشركاء؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","49"],["496","خسائر القيمة عن حسابات مدينين مختلفين","Pertes de valeur sur comptes de débiteurs divers","خسائر القيمة المسجلة عن حسابات مدينين مختلفين؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","49"],["498","خسائر القيمة عن حسابات أخرى للغير","Pertes de valeur sur autres comptes de tiers","خسائر القيمة المسجلة عن حسابات أخرى للغير؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","49"]]},{"n":5,"ar":"الحسابات المالية","fr":"Comptes financiers","c":"#80dda0","a":[["50","القيم المنقولة للتوظيف","Valeurs mobilières de placement","توظيفات مالية قصيرة الأجل في أوراق مالية.","مدين","a","الأصول: الأصول الجارية",""],["501","الحصص في المؤسسات المرتبطة","Part dans des entreprises liées","حصص في مؤسسات مرتبطة تحتفظ بها المؤسسة لأجل قصير.","مدين","","","50"],["502","الأسهم الخاصة","Action propres","أسهم أصدرتها المؤسسة نفسها واشترتها.","مدين","","","50"],["503","الأسهم الأخرى أو السندات المخولة حقا في الملكية","Autres actions ou titres conférant un droit de propriété","أسهم وسندات أخرى تمنح حق الملكية وتُقتنى للتوظيف.","مدين","","","50"],["506","السندات، قسائم الخزينة وقسائم الصندوق القصيرة الأجل","Obligations, bons du trésor et bons de caisse à court terme","سندات وقسائم خزينة وقسائم صندوق قصيرة الأجل.","مدين","","","50"],["508","قيم التوظيف المنقولة الأخرى والحسابات الدائنة المماثلة","Autres valeurs mobilières de placement et créances assimilées","قيم توظيف منقولة أخرى وحقوق دائنة مماثلة.","مدين","","","50"],["509","التسديدات الباقي القيام بها على قيم التوظيف المنقولة غير المسددة","Versements restant à effectuer sur valeurs mobilières de placement non libérées","الجزء غير المسدد من قيم التوظيف المكتتبة، ويُخصم منها.","دائن","","","50"],["51","البنوك والمؤسسات المالية","Banque, établissements financiers et assimilés","الأموال المودعة لدى البنوك؛ يتحرك مع كل إيداع أو سحب أو تحويل.","مدين","a","الأصول: الأصول الجارية (الخزينة)",""],["511","قيم التحصيل","Valeurs à l'encaissement","شيكات وأوراق مقدمة للتحصيل لدى البنك ولم تُقيَّد بعد.","مدين","","","51"],["512","بنوك الحسابات الجارية","Banques comptes courants","حسابات المؤسسة الجارية لدى البنوك.","مدين","","","51"],["515","الخزينة العمومية والمؤسسات العمومية","Trésor public et établissements publics","أرصدة لدى الخزينة العمومية ومؤسسات عمومية.","مدين","","","51"],["517","الهيئات المالية الأخرى","Autres organismes financiers","أرصدة لدى هيئات مالية أخرى.","مدين","","","51"],["518","الفوائد المنتظرة","Intérêts courus","فوائد منتظرة أو مستحقة على حسابات مالية لم تُقيَّد بعد.","مدين أو دائن حسب الحالة","","","51"],["519","المساهمات البنكية الجارية","Concours bancaires courants","سلفات بنكية قصيرة الأجل (السحب على المكشوف) تُسجَّل في الخصوم.","دائن","","","51"],["52","الأدوات المالية المشتقة","Instruments financiers dérivés","أدوات مالية مشتقة (عقود آجلة وخيارات...) تُقيَّم بقيمتها العادلة.","مدين أو دائن حسب الحالة","","",""],["53","الصندوق","Caisse","السيولة النقدية المتوفرة في خزينة المؤسسة.","مدين","a","الأصول: الأصول الجارية (الخزينة)",""],["530","الصندوق","Caisse","الأموال النقدية الموجودة فعلاً بحوزة المؤسسة.","مدين","","","53"],["54","وكالات التسبيقات والإعتمادات","Régies d'avances et accréditifs","وكالات التسبيقات والاعتمادات: أموال تُسلَّم لموظفين لنفقات صغيرة أو لعمليات محددة.","مدين","","",""],["541","وكالات التسبيقات","Régies d'avances","تسبيقات تُمنح لوكلاء لدفع نفقات صغيرة.","مدين","","","54"],["542","الإعتمادات","Accréditifs","اعتمادات مالية مخصصة لعمليات أو مدفوعات محددة.","مدين","","","54"],["58","التحويلات الداخلية","Virements internes","تحويلات داخلية: حساب وسيط بين حسابات مالية، يُصفّى عند اكتمال التحويل.","مدين أو دائن حسب الحالة","","",""],["581","تحويلات الأموال","Virements de fonds","تحويل أموال بين حسابات المؤسسة (بنك وصندوق مثلاً) قيد التنفيذ.","مدين أو دائن حسب الحالة","","","58"],["588","تحويلات داخلية أخرى","Autres virements internes","تحويلات داخلية أخرى قيد التنفيذ.","مدين أو دائن حسب الحالة","","","58"],["59","خسائر القيمة عن الأصول المالية الجارية","Pertes de valeur sur financiers courants","خسائر القيمة المسجلة عن الأصول المالية الجارية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","",""],["591","خسائر القيمة عن القيم المودعة في البنوك والمؤسسات المالية","Pertes de valeur sur valeurs en banque et établissements financiers","خسائر القيمة المسجلة عن القيم المودعة في البنوك والمؤسسات المالية؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","59"],["594","خسائر القيمة عن الوكالات المالية التابعة للتسبيقات والإعتمادات","Pertes de valeur sur régies d'avances et accréditifs","خسائر القيمة المسجلة عن الوكالات المالية التابعة للتسبيقات والإعتمادات؛ تُخصم من قيمتها وتُسترجع إذا زال سببها.","دائن","","","59"]]},{"n":6,"ar":"حسابات الأعباء","fr":"Comptes de charges","c":"#ff9284","a":[["60","المشتريات المستهلكة","Achats consommés","قيمة ما استهلكته المؤسسة من بضائع ومواد ولوازم خلال السنة.","مدين","r","جدول النتائج: أعباء الاستغلال",""],["600","مشتريات البضائع المبيعة","Achats de marchandises vendues","مشتريات البضائع التي تعيد المؤسسة بيعها كما هي.","مدين","","","60"],["601","المواد الأولية","Matières premières","مشتريات المواد الأولية الداخلة في الإنتاج.","مدين","","","60"],["602","التموينات الأخرى","Autres approvisionnements","مشتريات تموينات أخرى كالمواد واللوازم والتغليف.","مدين","","","60"],["603","تغيرات المخزونات","Variations des stocks","الفرق بين المخزون الأول والأخير للمخزونات المشتراة؛ يعدّل المشتريات لتصبح مستهلكات السنة.","مدين أو دائن حسب الحالة","","","60"],["604","مشتريات الدراسات والخدمات المؤداة","Achats d'études et de prestations de services","مشتريات دراسات وخدمات مؤداة تدخل في تكلفة الإنتاج.","مدين","","","60"],["605","مشتريات المعدات والتجهيزات والأشغال","Achats de matériels équipements et travaux","مشتريات معدات وتجهيزات وأشغال تُحمَّل على الأعباء.","مدين","","","60"],["607","المشتريات غير المخزنة من المواد والتوريدات","Achats non stockés de matières et fournitures","مشتريات مواد وتوريدات لا تُخزَّن وتُستهلك مباشرة (ماء، كهرباء، وقود...).","مدين","","","60"],["608","مصاريف الشراء التابعة","Frais accessoires d'achat","مصاريف تابعة للشراء (نقل، تأمين، جمارك) عند تحميلها كمشتريات.","مدين","","","60"],["609","التخفيضات، والتنزيلات، والمحسومات المتحصل عليها عن المشتريات","Rabais, remises, ristournes obtenus sur achats","تخفيضات وتنزيلات حصلت عليها المؤسسة على مشترياتها، وتُخفّض أعباء الشراء.","دائن","","","60"],["61","الخدمات الخارجية","Services extérieurs","الخدمات الخارجية: خدمات تحصل عليها المؤسسة من الغير مثل الإيجار والصيانة والتأمين.","مدين","","",""],["611","التقاول العام","Sous–traitance générale","عمل يُسند لمتعاقدين من الباطن لتنفيذ جزء من الإنتاج.","مدين","","","61"],["613","الإيجارات","Locations","إيجارات محلات ومعدات تستأجرها المؤسسة.","مدين","","","61"],["614","الأعباء الإيجارية وأعباء الملكية المشتركة","Charges locatives et charges de copropriété","أعباء إيجارية وأعباء ملكية مشتركة تُدفع مع الإيجار.","مدين","","","61"],["615","الصيانة والتصليحات ، والرعاية","Entretien, réparations et maintenance","نفقات الصيانة والإصلاح والرعاية للتثبيتات.","مدين","","","61"],["616","أقساط التأمينات","Primes d'assurances","أقساط التأمين المدفوعة لتغطية مخاطر المؤسسة.","مدين","","","61"],["617","الدراسات والأبحاث","Etudes et recherches","دراسات وأبحاث تنجزها جهات خارجية ولا تُرسمل.","مدين","","","61"],["618","التوثيق والمستجدات","Documentation et divers","نفقات التوثيق والمراجع والمستجدات المهنية.","مدين","","","61"],["619","التخفيضات والتنزيلات والمحسومات المتحصل عليها عن خدمات خارجية","Rabais, remises, ristournes obtenus sur services extérieurs","تخفيضات وتنزيلات حصلت عليها المؤسسة على الخدمات الخارجية.","دائن","","","61"],["62","الخدمات الخارجية الأخرى","Autres services extérieurs","خدمات خارجية أخرى: أتعاب ومصاريف نقل وإشهار ومصاريف بنكية وغيرها.","مدين","","",""],["621","العاملون الخارجيون عن المؤسسة","Personnel extérieur a l'entreprise","مستخدمون من خارج المؤسسة (مؤقتون) توفرهم مؤسسة أخرى.","مدين","","","62"],["622","أجور الوسطاء و الأتعاب","Rémunérations d'intermédiaires et honoraires","أجور وسطاء وأتعاب مهنيين (محاسب، محامٍ...).","مدين","","","62"],["623","الإشهار والنشر والعلاقات العمومية","Publicité, publication, relations publiques","نفقات إشهار ونشر وعلاقات عامة.","مدين","","","62"],["624","نقل السلع والنقل الجماعي للمستخدمين","Transports de biens et transport collectif du personnel","نقل البضائع ونقل المستخدمين الجماعي.","مدين","","","62"],["625","التنقلات والمهمات والإستقبالات","Déplacements, missions et réceptions","نفقات التنقل والمهمات والاستقبال.","مدين","","","62"],["626","مصاريف البريد والإتصالات السلكية واللاسلكية","Frais postaux et de télécommunications","مصاريف البريد والهاتف والاتصالات.","مدين","","","62"],["627","الخدمات المصرفية وما شابهها","Services bancaires et assimilés","خدمات المصارف ومصاريفها غير الفوائد.","مدين","","","62"],["628","الإشتراكات والمستجدات","Cotisations et divers","اشتراكات وخدمات متنوعة لا تدخل في غيرها.","مدين","","","62"],["629","التخفيضات والتنزيلات والمحسومات المتحصل عليها عن الخدمات الخارجية الأخرى","Rabais, remises, ristournes obtenus sur autres services extérieurs","تخفيضات وتنزيلات حصلت عليها المؤسسة على الخدمات الخارجية الأخرى.","دائن","","","62"],["63","أعباء المستخدمين","Charges de personnel","الأجور والمرتبات والمزايا والاشتراكات الاجتماعية للعاملين.","مدين","r","جدول النتائج: أعباء الاستغلال",""],["631","أجور المستخدمين","Rémunérations du personnel","أجور وعلاوات المستخدمين.","مدين","","","63"],["634","أجور المستغل الفردي","Rémunération de l'exploitant individuel","أجور صاحب المؤسسة الفردية.","مدين","","","63"],["635","الإشتراكات المدفوعة للهيئات الإجتماعية","Cotisations aux organismes sociaux","اشتراكات المؤسسة للضمان الاجتماعي وهيئات التقاعد.","مدين","","","63"],["636","الأعباء الإجتماعية للمستغل الفردي","Charges sociales de L'exploitant individuel","أعباء اجتماعية خاصة بصاحب المؤسسة الفردية.","مدين","","","63"],["637","الأعباء الإجتماعية الأخرى","Autres charges sociales","أعباء اجتماعية أخرى كالمنح والتأمين التكميلي.","مدين","","","63"],["638","أعباء المستخدمين الأخرى","Autres charges de personnel","أعباء أخرى للمستخدمين لا تدخل فيما سبق.","مدين","","","63"],["64","الضرائب والرسوم والمدفوعات المماثلة","Impôts, taxes et versements assimilés","ضرائب ورسوم تدفعها المؤسسة غير الضريبة على الأرباح.","مدين","","",""],["641","الضرائب والرسوم والمدفوعات المماثلة عن الأجور","Impôts, taxes et versements assimilés sur rémunérations","ضرائب ورسوم محسوبة على الأجور.","مدين","","","64"],["642","الضرائب والرسوم غير المسترجعة عن رقم الأعمال","Impôts et taxes non récupérables sur chiffre d'affaires","رسوم على رقم الأعمال غير قابلة للاسترجاع.","مدين","","","64"],["645","الضرائب والرسوم الأخرى (خارج الضرائب عن النتائج)","Autres impôts et taxes (hors impôts sur les résultats)","ضرائب ورسوم أخرى (غير الضرائب على النتائج).","مدين","","","64"],["65","الأعباء العملياتية الأخرى","Autres charges opérationnelles","أعباء عملياتية أخرى غير الاستهلاكات والخدمات والمستخدمين.","مدين","","",""],["651","الأتاوى المترتبة على الإمتيازات والبراءات والرخص والبرامج المعلوماتية والحقوق والقيم المماثلة","Redevances pour concessions brevets, licences, logiciels, droits et valeurs similaires","أتاوى وحقوق عن استعمال امتيازات وبراءات وبرامج.","مدين","","","65"],["652","نواقص القيم عن خروج أصول مثبتة غير مالية","Moins–values sur sortie d'actifs immobilisés non financiers","نواقص قيمة عند التنازل عن تثبيتات غير مالية بسعر أقل من قيمتها المحاسبية.","مدين","","","65"],["653","أتعاب حضور","Jetons de présence","أتعاب حضور اجتماعات المسيّرين.","مدين","","","65"],["654","خسائر عن حسابات دائنة غير قابلة للتحصيل","Pertes sur créances irrécouvrables","خسائر عن حقوق دائنة أصبحت غير قابلة للتحصيل.","مدين","","","65"],["655","قسط النتائج عن العمليات المنجزة بصورة مشتركة","Quote – part de résultat sur opérations faites en commun","حصة المؤسسة من خسائر عمليات مشتركة مع غيرها.","مدين","","","65"],["656","الغرامات والعقوبات والإعانات الممنوحة والهبات والتبرعات","Amendes et pénalités, subventions accordées, dons et libéralités","غرامات وعقوبات وإعانات وهبات وتبرعات تمنحها المؤسسة.","مدين","","","65"],["657","الأعباء الاستثنائية للتسيير الجاري","Charges exceptionnelles de gestion courante","أعباء استثنائية تتعلق بالتسيير الجاري.","مدين","","","65"],["658","أعباء أخرى للتسيير الجاري","Autres charges de gestion courante","أعباء أخرى للتسيير الجاري.","مدين","","","65"],["66","الأعباء المالية","Charges financières","فوائد القروض وخسائر الصرف ونحوها.","مدين","r","جدول النتائج: الأعباء المالية",""],["661","أعباء الفوائد","Charges d'intérêts","فوائد القروض والديون المدفوعة.","مدين","","","66"],["664","الخسائر عن الحسابات الدائنة المرتبطة بمساهمات","Pertes sur créances liées à des participations","خسائر عن حقوق مرتبطة بمساهمات.","مدين","","","66"],["665","فارق التقييم عن أصول مالية – نواقص القيمة","Ecart d'évaluation sur actifs financiers – Moins – values","نواقص القيمة الناتجة عن تقييم أصول مالية.","مدين","","","66"],["666","خسائر الصرف","Pertes de change","خسائر ناتجة عن فروق الصرف.","مدين","","","66"],["667","الخسائر الصافية عن التنازل عن الأصول المالية","Pertes nettes sur cessions d'actifs financiers","خسائر صافية عند التنازل عن أصول مالية.","مدين","","","66"],["668","الأعباء المالية الأخرى","Autres charges financières","أعباء مالية أخرى.","مدين","","","66"],["67","العناصر غير العادية – الأعباء","Eléments extraordinaires (charges)","عناصر غير عادية في أعباء المؤسسة (غير متكررة وخارج الاستغلال العادي).","مدين","","",""],["68","المخصصات للإهتلاكات ، والمؤونات وخسائر القيمة","Dotations aux amortissements provisions et pertes de valeur","مخصصات الاهتلاك والمؤونات وخسائر القيمة المسجلة كأعباء.","مدين","","",""],["681","المخصصات للإهتلاكات والمؤونات وخسائر القيمة والأصول غير الجارية","Dotations aux amortissements, provision, et pertes de valeur, actifs non courants","مخصصات اهتلاك ومؤونات وخسائر قيمة للأصول غير الجارية.","مدين","","","68"],["6811","مخصصات اهتلاك الأصول الثابتة","Dotations aux amortissements des immobilisations","قسط اهتلاك السنة المسجَّل كعبء على التثبيتات المعنوية والعينية.","مدين","","","681"],["682","المخصصات للإهتلاكات والمؤونات وخسائر قيمة السلع الموضوعة موضع الامتياز","Dotation aux amortissements, provision et pertes de valeur des biens mis en concession","مخصصات اهتلاك ومؤونات للتثبيتات الموضوعة موضع امتياز.","مدين","","","68"],["685","المخصصات للإهتلاكات والمؤونات وخسائر القيمة – الأصول الجارية","Dotation aux amortissements, provisions et pertes de valeur, actifs courants","مخصصات مؤونات وخسائر قيمة للأصول الجارية.","مدين","","","68"],["686","المخصصات للإهتلاكات والمؤونات وخسائر القيمة – العناصر المالية","Dotation aux amortissements provisions et pertes de valeur – éléments financiers","مخصصات مؤونات وخسائر قيمة للعناصر المالية.","مدين","","","68"],["69","الضرائب عن النتائج وما يماثلها","Impôts sur les résultats et assimilés","ضرائب على النتائج وما يماثلها.","مدين","","",""],["692","فرض الضريبة المؤجلة عن الأصول","Imposition différée actif","ضريبة مؤجلة ناتجة عن فروق مؤقتة تخص الأصول.","مدين","","","69"],["693","فرض الضريبة المؤجلة عن الخصوم","Imposition différée passif","ضريبة مؤجلة ناتجة عن فروق مؤقتة تخص الخصوم.","مدين","","","69"],["695","الضرائب عن الأرباح المبنية على نتائج الأنشطة العادية","Impôts sur les bénéfices basés sur le résultat des activités ordinaires","ضريبة على أرباح الأنشطة العادية (الضريبة على أرباح الشركات أو الدخل الإجمالي).","مدين","","","69"],["698","الضرائب الأخرى عن النتائج","Autres impôts sur les résultats","ضرائب أخرى على النتائج.","مدين","","","69"]]},{"n":7,"ar":"حسابات المنتوجات","fr":"Comptes de produits","c":"#ee95cd","a":[["70","المبيعات وأداء الخدمات","Ventes de marchandises et produits fabriqués, ventes de prestations de service et produits annexes","إيرادات بيع البضائع والمنتجات المصنعة وأداء الخدمات؛ الحساب الرئيسي لرقم الأعمال.","دائن","r","جدول النتائج: رقم الأعمال",""],["700","المبيعات من البضائع","Ventes de marchandises","مبيعات البضائع كما اشتُريت.","دائن","","","70"],["701","المبيعات من المنتجات التامة الصنع","Ventes de produits finis","مبيعات المنتجات التامة الصنع.","دائن","","","70"],["702","المبيعات من المنتجات الوسيطة","Ventes de produits intermédiaires","مبيعات المنتجات الوسيطة.","دائن","","","70"],["703","المبيعات من المنتجات المتبقية","Ventes de produits résiduels","مبيعات المنتجات المتبقية (مخلفات ومواد مسترجعة).","دائن","","","70"],["704","مبيعات الأشغال","Vente de travaux","مبيعات أشغال أُنجزت للزبائن.","دائن","","","70"],["705","مبيعات الدراسات","Vente d'études","مبيعات دراسات.","دائن","","","70"],["706","تقديم الخدمات الأخرى","Autres prestations de services","إيرادات تقديم الخدمات الأخرى.","دائن","","","70"],["708","منتوجات الأنشطة الملحقة","Produits des activités annexes","منتوجات أنشطة ملحقة غير رئيسية (إيجار، نقل...).","دائن","","","70"],["709","التخفيضات والتنزيلات والمحسومات الممنوحة","Rabais, remises et ristournes accordés","تخفيضات وتنزيلات وتسهيلات منحتها المؤسسة للزبائن، وتُخصم من المبيعات.","دائن","","","70"],["72","الإنتاج المخزَّن أو المنتقَص من المخزون","Production stockée ou déstockée","تغيّر مخزون المنتجات وقيد التنفيذ: موجب عند الزيادة وسالب عند النقصان (فروعه 723 و724).","مدين أو دائن حسب الحالة","r","جدول النتائج: إنتاج السنة المالية (تغير المخزونات)",""],["723","تغير المخزونات الجارية","Variation de stocks d'encours","تغير مخزون الإنتاج قيد التنفيذ بين أول السنة وآخرها.","مدين أو دائن حسب الحالة","","","72"],["724","تغير المخزونات من المنتجات","Variation de stocks de produits","تغير مخزون المنتجات التامة والوسيطة بين أول السنة وآخرها.","مدين أو دائن حسب الحالة","","","72"],["73","الإنتاج المثبَّت","Production immobilisée","ما أنتجته المؤسسة لحاجتها الخاصة وأدرجته ضمن التثبيتات (فروعه 731 و732).","دائن","r","جدول النتائج: إنتاج السنة المالية (الإنتاج المثبّت)",""],["731","الإنتاج المثبت للأصول المعنوية","Production immobilisée d'actifs incorporels","إنتاج المؤسسة لنفسها من تثبيتات معنوية، ويُدرج في التثبيتات.","دائن","","","73"],["732","الإنتاج المثبت للأصول العينية","Production immobilisée d'actifs corporels","إنتاج المؤسسة لنفسها من تثبيتات عينية، ويُدرج في التثبيتات.","دائن","","","73"],["74","إعانات الاستغلال","Subvention d'exploitation","إعانات تتلقاها المؤسسة من الدولة أو غيرها لدعم نشاطها.","دائن","r","جدول النتائج: منتوجات الاستغلال",""],["741","إعانة التوازن","Subvention d'équilibre","إعانة تُمنح لتغطية عجز استغلال المؤسسة وتوازنها.","دائن","","","74"],["748","إعانات أخرى للإستغلال","Autres subventions d'exploitation","إعانات أخرى للاستغلال.","دائن","","","74"],["75","المنتوجات العملياتية الأخرى","Autres produits opérationnels","منتوجات عملياتية أخرى غير المبيعات والإنتاج المثبت والإعانات.","دائن","","",""],["751","الأتاوى عن الإمتياز والبراءات والتراخيص والبرامج المعلوماتية والقيم المماثلة","Redevances pour concession brevets, licences, logiciels et valeurs similaires","أتاوى تقبضها المؤسسة عن امتيازات وبراءات وبرامج تمنحها للغير.","دائن","","","75"],["752","فوائض القيمة عن خروج الأصول المثبتة غير المالية","Plus values sur sorties d'actifs immobilisés non financiers","فوائض قيمة عند التنازل عن تثبيتات غير مالية بسعر أعلى من قيمتها المحاسبية.","دائن","","","75"],["753","أتعاب الحضور وأتعاب أعضاء الإداريين أو المسيرين","Jeton de présence et rémunérations d'administrateurs ou de gérants","أتعاب حضور وأتعاب إداريين أو مسيّرين تقبضها المؤسسة.","دائن","","","75"],["754","أقساط إعانات الإستثمار المحولة لنتيجة السنة المالية","Quotes – parts de subventions d'investissement virée au résultat de l'exercice","حصة السنة من إعانات الاستثمار المحوَّلة من الأموال الخاصة إلى النتيجة.","دائن","","","75"],["755","قسط النتيجة عن العمليات التي تمت بصورة مشتركة","Quote–part de résultat sur opérations faites en commun","حصة المؤسسة من أرباح عمليات مشتركة مع غيرها.","دائن","","","75"],["756","المدخولات عن الحسابات الدائنة المهتلكة","Rentrées sur créances amorties","مبالغ قُبضت عن حقوق سبق إهتلاكها (شُطبت) كخسارة.","دائن","","","75"],["757","المنتوجات الإستثنائية عن عمليات التسيير","Produits exceptionnels sur opérations de gestion","منتوجات استثنائية تتعلق بعمليات التسيير.","دائن","","","75"],["758","المنتوجات الأخرى للتسيير الجاري","Autres produits de gestion courante","منتوجات أخرى للتسيير الجاري.","دائن","","","75"],["76","المنتوجات المالية","Produits financiers","فوائد وأرباح التوظيفات وأرباح الصرف ونحوها.","دائن","r","جدول النتائج: المنتوجات المالية",""],["761","منتوجات المساهمات","Produits des participations","عائدات المساهمات في مؤسسات أخرى (أرباح موزعة).","دائن","","","76"],["762","عائدات الأصول المالية","Revenus des actifs financiers","عائدات الأصول المالية (فوائد وأرباح سندات).","دائن","","","76"],["763","عائدات الحسابات الدائنة","Revenus de créances","عائدات الحسابات الدائنة (فوائد القروض الممنوحة).","دائن","","","76"],["765","فارق التقييم عن الأصول المالية – فوائض القيمة","Ecart d'évaluation sur actifs financiers, Plus–values","فوائض القيمة الناتجة عن تقييم أصول مالية.","دائن","","","76"],["766","أرباح الصرف","Gains de change","أرباح ناتجة عن فروق الصرف.","دائن","","","76"],["767","الأرباح الصافية عن عمليات التنازل عن أصول مالية","Profits nets sur cession d'actifs financiers","أرباح صافية عند التنازل عن أصول مالية.","دائن","","","76"],["768","المنتوجات المالية الأخرى","Autres produits financiers","منتوجات مالية أخرى.","دائن","","","76"],["77","العناصر غير العادية المنتجات","Eléments extraordinaires (Produits)","عناصر غير عادية في منتوجات المؤسسة.","دائن","","",""],["78","الإسترجاعات عن خسائر القيمة و المؤونات","Reprises sur pertes de valeur et provisions","استرجاعات خسائر القيمة والمؤونات التي زال سببها.","دائن","","",""],["781","إسترجاعات الإستغلال عن خسائر القيمة والمؤونات – الأصول غير الجارية","Reprises d'exploitation sur pertes de valeur et provisions actifs non courant","استرجاعات استغلال عن خسائر قيمة ومؤونات الأصول غير الجارية.","دائن","","","78"],["785","إسترجاعات الإستغلال عن خسائر القيمة والمؤونات الأصول الجارية","Reprises d'exploitation sur pertes de valeur et provisions – actifs courants","استرجاعات استغلال عن خسائر قيمة ومؤونات الأصول الجارية.","دائن","","","78"],["786","الإسترجاعات المالية عن خسائر القيمة والمؤونات","Reprises financières sur pertes de valeur et provisions","استرجاعات مالية عن خسائر قيمة ومؤونات.","دائن","","","78"]]}],"OPS":[["بيع بالأجل","بيع بضاعة بالأجل إلى زبون بمبلغ 100,000.00 دج (بدون رسم، تبسيطاً).",[["411","d",100000],["700","c",100000]]],["تحصيل من زبون","تحصيل 60,000.00 دج من زبون عن طريق البنك.",[["512","d",60000],["411","c",60000]]],["تغذية الصندوق","سحب 20,000.00 دج نقداً من البنك لتغذية الصندوق، دون توسيط حساب التحويلات الداخلية للتبسيط.",[["530","d",20000],["512","c",20000]]],["تسديد مورد بشيك","حرّرت المؤسسة شيكاً بـ 35,000.00 دج لتسديد دين مسجّل لمورّد بضائع.",[["401","d",35000],["512","c",35000]]],["قسط الاهتلاك","سجّل قسط اهتلاك المنشآت التقنية للسنة بمبلغ 12,000.00 دج.",[["6811","d",12000],["2815","c",12000]]],["تسوية المخزون","وفق الجرد المتناوب، أثبت مخزون آخر السنة من البضائع بقيمة 24,000.00 دج بعد إلغاء مخزون أول السنة وتحويل المشتريات إلى الاستهلاك.",[["30","d",24000],["600","c",24000]]],["شراء بضاعة برسم","سجّل فاتورة شراء بضاعة بالأجل قبل استلامها. السعر خارج الرسم 50,000.00 دج والرسم القابل للاسترجاع 9,500.00 دج. يظلّ الحساب 380 مؤقتاً إلى حين الاستلام.",[["380","d",50000],["4456","d",9500],["401","c",59500]]],["دفع الأجور والاشتراكات","سدّدت المؤسسة من البنك ديوناً مسجّلة سابقاً، منها أجور صافية بـ 80,000.00 دج واشتراكات للضمان الاجتماعي بـ 20,000.00 دج. سجّل التسديد في قيد مركّب.",[["421","d",80000],["431","d",20000],["512","c",100000]]]],"TB":[["21","d",1000000],["281","c",200000],["30","d",300000],["41","d",250000],["51","d",150000],["53","d",50000],["101","c",880000],["40","c",150000],["16","c",400000],["70","c",900000],["60","d",500000],["63","d",250000],["66","d",30000]],"Q":[["في أي صنف تُسجَّل حسابات الأعباء؟",["الصنف 4","الصنف 6","الصنف 7"],1,"الأعباء تغذي جدول حسابات النتائج.","حسابات الأعباء هي الصنف 6 وحسابات المنتوجات الصنف 7، وكلاهما يغذي جدول حسابات النتائج."],["ما الرصيد الطبيعي لحساب الموردين (40)؟",["مدين","دائن"],1,"الموردون ديون على المؤسسة.","الموردون التزام على المؤسسة: يزيد حسابهم بالدائن عند الشراء بالأجل وينقص بالمدين عند التسديد."],["أين يظهر حساب البنوك (51) في الميزانية؟",["الأصول الجارية","الخصوم غير الجارية","جدول حسابات النتائج"],0,"هي أموال المؤسسة المودعة لدى البنك.","الأموال المودعة لدى البنوك أصل من أصول الخزينة ضمن الأصول الجارية."],["كيف يظهر حساب اهتلاكات التثبيتات (28) في الميزانية؟",["يُضاف إلى التثبيتات","يُخصم من التثبيتات","يُدرج في الخصوم"],1,"يعبّر عن استهلاك قيمة التثبيت.","مجمّع الاهتلاك يُخصم من التثبيتات للوصول إلى قيمتها الصافية."],["عند بيع بضاعة بالأجل، ما الطرف المدين في القيد المبسط؟",["الزبائن (411)","مبيعات البضائع (700)","الصندوق (530)"],0,"اكتسبت المؤسسة حقاً على الزبون.","يُسجّل حق المؤسسة على الزبون في مدين 411 وإيراد بيع البضاعة في دائن 700."],["بيعت بضاعة بالأجل لزبون (بدون رسم، تبسيطاً). ما القيد الصحيح؟",["مدين 411 — دائن 700","مدين 700 — دائن 411","مدين 53 — دائن 411","مدين 411 — دائن 600"],0,"الزبون صار مديناً للمؤسسة، والبضاعة المبيعة منتوج.","يُدين حساب الزبائن 411 بقيمة البيع ويُدائن حساب مبيعات البضائع 700."],["حصّلت المؤسسة دين زبون بشيك أُودع في البنك. ما القيد الصحيح؟",["مدين 512 — دائن 411","مدين 411 — دائن 512","مدين 53 — دائن 700","مدين 512 — دائن 700"],0,"البنك زاد، ودين الزبون انقضى.","يُدين حساب البنك 512 ويُدائن حساب الزبائن 411 لانقضاء الدين."],["دُفعت أجور المستخدمين نقداً من الصندوق (بدون أعباء اجتماعية، تبسيطاً). ما القيد الصحيح؟",["مدين 631 — دائن 53","مدين 53 — دائن 631","مدين 421 — دائن 631","مدين 631 — دائن 512"],0,"الأجور عبء، والصندوق نقص.","يُدين عبء أجور المستخدمين 631 ويُدائن الصندوق 53."],["سُحب مبلغ من البنك لتغذية الصندوق (تبسيطاً دون حساب التحويلات الداخلية 58). ما القيد الصحيح؟",["مدين 53 — دائن 512","مدين 512 — دائن 53","مدين 53 — دائن 411","مدين 631 — دائن 53"],0,"الصندوق زاد والبنك نقص.","يُدين الصندوق 53 ويُدائن البنك 512. وقد تُستعمل التحويلات الداخلية 58 كحساب وسيط."],["سُجّل قسط اهتلاك السنة للتثبيتات العينية. ما القيد الصحيح؟",["مدين 681 — دائن 281","مدين 281 — دائن 681","مدين 211 — دائن 281","مدين 681 — دائن 211"],0,"المخصص عبء، والاهتلاك المتراكم يُخصم من التثبيت.","يُدين عبء المخصصات 681 ويُدائن اهتلاك التثبيتات العينية 281."],["اقترضت المؤسسة قرضاً طويل الأجل من بنك وأودعته في حسابها. ما القيد الصحيح؟",["مدين 512 — دائن 164","مدين 164 — دائن 512","مدين 512 — دائن 661","مدين 53 — دائن 101"],0,"البنك زاد ودين القرض ظهر.","يُدين البنك 512 ويُدائن حساب الاقتراضات لدى مؤسسات القرض 164."],["سدّد الشركاء رأس المال المكتتب نقداً (تبسيطاً). ما القيد الصحيح؟",["مدين 53 — دائن 101","مدين 101 — دائن 53","مدين 53 — دائن 106","مدين 101 — دائن 12"],0,"الصندوق زاد وحقوق الشركاء ظهرت.","يُدين الصندوق 53 ويُدائن رأس المال الصادر 101."],["اشترت المؤسسة معدات صناعية بالأجل. ما القيد الصحيح؟",["مدين 215 — دائن 404","مدين 215 — دائن 401","مدين 605 — دائن 404","مدين 404 — دائن 215"],0,"المعدات تثبيت، والمورد مورّد تثبيتات.","يُدين حساب المنشآت والمعدات 215 ويُدائن موردي التثبيتات 404 (وليس 401 لأنه للمخزونات والخدمات)."],["دُفع إيجار الشهر بشيك بنكي. ما القيد الصحيح؟",["مدين 613 — دائن 512","مدين 512 — دائن 613","مدين 613 — دائن 53","مدين 614 — دائن 411"],0,"الإيجار عبء خدمات خارجية، والدفع من البنك.","يُدين الإيجارات 613 ويُدائن البنك 512."],["سُدّد دين مورد بتحويل بنكي. ما القيد الصحيح؟",["مدين 401 — دائن 512","مدين 512 — دائن 401","مدين 401 — دائن 53","مدين 411 — دائن 512"],0,"الدين انقضى والبنك نقص.","يُدين الموردون 401 ويُدائن البنك 512."],["دُفعت فائدة قرض من البنك. ما القيد الصحيح؟",["مدين 661 — دائن 512","مدين 512 — دائن 661","مدين 761 — دائن 512","مدين 661 — دائن 164"],0,"الفائدة عبء مالي.","يُدين أعباء الفوائد 661 ويُدائن البنك 512."],["قبضت المؤسسة إعانة استغلال في حسابها البنكي. ما القيد الصحيح؟",["مدين 512 — دائن 74","مدين 74 — دائن 512","مدين 512 — دائن 131","مدين 441 — دائن 74"],0,"الإعانة منتوج استغلال.","يُدين البنك 512 ويُدائن إعانات الاستغلال 74."],["أي صنف يجمع حسابات الأعباء؟",["الصنف 6","الصنف 7","الصنف 4","الصنف 5"],0,"الأعباء مقابل المنتوجات.","الصنف 6 للأعباء والصنف 7 للمنتوجات."],["ما الحساب الذي يُظهر نتيجة السنة المالية؟",["12","11","10","69"],0,"يحمل رقم النتيجة بعد الإقفال.","الحساب 12 هو نتيجة السنة المالية، والحساب 11 للأرباح أو الخسائر المرحّلة."],["ما أثر الحساب 281 في الميزانية؟",["يُخصم من التثبيتات العينية في الأصول","يُضاف إلى الأموال الخاصة","يظهر ضمن الخصوم الجارية","يظهر في جدول النتائج كمنتوج"],0,"هو اهتلاك متراكم.","الاهتلاك المتراكم يظهر في عمود الاهتلاكات والمؤونات ويُخصم من القيمة الخام للأصل."],["ما طبيعة الحساب 409 «الموردون المدينون» في الغالب؟",["أصل: مبالغ دُفعت مقدماً للموردين","خصم: ديون للموردين","منتوج للمؤسسة","أموال خاصة"],0,"«المدينون» تعني أنهم مدينون للمؤسسة.","الموردون المدينون حقوق للمؤسسة على مورديها (تسبيقات أو تخفيضات متوقعة)."],["ما الفرق بين الحسابين 411 و419؟",["411 ديون الزبائن (مدين) و419 تسبيقات مستلمة منهم (دائن)","411 دائن و419 مدين","كلاهما من حسابات الأعباء","كلاهما من الأموال الخاصة"],0,"الأول حق على الزبون والثاني التزام تجاهه.","411 يسجل ما يدين به الزبائن للمؤسسة، و419 يسجل ما قبضته المؤسسة مقدماً أو ما يجب منحه لهم."],["أي حساب يسجل التخفيضات التي حصلت عليها المؤسسة على مشترياتها؟",["609","709","600","619"],0,"هي تخفيض من أعباء الشراء.","609 للتخفيضات المحصَّل عليها على المشتريات، و709 لتلك الممنوحة للزبائن، و619 للخدمات الخارجية."],["أي حساب مما يلي رصيده الطبيعي دائن؟",["701 مبيعات المنتجات التامة","601 المواد الأولية","215 المنشآت التقنية","512 بنوك الحسابات الجارية"],0,"المنتوجات تُقيَّد في الجهة الدائنة.","حسابات المنتوجات (الصنف 7) رصيدها دائن، أما المشتريات والمنشآت والبنوك فمدينة غالباً."],["ما الذي يسجله الحساب 709؟",["تخفيضات وتنزيلات منحتها المؤسسة للزبائن","تخفيضات حصلت عليها المؤسسة من مورديها","مبيعات الأشغال","مبيعات الدراسات"],0,"«الممنوحة» أي من المؤسسة إلى الزبائن.","709 يُخصم من المبيعات، ورصيده مدين خلافاً لباقي حسابات الصنف 7."],["أين يُسجَّل الرسم على القيمة المضافة المحصَّل من الزبائن؟",["الحساب 4457 (الرسم المحصّل)","الحساب 4456 (الرسم القابل للاسترجاع)","الحساب 70","الحساب 64"],0,"هو مبلغ تدين به المؤسسة للدولة.","الرسم المحصّل على المبيعات يُقيّد في دائن 4457، والرسم القابل للخصم على المشتريات في مدين 4456."],["أي حساب يسجل حصص الأرباح المستحقة للشركاء ولم تُدفع بعد؟",["457","455","101","106"],0,"«الحصص الواجب دفعها».","457 للحصص الواجب دفعها، و455 للحسابات الجارية للشركاء."],["بعد إقفال السنة، إلى أين تُرحَّل نتيجة الحساب 12 بحسب قرار التوزيع؟",["إلى الحساب 11 (ترحيل من جديد) أو الاحتياطيات 106","إلى الحساب 70","إلى الحساب 60","إلى الحساب 512"],0,"تعود إلى الأموال الخاصة.","يُوزَّع الربح بين الاحتياطيات والأرباح المرحّلة (وحصص الشركاء)، فتبقى النتيجة في الأموال الخاصة."],["أي صنفان لا يظهران في الميزانية بل في جدول حسابات النتائج؟",["الصنفان 6 و7","الصنفان 1 و2","الصنف 4","الصنف 5"],0,"أحدهما أعباء والآخر منتوجات.","حسابات الأعباء والمنتوجات تُقفل في النتيجة، فتظهر في جدول حسابات النتائج لا في الميزانية."]],"ST":{"bilan_actif":{"title_fr":"BILAN (ACTIF)","title_ar":"الميزانية (الأصول)","cols":["brut","amort","net"],"lines":[{"id":"a_nc","kind":"header","fr":"ACTIF NON COURANT","ar":"الأصول غير الجارية","lvl":0},{"id":"a_goodwill","kind":"item","fr":"Écarts d'acquisition (ou goodwill)","ar":"فارق الاقتناء (الشهرة)","lvl":1,"rules":[{"a":"207","n":"d"}],"amort":[{"a":"2807","n":"c"},{"a":"2907","n":"c"}]},{"id":"a_incorp","kind":"item","fr":"Immobilisations incorporelles","ar":"التثبيتات المعنوية","lvl":1,"rules":[{"a":"20","n":"d","x":["207"]}],"amort":[{"a":"280","n":"c","x":["2807"]},{"a":"290","n":"c","x":["2907"]}]},{"id":"a_corp","kind":"item","fr":"Immobilisations corporelles","ar":"التثبيتات العينية","lvl":1,"rules":[{"a":"21","n":"d"},{"a":"22","n":"d","rev":["229"]}],"amort":[{"a":"281","n":"c"},{"a":"282","n":"c"},{"a":"291","n":"c"},{"a":"292","n":"c"}]},{"id":"a_encours","kind":"item","fr":"Immobilisations en cours","ar":"التثبيتات الجاري إنجازها","lvl":1,"rules":[{"a":"23","n":"d"}],"amort":[{"a":"293","n":"c"}]},{"id":"a_fin","kind":"header","fr":"Immobilisations financières","ar":"التثبيتات المالية","lvl":1},{"id":"a_mee","kind":"item","fr":"Titres mis en équivalence","ar":"سندات المؤسسات المشاركة (المعادلة)","lvl":2,"rules":[{"a":"265","n":"d"}]},{"id":"a_part","kind":"item","fr":"Autres participations et créances rattachées","ar":"مساهمات أخرى وحقوق ملحقة بها","lvl":2,"rules":[{"a":"26","n":"d","x":["265","269"]}],"amort":[{"a":"296","n":"c"}]},{"id":"a_titres","kind":"item","fr":"Autres titres immobilisés","ar":"سندات مثبّتة أخرى","lvl":2,"rules":[{"a":"271","n":"d"},{"a":"272","n":"d"},{"a":"273","n":"d"}],"amort":[{"a":"297","n":"c"}]},{"id":"a_prets","kind":"item","fr":"Prêts et autres actifs financiers non courant","ar":"قروض وأصول مالية أخرى غير جارية","lvl":2,"rules":[{"a":"274","n":"d"},{"a":"275","n":"d"},{"a":"276","n":"d"}],"amort":[{"a":"298","n":"c"}]},{"id":"a_tnc","kind":"sum","fr":"TOTAL ACTIF NON COURANT","ar":"مجموع الأصول غير الجارية","lvl":0,"of":["a_goodwill","a_incorp","a_corp","a_encours","a_mee","a_part","a_titres","a_prets"]},{"id":"a_c","kind":"header","fr":"ACTIF COURANT","ar":"الأصول الجارية","lvl":0},{"id":"a_stocks","kind":"item","fr":"Stocks et en-cours","ar":"المخزونات والمنتجات قيد التنفيذ","lvl":1,"rules":[{"a":"3","n":"d","x":["38","39"]}],"amort":[{"a":"39","n":"c"}]},{"id":"a_creances","kind":"header","fr":"Créances et emplois assimilés","ar":"الحقوق والاستخدامات المماثلة","lvl":1},{"id":"a_clients","kind":"item","fr":"Clients","ar":"الزبائن","lvl":2,"rules":[{"a":"41","n":"d","split":true}],"amort":[{"a":"491","n":"c"}]},{"id":"a_deb","kind":"item","fr":"Autres débiteurs","ar":"مدينون آخرون","lvl":2,"rules":[{"a":"40","n":"d","split":true},{"a":"42","n":"d","split":true},{"a":"43","n":"d","split":true},{"a":"45","n":"d","split":true},{"a":"46","n":"d","split":true}],"amort":[{"a":"495","n":"c"},{"a":"496","n":"c"},{"a":"498","n":"c"}]},{"id":"a_imp","kind":"item","fr":"Impôts","ar":"الضرائب","lvl":2,"rules":[{"a":"44","n":"d","split":true}]},{"id":"a_autres","kind":"item","fr":"Autres actifs courants","ar":"أصول جارية أخرى","lvl":2,"rules":[{"a":"48","n":"d","split":true}]},{"id":"a_dispo","kind":"header","fr":"Disponibilités et assimilés","ar":"الموجودات وما يماثلها","lvl":1},{"id":"a_plac","kind":"item","fr":"Placements et autres actifs financiers courant","ar":"توظيفات وأصول مالية جارية أخرى","lvl":2,"rules":[{"a":"50","n":"d","rev":["509"]},{"a":"52","n":"d","split":true}],"amort":[{"a":"59","n":"c"}]},{"id":"a_treso","kind":"item","fr":"Trésorerie","ar":"الخزينة","lvl":2,"rules":[{"a":"51","n":"d","split":true},{"a":"53","n":"d"},{"a":"54","n":"d"}]},{"id":"a_tc","kind":"sum","fr":"TOTAL ACTIF COURANT","ar":"مجموع الأصول الجارية","lvl":0,"of":["a_stocks","a_clients","a_deb","a_imp","a_autres","a_plac","a_treso"]},{"id":"a_total","kind":"sum","fr":"TOTAL GENERAL ACTIF","ar":"المجموع العام للأصول","lvl":0,"of":["a_tnc","a_tc"]}]},"bilan_passif":{"title_fr":"BILAN (PASSIF)","title_ar":"الميزانية (الخصوم)","cols":["val"],"lines":[{"id":"p_cp","kind":"header","fr":"CAPITAUX PROPRES","ar":"الأموال الخاصة","lvl":0},{"id":"p_capital","kind":"item","fr":"Capital émis","ar":"رأس المال الصادر","lvl":1,"rules":[{"a":"101","n":"c"},{"a":"109","n":"d","sign":-1}]},{"id":"p_reserves","kind":"item","fr":"Primes et réserves","ar":"علاوات واحتياطات","lvl":1,"rules":[{"a":"103","n":"c"},{"a":"106","n":"c"}]},{"id":"p_reeval","kind":"item","fr":"Ecarts de réévaluation","ar":"فوارق إعادة التقييم","lvl":1,"rules":[{"a":"104","n":"c","signed":true},{"a":"105","n":"c","signed":true}]},{"id":"p_resultat","kind":"item","fr":"Résultat net","ar":"النتيجة الصافية","lvl":1,"ref":"x_net","closed_rules":[{"a":"120","n":"c","signed":true},{"a":"129","n":"c","signed":true}]},{"id":"p_report","kind":"item","fr":"Autres capitaux propres - Report à nouveau","ar":"أموال خاصة أخرى - ترحيل من جديد","lvl":1,"rules":[{"a":"11","n":"c","signed":true}]},{"id":"p_t1","kind":"sum","fr":"TOTAL I","ar":"المجموع I","lvl":0,"of":["p_capital","p_reserves","p_reeval","p_resultat","p_report"]},{"id":"p_nc","kind":"header","fr":"PASSIFS NON-COURANTS","ar":"الخصوم غير الجارية","lvl":0},{"id":"p_emprunts","kind":"item","fr":"Emprunts et dettes financières","ar":"قروض وديون مالية","lvl":1,"rules":[{"a":"16","n":"c","rev":["169"]}]},{"id":"p_imp_nc","kind":"item","fr":"Impôts (différés et provisionnés)","ar":"ضرائب (مؤجلة ومؤونة)","lvl":1,"rules":[{"a":"134","n":"c","signed":true},{"a":"155","n":"c"}]},{"id":"p_autres_nc","kind":"item","fr":"Autres dettes non courantes","ar":"ديون أخرى غير جارية","lvl":1,"rules":[{"a":"17","n":"c"}]},{"id":"p_prov","kind":"item","fr":"Provisions et produits constatés d'avance","ar":"مؤونات ومنتوجات مثبتة مسبقاً","lvl":1,"rules":[{"a":"131","n":"c","signed":true},{"a":"132","n":"c","signed":true},{"a":"138","n":"c","signed":true},{"a":"153","n":"c"},{"a":"156","n":"c"},{"a":"158","n":"c"}]},{"id":"p_t2","kind":"sum","fr":"TOTAL PASSIFS NON-COURANTS II","ar":"مجموع الخصوم غير الجارية II","lvl":0,"of":["p_emprunts","p_imp_nc","p_autres_nc","p_prov"]},{"id":"p_c","kind":"header","fr":"PASSIFS COURANTS","ar":"الخصوم الجارية","lvl":0},{"id":"p_four","kind":"item","fr":"Fournisseurs et comptes rattachés","ar":"الموردون والحسابات الملحقة","lvl":1,"rules":[{"a":"40","n":"c","split":true}]},{"id":"p_imp","kind":"item","fr":"Impôts","ar":"الضرائب","lvl":1,"rules":[{"a":"44","n":"c","split":true}]},{"id":"p_autres","kind":"item","fr":"Autres dettes","ar":"ديون أخرى","lvl":1,"rules":[{"a":"41","n":"c","split":true},{"a":"42","n":"c","split":true},{"a":"43","n":"c","split":true},{"a":"45","n":"c","split":true},{"a":"46","n":"c","split":true},{"a":"48","n":"c","split":true},{"a":"52","n":"c","split":true}]},{"id":"p_tresor","kind":"item","fr":"Trésorerie Passif","ar":"خزينة الخصوم","lvl":1,"rules":[{"a":"51","n":"c","split":true}]},{"id":"p_t3","kind":"sum","fr":"TOTAL PASSIFS COURANTS III","ar":"مجموع الخصوم الجارية III","lvl":0,"of":["p_four","p_imp","p_autres","p_tresor"]},{"id":"p_total","kind":"sum","fr":"TOTAL GENERAL PASSIF","ar":"المجموع العام للخصوم","lvl":0,"of":["p_t1","p_t2","p_t3"]}]},"tcr":{"title_fr":"COMPTE DE RESULTAT (PAR NATURE)","title_ar":"جدول حسابات النتائج (حسب الطبيعة)","cols":["val"],"lines":[{"id":"x_ca","kind":"item","fr":"Chiffre d'affaires","ar":"رقم الأعمال","lvl":0,"rules":[{"a":"70","n":"c","rev":["709"]}]},{"id":"x_var","kind":"item","fr":"Variation stocks produits finis et en-cours","ar":"تغير مخزونات المنتجات التامة والقيد التنفيذ","lvl":0,"rules":[{"a":"72","n":"c","signed":true}]},{"id":"x_immo","kind":"item","fr":"Production immobilisée","ar":"الإنتاج المثبّت","lvl":0,"rules":[{"a":"73","n":"c"}]},{"id":"x_sub","kind":"item","fr":"Subventions d'exploitation","ar":"إعانات الاستغلال","lvl":0,"rules":[{"a":"74","n":"c"}]},{"id":"x_prod","kind":"sum","fr":"I - Production de l'exercice","ar":"I - إنتاج السنة المالية","lvl":0,"of":["x_ca","x_var","x_immo","x_sub"]},{"id":"x_achats","kind":"item","fr":"Achats consommés","ar":"المشتريات المستهلكة","lvl":0,"rules":[{"a":"60","n":"d","sign":-1,"rev":["603","609"]}]},{"id":"x_serv","kind":"item","fr":"Services extérieurs et autres consommations","ar":"الخدمات الخارجية والاستهلاكات الأخرى","lvl":0,"rules":[{"a":"61","n":"d","sign":-1,"rev":["619"]},{"a":"62","n":"d","sign":-1,"rev":["629"]}]},{"id":"x_conso","kind":"sum","fr":"II - Consommation de l'exercice","ar":"II - استهلاك السنة المالية","lvl":0,"of":["x_achats","x_serv"]},{"id":"x_va","kind":"calc","fr":"III - VALEUR AJOUTEE D'EXPLOITATION (I - II)","ar":"III - القيمة المضافة للاستغلال","lvl":0,"terms":["+x_prod","+x_conso"]},{"id":"x_pers","kind":"item","fr":"Charges de personnel","ar":"أعباء المستخدمين","lvl":0,"rules":[{"a":"63","n":"d","sign":-1}]},{"id":"x_impt","kind":"item","fr":"Impôts, taxes et versements assimilés","ar":"الضرائب والرسوم والمدفوعات المماثلة","lvl":0,"rules":[{"a":"64","n":"d","sign":-1}]},{"id":"x_ebe","kind":"calc","fr":"IV - EXCEDENT BRUT D'EXPLOITATION","ar":"IV - الفائض الإجمالي عن الاستغلال","lvl":0,"terms":["+x_va","+x_pers","+x_impt"]},{"id":"x_aop","kind":"item","fr":"Autres produits opérationnels","ar":"منتوجات عملياتية أخرى","lvl":0,"rules":[{"a":"75","n":"c"}]},{"id":"x_aco","kind":"item","fr":"Autres charges opérationnelles","ar":"أعباء عملياتية أخرى","lvl":0,"rules":[{"a":"65","n":"d","sign":-1}]},{"id":"x_dot","kind":"item","fr":"Dotations aux amortissements et aux provisions","ar":"المخصصات للاهتلاكات والمؤونات","lvl":0,"rules":[{"a":"681","n":"d","sign":-1},{"a":"682","n":"d","sign":-1},{"a":"685","n":"d","sign":-1}]},{"id":"x_rep","kind":"item","fr":"Reprise sur pertes de valeur et provisions","ar":"استرجاع عن خسائر القيمة والمؤونات","lvl":0,"rules":[{"a":"781","n":"c"},{"a":"785","n":"c"}]},{"id":"x_ro","kind":"calc","fr":"V - RESULTAT OPERATIONNEL","ar":"V - النتيجة العملياتية","lvl":0,"terms":["+x_ebe","+x_aop","+x_aco","+x_dot","+x_rep"]},{"id":"x_pf","kind":"item","fr":"Produits financiers","ar":"المنتوجات المالية","lvl":0,"rules":[{"a":"76","n":"c"},{"a":"786","n":"c"}]},{"id":"x_cf","kind":"item","fr":"Charges financières","ar":"الأعباء المالية","lvl":0,"rules":[{"a":"66","n":"d","sign":-1},{"a":"686","n":"d","sign":-1}]},{"id":"x_rf","kind":"calc","fr":"VI - RESULTAT FINANCIER","ar":"VI - النتيجة المالية","lvl":0,"terms":["+x_pf","+x_cf"]},{"id":"x_rao","kind":"calc","fr":"VII - RESULTAT ORDINAIRE AVANT IMPOTS (V + VI)","ar":"VII - النتيجة العادية قبل الضرائب","lvl":0,"terms":["+x_ro","+x_rf"]},{"id":"x_ie","kind":"item","fr":"Impôts exigibles sur résultats ordinaires","ar":"ضرائب واجبة على النتائج العادية","lvl":0,"rules":[{"a":"695","n":"d","sign":-1,"signed":true},{"a":"698","n":"d","sign":-1,"signed":true}]},{"id":"x_id","kind":"item","fr":"Impôts différés (Variations) sur résultats ordinaires","ar":"ضرائب مؤجلة (تغيرات) على النتائج العادية","lvl":0,"rules":[{"a":"692","n":"d","sign":-1,"signed":true},{"a":"693","n":"d","sign":-1,"signed":true}]},{"id":"x_tp","kind":"sum","fr":"TOTAL DES PRODUITS DES ACTIVITES ORDINAIRES","ar":"مجموع منتوجات الأنشطة العادية","lvl":0,"of":["x_ca","x_var","x_immo","x_sub","x_aop","x_rep","x_pf"]},{"id":"x_tc","kind":"sum","fr":"TOTAL DES CHARGES DES ACTIVITES ORDINAIRES","ar":"مجموع أعباء الأنشطة العادية","lvl":0,"of":["x_achats","x_serv","x_pers","x_impt","x_aco","x_dot","x_cf","x_ie","x_id"]},{"id":"x_rn","kind":"calc","fr":"VIII - RESULTAT NET DES ACTIVITES ORDINAIRES","ar":"VIII - النتيجة الصافية للأنشطة العادية","lvl":0,"terms":["+x_tp","+x_tc"]},{"id":"x_ep","kind":"item","fr":"Eléments extraordinaires (produits) (à préciser)","ar":"عناصر غير عادية (منتوجات)","lvl":0,"rules":[{"a":"77","n":"c"}]},{"id":"x_ec","kind":"item","fr":"Eléments extraordinaires (charges) (à préciser)","ar":"عناصر غير عادية (أعباء)","lvl":0,"rules":[{"a":"67","n":"d","sign":-1}]},{"id":"x_rex","kind":"calc","fr":"IX - RESULTAT EXTRAORDINAIRE","ar":"IX - النتيجة غير العادية","lvl":0,"terms":["+x_ep","+x_ec"]},{"id":"x_net","kind":"calc","fr":"X - RESULTAT NET DE L'EXERCICE","ar":"X - النتيجة الصافية للسنة المالية","lvl":0,"terms":["+x_rn","+x_rex"]}]},"group_accounts":{"10":"حساب مجمِّع: فرِّعه إلى 101 (رأس المال الصادر) أو 106 (الاحتياطيات) ليُوضع في بنده الرسمي","28":"حساب مجمِّع: فرِّعه إلى 280 (معنوية) أو 281 (عينية) ليُخصم من التثبيت المقابل","12":"تحسب الأداة النتيجة من حسابات الصنفين 6 و7، فلا يُدخَل الحساب 12 معها","107":"فارق المعادلة: خاص بالقوائم الموحدة ولا بند له في الشكل الفردي","108":"حساب المستغل: خاص بالمؤسسات الفردية ولم يُحدَّد بنده هنا","133":"الضرائب المؤجلة عن الأصول: لا بند لها في الشكل المنقول هنا","18":"حسابات الارتباط بين المؤسسات: لم يُحدَّد بندها هنا (تُلغى عادة عند التجميع)","269":"مبالغ الدفع المتبقية على سندات مساهمة غير مسددة: لم يُحدَّد بندها هنا","279":"مبالغ الدفع المتبقية على سندات مثبتة غير مسددة: لم يُحدَّد بندها هنا","38":"المشتريات المخزنة: لم يُحدَّد بندها هنا ويلزم تأكيدها من مرجع رسمي","47":"حساب انتقالي أو انتظاري: يُفترض تسويته قبل إعداد القوائم","58":"تحويلات داخلية: حساب وسيط يُفترض تصفيته قبل إعداد القوائم"},"source":{"text":"Arrêté du 26 juillet 2008 (annexes: bilan, compte de résultat par nature), d'après une copie dans un mémoire universitaire","verified_against_official_text":false,"omitted":"lignes réservées aux états consolidés; colonne Note; tableau des flux de trésorerie; variation des capitaux propres","inferred":["الحسابات 61 و62 و64 و65 و75 و67 و77: بحسب اسم الحساب واسم البند","الحسابان 686 و786 في الأعباء والمنتوجات المالية، و681 و682 و685 في المخصصات، و781 و785 في الاسترجاعات","الحسابان 692 و693 في الضرائب المؤجلة، و695 و698 في الضرائب الواجبة","التثبيتات في شكل امتياز (22) ضمن التثبيتات العينية، وخسائر القيمة (29x) تُخصم في عمود الاهتلاكات والمؤونات","الحسابات 42 و43 و45 و46: الرصيد المدين في مدينون آخرون والدائن في ديون أخرى","الحساب 48: الأعباء المعاينة مسبقاً في أصول جارية أخرى، وغيرها في ديون أخرى","الحسابات 13x و15x في مؤونات ومنتوجات مثبتة مسبقاً (عدا 134 و155 في الضرائب)، و17 في ديون أخرى غير جارية","الحسابان 104 و105 في فوارق إعادة التقييم، والحساب 109 يُخصم من رأس المال","الحساب 52 في التوظيفات (مدين) أو ديون أخرى (دائن)، والحساب 59 يُخصم من التوظيفات"],"guides":["plan-comptable-scf-algerie-ar.pdf (Winalco): قائمة الحسابات وتسميتها، وتشير إلى القرار المؤرخ في 26 جويلية 2008 (الجريدة الرسمية رقم 19، 25 مارس 2009)","Guide_SCF_Algerien_Mehana.pdf: دليل عام؛ لم أجد فيه شرحاً لكل حساب، وملحق مدونته المبسطة يخالف المدونة الرسمية في بعض الأرقام فلم أعتمده"]}}};</script>
 <script>
 (async function(){
 if(!window.SCFEngine)throw new Error('تعذّر تحميل ملف المحرك (statements.js). افتح الموقع عبر رابطه، وليس كملف محلي. وللعرض بلا خادم استعمل ملف scf-learn-offline.html.');
-const {buildStatements}=window.SCFEngine;
+
 const content=window.SCF_DATA || await fetch('/api/content',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('الخادم أعاد الحالة '+r.status);return r.json()}).catch(e=>{throw new Error('تعذّر تحميل المحتوى من الخادم. إن فتحتَ الملف مباشرة من الحاسوب فافتح الموقع عبر رابطه، وإن كان الخادم قد نام فانتظر نحو دقيقة ثم أعد تحميل الصفحة. ('+(e&&e.message||e)+')')});
 // Keep data interpolated in HTML separate from user-entered field values.
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
@@ -645,7 +1357,12 @@ $('#tabs').addEventListener('click',e=>{
   const inFs=b.dataset.v.startsWith('fs-');
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   fsGroup.classList.toggle('has-on',inFs);
-  if(inFs){setGroup(true);$('#v-'+b.dataset.v+' .fs-slot').appendChild(fsEditor)}
+  financial.close();
+  if(inFs){
+    setGroup(true);
+    $('#v-'+b.dataset.v+' .fs-slot').appendChild(fsEditor);
+    financial.switchTo(b.dataset.v==='fs-bil'?'balance':'income');
+  }
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);sheet.classList.remove('open');
   closeDrawer();
   navigate(routes[b.dataset.v]);
@@ -703,8 +1420,7 @@ $('#jeBox').addEventListener('click',({target:t})=>{
   else if(t.id==='jeSol')set(lines,OPS[cur][2]);
   else if(t.id==='jeRst')blank();
   else if(t.id==='jePost'){
-    preview=lines.filter(l=>l.v).map(({c,s,v})=>({c,s,v}));
-    chooseYear(0);
+    financial.preview(lines);
     $('#tabs [data-v="fs-bil"]').click();
     goTo($('#outBil'));
     return;
@@ -717,83 +1433,7 @@ bind($('#jeBox'),()=>lines,rJE,updateJE);
 blank();
 rJE();
 
-/* financial statements builder */
-
-const years=[[],[]];
-let year=0,preview=[];
-const yearNames=['N','N-1'];
-set(years[0],TB);
-function chooseYear(i){
-  year=i;
-  ['current','prior'].forEach((id,j)=>{
-    $('#'+id).setAttribute('aria-pressed',String(i===j));
-    $('#'+id).classList.toggle('on',i===j);
-  });
-  rFS();
-}
-function rFS(){
-  $('#yearNote').textContent='تعديل ميزان السنة '+yearNames[year]+'. أرصدة السنتين مستقلة. المبالغ بالدينار الجزائري.';
-  $('#fsBox').innerHTML=years[year].map((l,i)=>rowH(l,i,'fs')).join('')+
-    '<div id="fsTotal" class="tot" role="status"></div>';
-  updateFS();
-}
-const money=c=>c==null?'—':c<0?'('+fmt(-c/100)+')':fmt(c/100);
-function table(layout,current,prior){
-  const assets=layout.cols.length>1;
-  return `<div class="scroll"><table class="stmt"><caption>${layout.title_fr}<small>${layout.title_ar}</small></caption>
-    <thead><tr><th>Libellé · البند</th>${assets?'<th>Brut</th><th>Amort./Prov.</th><th>Net N</th>':'<th>N</th>'}<th dir="ltr">${assets?'Net ':''}N-1</th></tr></thead><tbody>`+
-    current.rows.map(r=>{
-      const prev=prior?.by[r.id]?.[assets?'net':'val'];
-      const cells=r.kind==='header'?`<td colspan="${layout.cols.length+1}"></td>`:
-        [...layout.cols.map(c=>r[c]),prev].map(v=>`<td class="n" dir="ltr">${money(v)}</td>`).join('');
-      return `<tr class="k-${r.kind} lv${r.lvl}${r.kind==='item'&&!r.covered?' na':''}"><td>${r.fr}<small>${r.ar}</small></td>${cells}</tr>`;
-    }).join('')+'</tbody></table></div>';
-}
-function updateFS(){
-  const inputs=[[...years[0],...preview],years[1]];
-  const states=inputs.map(rows=>evaluate(rows));
-  const [R,P]=inputs.map((rows,i)=>i===1 && states[i].empty?null:buildStatements(ST,rows.filter(l=>l.c&&!l.error)));
-  const state=states[year];
-  $('#fsTotal').className='tot '+(state.balanced?'ok':state.invalid||!state.empty?'bad':'');
-  $('#fsTotal').textContent=`${yearNames[year]} · مدين ${money(state.debit)} — دائن ${money(state.credit)} · ${state.invalid?'صحّح الحسابات والمبالغ':state.empty?'أدخل الأرصدة':state.balanced?'متوازن':'غير متوازن'}`;
-  const notes=[];
-  for(const [i,r] of [R,P].entries()){
-    const prefix=yearNames[i]+' · ';
-    if(states[i].invalid)notes.push(prefix+'يوجد إدخال غير صالح. القوائم غير مكتملة.');
-    if(!r)continue;
-    if(inputs[i].some(l=>['120','129'].includes(l.c)&&l.v))notes.push(prefix+'رصيد بعد الإقفال. لا يمكن استنتاج تفاصيل حساب النتائج من رصيد النتيجة وحده.');
-    if(states[i].empty)notes.push(prefix+'أدخل الأرصدة لعرض النتائج.');
-    if(!r.checks.tbBalanced)notes.push(prefix+'ميزان المراجعة غير متوازن، الفرق '+money(Math.abs(r.totals.D-r.totals.K)));
-    if(!r.checks.bilanBalanced)notes.push(prefix+'الأصول لا تساوي الخصوم، الفرق '+money(Math.abs(r.assets-r.liabilities)));
-    for(const u of [...r.unmapped,...r.warnings])notes.push(prefix+u.code+' — '+u.reason);
-  }
-  const diag=notes.length?`<div class="tot bad">${notes.join('<br>')}</div>`:'';
-  const details=preview.length?`<div class="tot">معاينة القيد المضاف إلى السنة N · ${preview.map(l=>l.c+' '+(l.s==='d'?'مدين':'دائن')+' '+fmt(l.v)).join('، ')} <button data-undo class="chip">إلغاء المعاينة</button></div>`:'';
-  const foot='<p class="why">المبالغ بالدينار الجزائري. للتدريب على إعداد القوائم المالية. الشكل من ملحقات قرار 26 جويلية 2008 كما نُقلت في مرجع جامعي. الترجمة غير رسمية. أضف أرصدة N-1 للمقارنة. تُعرض القيم السالبة بين قوسين.</p>';
-  const net='النتيجة الصافية للسنة المالية '+money(R.result);
-  $('#outTcr').innerHTML=details+diag+table(ST.tcr,R.tcr,P?.tcr)+(notes.length?'':`<div class="tot">${net}</div>`)+foot;
-  $('#outBil').innerHTML=details+diag+table(ST.bilan_actif,R.actif,P?.actif)+table(ST.bilan_passif,R.passif,P?.passif)+(notes.length?'':'<div class="tot ok">الأصول = الخصوم</div>')+foot;
-  $('#fsPrint').disabled=states.some(s=>s.invalid)||states[0].empty;
-}
-$('#current').onclick=()=>chooseYear(0);
-$('#prior').onclick=()=>chooseYear(1);
-$('#fsPrint').onclick=()=>window.print();
-$('#fsLoad').onclick=()=>{set(years[year],TB);rFS()};
-$('#fsClear').onclick=()=>{
-  if(years[year].length&&!confirm('إفراغ أرصدة السنة '+yearNames[year]+'؟'))return;
-  years[year]=[];
-  rFS();
-};
-$('#fsAdd').onclick=()=>{
-  years[year].push(blankRow());
-  rFS();
-  $('#fsBox').querySelectorAll('[data-f="c"]')[years[year].length-1].focus();
-};
-document.addEventListener('click',e=>{
-  if(e.target.closest('[data-undo]')){preview=[];updateFS()}
-});
-bind($('#fsBox'),()=>years[year],rFS,updateFS);
-rFS();
+const financial=window.SCFFinancial({ST,TB,ALL,X,esc,fmt,nz,goTo});
 
 /* learning mode: أسئلة مصاغة يدوياً + أسئلة تُولَّد من المدونة كلها (اسم، رقم، وظيفة) */
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -922,6 +1562,6 @@ function restoreRoute(){
 window.addEventListener('hashchange',restoreRoute);
 if(location.hash)restoreRoute();
 })();
-</script>
+</script></script>
 </body>
 </html>
