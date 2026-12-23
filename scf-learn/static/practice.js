@@ -32,6 +32,25 @@ function matchAccounts(accounts,value){
   return accounts.filter(({a})=>normalizeSearch(a.slice(0,3).join(' ').replaceAll('&#39;',"'")).includes(term));
 }
 
+// Practice suggestions include plausible accounts from the transaction's
+// context. They never restrict the codes accepted by the free editor.
+const relatedJournalCodes={
+  'بيع بالأجل':['40','41','411','413','419','4457','512','530','70','700','701','706','708','709'],
+  'تحصيل من زبون':['40','401','41','411','413','416','419','51','511','512','530'],
+  'تغذية الصندوق':['51','511','512','515','53','530','54','58','581','588'],
+  'تسديد مورد بشيك':['40','401','403','404','409','411','51','511','512','530'],
+  'قسط الاهتلاك':['20','21','215','218','28','280','281','2815','2818','29','2915','68','681','6811','685'],
+  'تسوية المخزون':['30','31','32','35','38','380','39','390','60','600','601','603','72','723'],
+  'شراء بضاعة برسم':['30','31','38','380','381','40','401','403','408','409','44','445','4456','4457','512','530','60','600','601','609'],
+  'دفع الأجور والاشتراكات':['42','421','425','427','428','43','431','432','438','44','442','447','51','512','530','63','631','635']
+};
+function journalAccounts(accounts,exercise){
+  if(!exercise)return accounts;
+  const codes=new Set([...(relatedJournalCodes[exercise[0]]||[]),...exercise[2].map(([code])=>code)]);
+  // Return a stable chart-of-accounts order without revealing the solution.
+  return accounts.filter(({a})=>codes.has(a[0]));
+}
+
 function evaluate(lines,solution) {
   const key = rows => {
     const sums = new Map();
@@ -57,6 +76,6 @@ function evaluate(lines,solution) {
   const balanced=!invalid && !empty && !noEffect && debit===credit;
   return {debit,credit,invalid,empty,noEffect,balanced,correct:balanced && !!solution && key(lines)===key(solution)};
 }
-root.SCFPractice={digits,amount,evaluate,matchAccounts};
+root.SCFPractice={digits,amount,evaluate,matchAccounts,journalAccounts};
 if(typeof module!=='undefined' && module.exports) module.exports=root.SCFPractice;
 })(typeof window!=='undefined'?window:globalThis);

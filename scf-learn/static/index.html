@@ -325,7 +325,20 @@ main{padding:16px}
 <section class="view" id="v-lm" hidden><h1>وضع التعلم</h1><p class="sub">أسئلة قصيرة عن حسابات المدونة كلها، مع تلميح وتفسير بعد كل إجابة. اختر المجال وعدد الأسئلة ثم ابدأ.</p><div id="lmBox" class="panel"></div></section>
 </main>
 </div></div>
-<datalist id="accounts"></datalist>
+<dialog id="jeDialog" class="account-dialog" aria-labelledby="jeDialogTitle">
+  <div class="fs-heading"><h2 id="jeDialogTitle">اختيار حساب</h2><button id="jeClose" class="chip" aria-label="إغلاق نافذة الحسابات">إغلاق</button></div>
+  <p id="jePickerContext" class="mut"></p>
+  <div id="jeScope" class="chips" role="group" aria-label="نطاق الحسابات">
+    <button class="chip" id="jeRelated" aria-pressed="true">حسابات العملية</button>
+    <button class="chip" id="jeAll" aria-pressed="false">جميع الحسابات</button>
+  </div>
+  <div class="picker-controls">
+    <input id="jeSearch" type="search" placeholder="رقم الحساب أو اسمه" aria-label="البحث عن حساب القيد" autocomplete="off">
+    <select id="jeClass" aria-label="تصفية حسابات القيد حسب الصنف"></select>
+  </div>
+  <p id="jeCount" class="mut xs" role="status"></p>
+  <div id="jePickList" class="pick-list"></div>
+</dialog>
 <div class="sheet" id="sheet" role="dialog" aria-label="تفاصيل الحساب"></div>
 <script src="/static/errors.js"></script>
 <script src="/static/statements.js"></script>

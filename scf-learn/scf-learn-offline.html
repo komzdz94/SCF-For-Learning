@@ -348,12 +348,18 @@ a{color:var(--teal)}
 #fsAdd{margin-top:14px;color:var(--teal)}
 #fsTotal{margin-bottom:0;font-size:14px}
 .output-warnings{display:none}
-#fsDialog{width:min(620px,94vw);max-width:100%;max-height:88vh;max-height:88dvh;padding:22px;border-radius:22px;
+#fsDialog,.account-dialog{width:min(620px,94vw);max-width:100%;max-height:88vh;max-height:88dvh;padding:22px;border-radius:22px;
   background:#151a23;color:var(--text);border:1px solid var(--line2);box-shadow:var(--shadow);overscroll-behavior:contain}
-#fsDialog::backdrop{background:#050913aa;backdrop-filter:blur(4px)}
-.light #fsDialog{background:#fff}
-#fsDialog .fs-heading{flex-wrap:nowrap}
-#fsClose{flex:none}
+#fsDialog::backdrop,.account-dialog::backdrop{background:#050913aa;backdrop-filter:blur(4px)}
+.light #fsDialog,.light .account-dialog{background:#fff}
+#fsDialog .fs-heading,.account-dialog .fs-heading{flex-wrap:nowrap}
+#fsClose,#jeClose{flex:none}
+#jeScope{margin-block:12px}
+#jeScope[hidden]{display:none}
+#jePickList .pick-item,#jeBox .row input,#jeBox .row select,#jeBox .account-select{min-height:44px}
+#jePickerContext{font-size:14px;margin:0 0 12px}
+#jeCount{margin-block:0 8px}
+#jeClass{max-width:48%}
 .picker-controls{display:flex;gap:8px;margin-bottom:14px}
 .picker-controls input{flex:1;min-width:0}
 .pick-list{display:grid;gap:5px;max-height:52vh;max-height:52dvh;overflow:auto;overscroll-behavior:contain;padding:4px}
@@ -370,14 +376,16 @@ a{color:var(--teal)}
   #fsBox .row-titles{display:none}
   .fs-summary>div{padding:10px}
   .fs-summary{gap:8px}
-  #fsDialog input,#fsDialog select{font-size:16px}
+  #fsDialog input,#fsDialog select,.account-dialog input,.account-dialog select{font-size:16px}
 }
 @media(max-width:600px){
   .fs-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fs-summary>div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .fs-summary small{font-size:12px}
   #fsSummary b{font-size:15px}
-  #fsDialog{padding:16px}
+  #fsDialog,.account-dialog{padding:16px}
+  #jeClass{max-width:100%;min-height:44px}
+  #jeBox .row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto}
   .picker-controls{flex-direction:column}
   .picker-controls input{flex:auto}
   .fs-toolbar>.chips:not(.period){display:grid;grid-template-columns:1fr 1fr;width:100%}
@@ -388,7 +396,7 @@ a{color:var(--teal)}
   #fsBox .remove-row{font-size:12px}
 }
 @media(max-width:380px){
-  #fsBox .row{grid-template-columns:1fr 1fr}
+  #fsBox .row,#jeBox .row{grid-template-columns:1fr 1fr}
 }
 @media print{.output-warnings{display:block}}
 
@@ -518,7 +526,20 @@ body:has(.sheet.open),body.side-open{overflow:hidden}
 <section class="view" id="v-lm" hidden><h1>وضع التعلم</h1><p class="sub">أسئلة قصيرة عن حسابات المدونة كلها، مع تلميح وتفسير بعد كل إجابة. اختر المجال وعدد الأسئلة ثم ابدأ.</p><div id="lmBox" class="panel"></div></section>
 </main>
 </div></div>
-<datalist id="accounts"></datalist>
+<dialog id="jeDialog" class="account-dialog" aria-labelledby="jeDialogTitle">
+  <div class="fs-heading"><h2 id="jeDialogTitle">اختيار حساب</h2><button id="jeClose" class="chip" aria-label="إغلاق نافذة الحسابات">إغلاق</button></div>
+  <p id="jePickerContext" class="mut"></p>
+  <div id="jeScope" class="chips" role="group" aria-label="نطاق الحسابات">
+    <button class="chip" id="jeRelated" aria-pressed="true">حسابات العملية</button>
+    <button class="chip" id="jeAll" aria-pressed="false">جميع الحسابات</button>
+  </div>
+  <div class="picker-controls">
+    <input id="jeSearch" type="search" placeholder="رقم الحساب أو اسمه" aria-label="البحث عن حساب القيد" autocomplete="off">
+    <select id="jeClass" aria-label="تصفية حسابات القيد حسب الصنف"></select>
+  </div>
+  <p id="jeCount" class="mut xs" role="status"></p>
+  <div id="jePickList" class="pick-list"></div>
+</dialog>
 <div class="sheet" id="sheet" role="dialog" aria-label="تفاصيل الحساب"></div>
 <script>
 (function(){
@@ -655,6 +676,25 @@ function matchAccounts(accounts,value){
   return accounts.filter(({a})=>normalizeSearch(a.slice(0,3).join(' ').replaceAll('&#39;',"'")).includes(term));
 }
 
+// Practice suggestions include plausible accounts from the transaction's
+// context. They never restrict the codes accepted by the free editor.
+const relatedJournalCodes={
+  'بيع بالأجل':['40','41','411','413','419','4457','512','530','70','700','701','706','708','709'],
+  'تحصيل من زبون':['40','401','41','411','413','416','419','51','511','512','530'],
+  'تغذية الصندوق':['51','511','512','515','53','530','54','58','581','588'],
+  'تسديد مورد بشيك':['40','401','403','404','409','411','51','511','512','530'],
+  'قسط الاهتلاك':['20','21','215','218','28','280','281','2815','2818','29','2915','68','681','6811','685'],
+  'تسوية المخزون':['30','31','32','35','38','380','39','390','60','600','601','603','72','723'],
+  'شراء بضاعة برسم':['30','31','38','380','381','40','401','403','408','409','44','445','4456','4457','512','530','60','600','601','609'],
+  'دفع الأجور والاشتراكات':['42','421','425','427','428','43','431','432','438','44','442','447','51','512','530','63','631','635']
+};
+function journalAccounts(accounts,exercise){
+  if(!exercise)return accounts;
+  const codes=new Set([...(relatedJournalCodes[exercise[0]]||[]),...exercise[2].map(([code])=>code)]);
+  // Return a stable chart-of-accounts order without revealing the solution.
+  return accounts.filter(({a})=>codes.has(a[0]));
+}
+
 function evaluate(lines,solution) {
   const key = rows => {
     const sums = new Map();
@@ -680,7 +720,7 @@ function evaluate(lines,solution) {
   const balanced=!invalid && !empty && !noEffect && debit===credit;
   return {debit,credit,invalid,empty,noEffect,balanced,correct:balanced && !!solution && key(lines)===key(solution)};
 }
-root.SCFPractice={digits,amount,evaluate,matchAccounts};
+root.SCFPractice={digits,amount,evaluate,matchAccounts,journalAccounts};
 if(typeof module!=='undefined' && module.exports) module.exports=root.SCFPractice;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
@@ -1489,82 +1529,87 @@ sheet.addEventListener('click',e=>{if(e.target.closest('#close'))close();else if
 const ALL=C.flatMap((k,i)=>k.a.map((a,j)=>({i,j,a})));
 const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),X=c=>ALL.find(x=>x.a[0]===c);
 
-const {digits,amount,evaluate,matchAccounts}=window.SCFPractice;
+const {digits,amount,evaluate,matchAccounts,journalAccounts}=window.SCFPractice;
 const set=(rows,source)=>rows.splice(0,rows.length,...source.map(([c,s,v])=>({c,s,v})));
 const blankRow=(s='d')=>({c:'',s,v:0});
 const search=(value,limit=12)=>matchAccounts(ALL,value).slice(0,limit);
-function suggest(value){
-  const choices=search(value).map(({a})=>new Option(a[1]+' · '+a[2],a[0]));
-  $('#accounts').replaceChildren(...choices);
-}
-function rowH(l,n,group){
-  const id=group+'-'+n;
-  const code=X(l.c);
-  return `<div class="row">
-    <div class="field"><input list="accounts" autocomplete="off" placeholder="رقم الحساب أو اسمه" value="${esc(l.search??l.c)}" data-n="${n}" data-f="c" aria-label="الحساب" aria-describedby="${id}-name" aria-invalid="${!!l.accountError}">
-    <small id="${id}-name" class="account-name">${l.accountError||code?.a[1]||''}</small></div>
-    <select data-n="${n}" data-f="s" aria-label="الجهة"><option value="d"${l.s==='d'?' selected':''}>مدين</option><option value="c"${l.s==='c'?' selected':''}>دائن</option></select>
-    <div class="field"><input type="text" inputmode="decimal" autocomplete="off" value="${esc(l.raw??fmt(l.v))}" data-n="${n}" data-f="v" aria-label="المبلغ" aria-describedby="${id}-error" aria-invalid="${!!l.error}">
+function rowH(l,n){
+  const id='je-'+n,code=X(l.c)?.a;
+  return `<div class="row" data-je-row="${n}">
+    <div class="field"><button class="account-select" data-n="${n}" data-f="c" aria-haspopup="dialog" aria-label="${code?'تغيير الحساب '+code[0]+' '+code[1]:'اختيار حساب للسطر '+(n+1)}">
+    ${code?'<b dir="ltr">'+code[0]+'</b><span>'+code[1]+'</span>':'<span>اختر حساباً</span>'}<i aria-hidden="true"></i></button></div>
+    <select data-n="${n}" data-f="s" aria-label="الجهة للسطر ${n+1}"><option value="d"${l.s==='d'?' selected':''}>مدين</option><option value="c"${l.s==='c'?' selected':''}>دائن</option></select>
+    <div class="field"><input type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(l.raw??(l.v?fmt(l.v):''))}" data-n="${n}" data-f="v" aria-label="المبلغ للسطر ${n+1}" aria-describedby="${id}-error" aria-invalid="${!!l.error}">
     <small id="${id}-error" role="alert">${l.error||''}</small></div>
     <button class="chip" data-del="${n}" aria-label="حذف السطر ${n+1}">حذف</button></div>`;
 }
-function bind(box,getRows,render,update){
-  box.addEventListener('focusin',({target:t})=>{
-    if(t.dataset.f==='c'){suggest('');t.select()}
-    if(t.dataset.f==='v')t.select();
-  });
-  box.addEventListener('input',({target:t})=>{
-    const row=getRows()[t.dataset.n];
-    if(!row)return;
-    const name=t.parentElement.querySelector('small');
-    if(t.dataset.f==='v'){
-      const result=amount(t.value);
-      row.raw=t.value;
-      row.v=result.v;
-      row.error=result.error;
-      name.textContent=row.error||'';
-      t.setAttribute('aria-invalid',String(!!row.error));
-    }else if(t.dataset.f==='c'){
-      const code=digits(t.value.trim());
-      suggest(code);
-      row.search=t.value;
-      row.c=X(code)?code:'';
-      row.accountError=code && !row.c?'اختر حساباً من الاقتراحات':'';
-      name.textContent=row.accountError||X(row.c)?.a[1]||'';
-      t.setAttribute('aria-invalid',String(!!row.accountError));
-    }else if(t.dataset.f==='s')row.s=t.value;
-    else return;
-    update();
-  });
-  box.addEventListener('keydown',e=>{
-    const input=e.target;
-    if(e.key!=='Enter'||input.dataset.f!=='c'||!input.value.trim())return;
-    const first=search(input.value,1)[0];
-    if(!first)return;
-    e.preventDefault();
-    input.value=first.a[0];
-    input.dispatchEvent(new Event('input',{bubbles:true}));
-    input.closest('.row').querySelector('[data-f="v"]').focus();
-  });
-  box.addEventListener('focusout',({target:t})=>{
-    const row=getRows()[t.dataset.n];
-    if(!row)return;
-    if(t.dataset.f==='v'&&!row.error){
-      delete row.raw;
-      t.value=fmt(row.v);
-    }
-    if(t.dataset.f==='c'&&row.c){delete row.search;t.value=row.c}
-  });
-  box.addEventListener('click',e=>{
-    const b=e.target.closest('[data-del]');
-    if(!b)return;
-    const n=+b.dataset.del;
-    getRows().splice(n,1);
-    if(!getRows().length)blank();
-    render();
-    box.querySelectorAll('[data-f="c"]')[Math.max(0,n-1)]?.focus();
-  });
+
+const jeDialog=$('#jeDialog'),jeSearch=$('#jeSearch'),jeList=$('#jePickList'),jeClass=$('#jeClass');
+let jeTarget=-1,jeScope='related',jeOrigin=null;
+const scopePreferences=new Map();
+function refreshJEPicker(){
+  const exercise=OPS[cur],related=exercise&&jeScope==='related';
+  const pool=related?journalAccounts(ALL,exercise):ALL;
+  const allowed=[...new Set(pool.map(({a})=>a[0][0]))];
+  const filter=jeClass.value;
+  jeClass.innerHTML='<option value="">كل الأصناف</option>'+C.filter(k=>allowed.includes(String(k.n))).map(k=>'<option value="'+k.n+'">'+k.n+' · '+k.ar+'</option>').join('');
+  jeClass.value=allowed.includes(filter)?filter:'';
+  $('#jeScope').hidden=!exercise;
+  for(const [scope,id] of [['related','#jeRelated'],['all','#jeAll']]){
+    $(id).setAttribute('aria-pressed',String(jeScope===scope));
+    $(id).classList.toggle('on',jeScope===scope);
+  }
+  const matches=matchAccounts(pool.filter(({a})=>!jeClass.value||a[0][0]===jeClass.value),jeSearch.value);
+  const selected=lines[jeTarget]?.c;
+  $('#jeCount').textContent=matches.length+' حساباً';
+  jeList.innerHTML=matches.map(({a})=>`<button class="pick-item" data-code="${a[0]}" aria-pressed="${selected===a[0]}"><b>${a[0]}</b><span>${a[1]}<small dir="ltr">${a[2]}</small></span></button>`).join('')||
+    '<p class="mut">لا يوجد حساب مطابق. جرّب تغيير الصنف أو نطاق الحسابات.</p>';
+  jeList.scrollTop=0;
 }
+function openJEPicker(index,origin){
+  jeTarget=index;jeOrigin=origin;
+  const exercise=OPS[cur],suggested=journalAccounts(ALL,exercise);
+  jeScope=!exercise||scopePreferences.get(cur)==='all'||(lines[index]?.c&&!suggested.some(({a})=>a[0]===lines[index].c))?'all':'related';
+  $('#jeDialogTitle').textContent='اختيار حساب للسطر '+(index+1);
+  $('#jePickerContext').textContent=exercise?exercise[0]+' · اختر من الحسابات المرتبطة بالعملية أو جميع حسابات الدليل.':'قيد حر · جميع حسابات الأصناف 1 إلى 7.';
+  jeSearch.value='';jeClass.value='';
+  refreshJEPicker();
+  jeDialog.showModal();
+  jeSearch.focus();
+}
+function setJEScope(scope){
+  jeScope=scope;scopePreferences.set(cur,scope);jeClass.value='';refreshJEPicker();
+}
+$('#jeRelated').onclick=()=>setJEScope('related');
+$('#jeAll').onclick=()=>setJEScope('all');
+$('#jeClose').onclick=()=>jeDialog.close();
+jeDialog.addEventListener('close',()=>{if(jeOrigin?.isConnected)jeOrigin.focus({preventScroll:true})});
+jeSearch.oninput=refreshJEPicker;
+jeClass.onchange=refreshJEPicker;
+jeSearch.onkeydown=e=>{
+  const first=jeList.querySelector('[data-code]');
+  if(!first)return;
+  if(e.key==='Enter'){
+    e.preventDefault();
+    if(first.dataset.code===digits(jeSearch.value.trim())||jeList.querySelectorAll('[data-code]').length===1)first.click();
+    else first.focus();
+  }else if(e.key==='ArrowDown'){e.preventDefault();first.focus()}
+};
+jeList.onkeydown=e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();e.target.nextElementSibling?.focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();(e.target.previousElementSibling||jeSearch).focus()}
+};
+jeList.onclick=e=>{
+  const option=e.target.closest('[data-code]');
+  if(!option||!X(option.dataset.code))return;
+  const i=jeTarget;
+  if(!lines[i])lines.push(blankRow());
+  lines[i].c=option.dataset.code;
+  delete lines[i].accountError;delete lines[i].search;
+  // Keep the chosen debit/credit direction and amount when changing accounts.
+  jeOrigin=null;jeDialog.close();rJE();
+  $('#jeBox [data-je-row="'+i+'"] [data-f="v"]').focus();
+};
 
 /* tabs + search */
 const fsEditor=$('#fsEditor'),fsSub=$('#fsSub'),fsGroup=$('#fsGroup');
@@ -1575,6 +1620,7 @@ $('#tabs').addEventListener('click',e=>{
   const inFs=b.dataset.v.startsWith('fs-');
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   fsGroup.classList.toggle('has-on',inFs);
+  if(jeDialog.open){jeOrigin=null;jeDialog.close()}
   financial.close();
   if(inFs){
     setGroup(true);
@@ -1605,7 +1651,7 @@ const lines=[];
 let cur=-1;
 const attempts=new Map(),beforeSolution=new Map();
 const copyLines=()=>lines.map(l=>({...l}));
-const blank=()=>lines.splice(0,lines.length,blankRow(),blankRow('c'));
+const blank=()=>{const count=Math.max(2,OPS[cur]?.[2].length||2);lines.splice(0,lines.length,...Array.from({length:count},(_,i)=>blankRow(i===count-1?'c':'d')))};
 function explanation(row){
   const a=X(row.c)?.a;
   if(!a)return '';
@@ -1629,7 +1675,8 @@ function updateJE(){
 function rJE(){
   const exercise=OPS[cur];
   $('#jeBox').innerHTML=`<p>${exercise?exercise[1]:'قيد حرّ. اختر الحسابات والجهات وأدخل المبالغ.'}</p>`+
-    lines.map((l,i)=>rowH(l,i,'je')+'<p class="why" data-why></p>').join('')+
+    '<p class="why">'+(exercise?'اضغط على الحساب لاختيار حسابات العملية، أو وسّع البحث إلى جميع الأصناف.':'اضغط على الحساب واختر من الأصناف السبعة.')+'</p>'+
+    lines.map((l,i)=>rowH(l,i)+'<p class="why" data-why></p>').join('')+
     `<div class="chips"><button class="chip" id="jeAdd">إضافة سطر</button>
     ${exercise?'<button class="chip" id="jeSol">اعرض الحل النموذجي</button>':''}
     ${beforeSolution.has(cur)?'<button class="chip" id="jeRestore">استرجاع محاولتي</button>':''}
@@ -1652,7 +1699,17 @@ $('#ops').addEventListener('click',e=>{
   rJE();
 });
 $('#jeBox').addEventListener('click',({target:t})=>{
-  if(t.id==='jeAdd')lines.push(blankRow());
+  const pick=t.closest('[data-f="c"]'),remove=t.closest('[data-del]');
+  if(pick){openJEPicker(+pick.dataset.n,pick);return}
+  if(remove){
+    const i=+remove.dataset.del;
+    lines.splice(i,1);
+    if(!lines.length)blank();
+    rJE();
+    $('#jeBox [data-je-row="'+Math.min(i,lines.length-1)+'"] [data-f="c"]')?.focus();
+    return;
+  }
+  if(t.id==='jeAdd'){openJEPicker(lines.length,t);return}
   else if(t.id==='jeSol'){
     if(!beforeSolution.has(cur))beforeSolution.set(cur,copyLines());
     set(lines,OPS[cur][2]);
@@ -1670,10 +1727,25 @@ $('#jeBox').addEventListener('click',({target:t})=>{
     return;
   }else return;
   rJE();
-  if(t.id==='jeAdd')$('#jeBox').querySelectorAll('[data-f="c"]')[lines.length-1].focus();
-  else ($('#'+t.id)||$('#jeSol'))?.focus();
+  ($('#'+t.id)||$('#jeSol'))?.focus();
 });
-bind($('#jeBox'),()=>lines,rJE,updateJE);
+$('#jeBox').addEventListener('focusin',({target:t})=>{if(t.dataset.f==='v')t.select()});
+$('#jeBox').addEventListener('input',({target:t})=>{
+  const row=lines[t.dataset.n];
+  if(!row)return;
+  if(t.dataset.f==='v'){
+    const result=amount(t.value);
+    row.raw=t.value;row.v=result.v;row.error=result.error;
+    t.nextElementSibling.textContent=row.error||'';
+    t.setAttribute('aria-invalid',String(!!row.error));
+  }else if(t.dataset.f==='s')row.s=t.value;
+  else return;
+  updateJE();
+});
+$('#jeBox').addEventListener('focusout',({target:t})=>{
+  const row=lines[t.dataset.n];
+  if(t.dataset.f==='v'&&row&&!row.error){delete row.raw;t.value=row.v?fmt(row.v):''}
+});
 blank();
 rJE();
 

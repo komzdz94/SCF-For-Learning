@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {amount,evaluate,matchAccounts}=require('../static/practice.js');
+const {amount,evaluate,matchAccounts,journalAccounts}=require('../static/practice.js');
 const data=require('../data/scf_dz.json');
 
 test('Arabic, decimal and invalid amounts',()=>{
@@ -24,6 +24,21 @@ test('Reversing the same account without any net movement cannot be posted',()=>
   const result=evaluate([{c:'512',s:'d',v:25},{c:'512',s:'c',v:25}]);
   assert.equal(result.noEffect,true);
   assert.equal(result.balanced,false);
+});
+test('Each journal exercise suggests its operation accounts and free mode includes all seven classes',()=>{
+  const accounts=data.classes.flatMap(k=>k.accounts.map(a=>({a:[a.code,a.name_ar,a.name_fr]})));
+  const sets=new Set();
+  for(const e of data.exercises){
+    const exercise=[e.title_ar,e.prompt_ar,e.lines.map(l=>[l.account,l.side,l.amount])];
+    const related=journalAccounts(accounts,exercise).map(x=>x.a[0]);
+    assert.ok(e.lines.every(l=>related.includes(l.account)),e.title_ar);
+    assert.ok(related.length>e.lines.length && related.length<accounts.length,e.title_ar);
+    assert.ok(!related.includes('101'),e.title_ar);
+    sets.add(related.join(','));
+  }
+  assert.equal(sets.size,data.exercises.length);
+  assert.equal(journalAccounts(accounts,null).length,accounts.length);
+  assert.deepEqual([...new Set(journalAccounts(accounts,null).map(x=>x.a[0][0]))],['1','2','3','4','5','6','7']);
 });
 test('Every exercise balances and accepts reordered entries',()=>{
   for(const e of data.exercises){

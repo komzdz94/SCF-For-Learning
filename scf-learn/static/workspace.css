@@ -103,12 +103,18 @@ a{color:var(--teal)}
 #fsAdd{margin-top:14px;color:var(--teal)}
 #fsTotal{margin-bottom:0;font-size:14px}
 .output-warnings{display:none}
-#fsDialog{width:min(620px,94vw);max-width:100%;max-height:88vh;max-height:88dvh;padding:22px;border-radius:22px;
+#fsDialog,.account-dialog{width:min(620px,94vw);max-width:100%;max-height:88vh;max-height:88dvh;padding:22px;border-radius:22px;
   background:#151a23;color:var(--text);border:1px solid var(--line2);box-shadow:var(--shadow);overscroll-behavior:contain}
-#fsDialog::backdrop{background:#050913aa;backdrop-filter:blur(4px)}
-.light #fsDialog{background:#fff}
-#fsDialog .fs-heading{flex-wrap:nowrap}
-#fsClose{flex:none}
+#fsDialog::backdrop,.account-dialog::backdrop{background:#050913aa;backdrop-filter:blur(4px)}
+.light #fsDialog,.light .account-dialog{background:#fff}
+#fsDialog .fs-heading,.account-dialog .fs-heading{flex-wrap:nowrap}
+#fsClose,#jeClose{flex:none}
+#jeScope{margin-block:12px}
+#jeScope[hidden]{display:none}
+#jePickList .pick-item,#jeBox .row input,#jeBox .row select,#jeBox .account-select{min-height:44px}
+#jePickerContext{font-size:14px;margin:0 0 12px}
+#jeCount{margin-block:0 8px}
+#jeClass{max-width:48%}
 .picker-controls{display:flex;gap:8px;margin-bottom:14px}
 .picker-controls input{flex:1;min-width:0}
 .pick-list{display:grid;gap:5px;max-height:52vh;max-height:52dvh;overflow:auto;overscroll-behavior:contain;padding:4px}
@@ -125,14 +131,16 @@ a{color:var(--teal)}
   #fsBox .row-titles{display:none}
   .fs-summary>div{padding:10px}
   .fs-summary{gap:8px}
-  #fsDialog input,#fsDialog select{font-size:16px}
+  #fsDialog input,#fsDialog select,.account-dialog input,.account-dialog select{font-size:16px}
 }
 @media(max-width:600px){
   .fs-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fs-summary>div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .fs-summary small{font-size:12px}
   #fsSummary b{font-size:15px}
-  #fsDialog{padding:16px}
+  #fsDialog,.account-dialog{padding:16px}
+  #jeClass{max-width:100%;min-height:44px}
+  #jeBox .row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto}
   .picker-controls{flex-direction:column}
   .picker-controls input{flex:auto}
   .fs-toolbar>.chips:not(.period){display:grid;grid-template-columns:1fr 1fr;width:100%}
@@ -143,7 +151,7 @@ a{color:var(--teal)}
   #fsBox .remove-row{font-size:12px}
 }
 @media(max-width:380px){
-  #fsBox .row{grid-template-columns:1fr 1fr}
+  #fsBox .row,#jeBox .row{grid-template-columns:1fr 1fr}
 }
 @media print{.output-warnings{display:block}}
 

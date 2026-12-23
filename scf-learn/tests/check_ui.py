@@ -124,6 +124,79 @@ def verify(page, width, pdf):
     assert not errors, errors
 
 
+def choose_journal_account(page, index, code, *, all_accounts=False):
+    page.locator(f'#jeBox [data-je-row="{index}"] [data-f="c"]').click()
+    if all_accounts and page.locator("#jeAll").is_visible():
+        page.locator("#jeAll").click()
+    page.locator("#jeSearch").fill(code)
+    page.locator(f'#jePickList [data-code="{code}"]').click()
+    expect(page.locator(f'#jeBox [data-je-row="{index}"] [data-f="c"] b')).to_have_text(code)
+
+
+def verify_journal_picker(page):
+    # In each exercise the initial scope is contextual, and every code
+    # required for its model answer is available before revealing the answer.
+    expected = [
+        ["411", "700"], ["512", "411"], ["530", "512"], ["401", "512"],
+        ["6811", "2815"], ["30", "600"], ["380", "4456", "401"],
+        ["421", "431", "512"],
+    ]
+    for n, codes in enumerate(expected):
+        page.locator(f'#ops [data-n="{n}"]').click()
+        expect(page.locator("#jeBox [data-f=c]")).to_have_count(len(codes))
+        page.locator("#jeBox [data-f=c]").first.click()
+        expect(page.locator("#jeRelated")).to_have_attribute("aria-pressed", "true")
+        for code in codes:
+            expect(page.locator(f'#jePickList [data-code="{code}"]')).to_have_count(1)
+        expect(page.locator('#jePickList [data-code="101"]')).to_have_count(0)
+        page.locator("#jeClose").click()
+    page.locator('#ops [data-n="6"]').click()
+    choose_journal_account(page, 0, "380")
+    choose_journal_account(page, 1, "4456")
+    choose_journal_account(page, 2, "401")
+    values = page.locator('#jeBox [data-f="v"]')
+    for i, amount in enumerate(["50000", "9500", "59500"]):
+        values.nth(i).fill(amount)
+    expect(page.locator("#correction")).to_contain_text("مطابق")
+    page.locator("#jeAdd").click()
+    page.locator("#jeAll").click()
+    expect(page.locator("#jePickList [data-code]")).to_have_count(339)
+    page.locator("#jeClass").select_option("1")
+    expect(page.locator('#jePickList [data-code="101"]')).to_be_visible()
+    expect(page.locator('#jePickList [data-code="700"]')).to_have_count(0)
+    page.locator("#jeClose").click()
+    expect(page.locator("#jeBox [data-f=c]")).to_have_count(3)
+    expect(page.locator("#correction")).to_contain_text("مطابق")
+    page.locator("#jeAdd").click()
+    page.locator("#jeAll").click()
+    page.locator("#jeSearch").fill("101")
+    page.locator("#jeSearch").press("Enter")
+    expect(page.locator("#jeBox [data-f=c]")).to_have_count(4)
+    expect(page.locator("#jeBox [data-f=c] b").last).to_have_text("101")
+    page.locator("#jeBox [data-del]").last.click()
+    expect(page.locator("#correction")).to_contain_text("مطابق")
+
+    page.locator('#ops [data-n="-1"]').click()
+    page.locator("#jeBox [data-f=c]").first.click()
+    expect(page.locator("#jeScope")).to_be_hidden()
+    expect(page.locator("#jePickList [data-code]")).to_have_count(339)
+    for klass in range(1, 8):
+        page.locator("#jeClass").select_option(str(klass))
+        codes = page.locator("#jePickList [data-code]").evaluate_all("es=>es.map(e=>e.dataset.code)")
+        assert codes and all(c.startswith(str(klass)) for c in codes)
+    page.locator("#jeClass").select_option("")
+    page.locator("#jeSearch").fill("٥١٢")
+    page.locator("#jeSearch").press("Enter")
+    choose_journal_account(page, 1, "101")
+    values.first.fill("999")
+    values.last.fill("999")
+    expect(page.locator("#jePost")).to_be_enabled()
+    choose_journal_account(page, 0, "530")
+    expect(values.first).to_have_value("999.00")
+    expect(page.locator("#jePost")).to_be_enabled()
+    page.locator("#jeRst").click()
+
+
 def verify_workflows(page, width, *, offline=False):
     errors, submissions = [], []
     page.set_default_timeout(8000)
@@ -156,18 +229,19 @@ def verify_workflows(page, width, *, offline=False):
     if width <= 900:
         expect(page.locator("#sideToggle")).to_have_attribute("aria-expanded", "true")
     page.locator('[data-v="je"]').click()
+    verify_journal_picker(page)
     page.locator('#ops [data-n="0"]').click()
     code = page.locator('#jeBox [data-f="c"]')
     value = page.locator('#jeBox [data-f="v"]')
-    code.first.fill("512")
+    choose_journal_account(page, 0, "512", all_accounts=True)
     value.first.fill("1 250,50")
     page.locator("#jeSol").click()
     page.locator("#jeRestore").click()
     page.locator('#ops [data-n="1"]').click()
     page.locator('#ops [data-n="0"]').click()
-    expect(code.first).to_have_value("512")
+    expect(code.first.locator("b")).to_have_text("512")
     expect(value.first).to_have_value("1,250.50")
-    code.last.fill("512")
+    choose_journal_account(page, 1, "512", all_accounts=True)
     value.last.fill("1250,5")
     expect(page.locator("#jePost")).to_be_disabled()
     expect(page.locator("#jeTotal")).to_contain_text("لا أثر")
