@@ -1,7 +1,7 @@
 (async function(){
 if(!window.SCFEngine)throw new Error('تعذّر تحميل ملف المحرك (statements.js). افتح الموقع عبر رابطه، وليس كملف محلي. وللعرض بلا خادم استعمل ملف scf-learn-offline.html.');
 
-const content=window.SCF_DATA || await fetch('/api/content',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('الخادم أعاد الحالة '+r.status);return r.json()}).catch(e=>{throw new Error('تعذّر تحميل المحتوى من الخادم. إن فتحتَ الملف مباشرة من الحاسوب فافتح الموقع عبر رابطه، وإن كان الخادم قد نام فانتظر نحو دقيقة ثم أعد تحميل الصفحة. ('+(e&&e.message||e)+')')});
+const content=window.SCF_DATA || await fetch('/api/content',{cache:'no-cache',signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(90000):undefined}).then(r=>{if(!r.ok)throw new Error('الخادم أعاد الحالة '+r.status);return r.json()}).catch(e=>{throw new Error('تعذّر تحميل المحتوى من الخادم. إن فتحتَ الملف مباشرة من الحاسوب فافتح الموقع عبر رابطه، وإن كان الخادم قد نام فانتظر نحو دقيقة ثم أعد تحميل الصفحة. ('+(e&&e.message||e)+')')});
 // Keep data interpolated in HTML separate from user-entered field values.
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const safeText=v=>Array.isArray(v)?v.map(safeText):v && typeof v==='object'?
@@ -30,7 +30,7 @@ function showClass(i){shown=i;
   k.a.map((a,j)=>{if(a[7])return'';const n=k.a.filter(x=>x[7]===a[0]).length;return`<button class="acc" data-i="${i}" data-j="${j}"><b>${a[0]}</b><span>${a[1]}<small>${a[2]}${n?` · ${subs(n)}`:''}</small></span></button>`}).join('')+'</div>';
   document.documentElement.style.setProperty('--p',(k.n/7).toFixed(3));
 }
-showClass(1);
+showClass(0);
 const crumb=$('#crumb');$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)crumb.textContent='مساحة التعلّم  /  '+(b.dataset.v==='coa'?'دليل المحاسبة المالية SCF':(b.dataset.crumb||b.textContent.trim()))});
 grid.addEventListener('mouseover',e=>{const b=e.target.closest('.card');if(b&&canHover&&!pin)showClass(+b.dataset.i)});
 grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b){pin=true;showClass(+b.dataset.i);navigate("class/"+C[shown].n);goTo(accs)}});
@@ -55,6 +55,8 @@ function openAcc(i,j,keepStack){
   (kids.length?`<h4>الحسابات الفرعية (${kids.length})</h4><div class="list">${kids.map(([x,jj])=>`<button class="acc" data-i="${i}" data-j="${jj}"><b>${x[0]}</b><span>${x[1]}<small>${x[2]}</small></span></button>`).join('')}</div>`:'')+
   `<h4>مرجع الحساب</h4><p>مدوّنة حسابات النظام المحاسبي المالي الجزائري (SCF)</p>`;
   sheet.classList.add('open');
+  sheet.setAttribute('aria-modal','true');
+  $('.shell').inert=true;
   sheet.scrollTop=0;
   $('#close').focus({preventScroll:true});
   navigate('account/'+a[0]);
@@ -66,10 +68,14 @@ accs.addEventListener('click',e=>{
   openAcc(+b.dataset.i,+b.dataset.j);
 });
 let lastFocus=null;
+function hideSheet(){
+  sheet.classList.remove('open');
+  $('.shell').inert=false;
+}
 function close(){
   if(!sheet.classList.contains('open'))return;
-  sheet.classList.remove('open');
-  if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+  hideSheet();
+  (lastFocus?.isConnected&&lastFocus!==document.body?lastFocus:q).focus({preventScroll:true});
   navigate('class/'+C[shown].n,true);
 }
 function goBack(){
@@ -83,21 +89,17 @@ function backToList(){
   if(shown!==i)showClass(i);
   while(k.a[t][7])t=k.a.findIndex(x=>x[0]===k.a[t][7]);
   const row=accs.querySelector(`.acc[data-j="${t}"]`);goTo(accs);
-  if(row){row.classList.remove('pulse');void row.offsetWidth;row.classList.add('pulse')}
+  if(row){row.focus({preventScroll:true});row.classList.remove('pulse');void row.offsetWidth;row.classList.add('pulse')}
 }
 sheet.addEventListener('click',e=>{if(e.target.closest('#close'))close();else if(e.target.closest('#back'))goBack();const b=e.target.closest('.acc');if(b){navStack.push([+sheet.dataset.i,+sheet.dataset.j]);openAcc(+b.dataset.i,+b.dataset.j,true)}});
 
 const ALL=C.flatMap((k,i)=>k.a.map((a,j)=>({i,j,a})));
-const nz=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),X=c=>ALL.find(x=>x.a[0]===c);
 
-const {digits,amount,evaluate}=window.SCFPractice;
+const {digits,amount,evaluate,matchAccounts}=window.SCFPractice;
 const set=(rows,source)=>rows.splice(0,rows.length,...source.map(([c,s,v])=>({c,s,v})));
 const blankRow=(s='d')=>({c:'',s,v:0});
-const search=(value,limit=12)=>{
-  const term=nz(digits(value).trim());
-  return ALL.filter(({a})=>nz(a.slice(0,3).join(' ')).includes(term)).slice(0,limit);
-};
+const search=(value,limit=12)=>matchAccounts(ALL,value).slice(0,limit);
 function suggest(value){
   const choices=search(value).map(({a})=>new Option(a[1]+' · '+a[2],a[0]));
   $('#accounts').replaceChildren(...choices);
@@ -141,6 +143,16 @@ function bind(box,getRows,render,update){
     else return;
     update();
   });
+  box.addEventListener('keydown',e=>{
+    const input=e.target;
+    if(e.key!=='Enter'||input.dataset.f!=='c'||!input.value.trim())return;
+    const first=search(input.value,1)[0];
+    if(!first)return;
+    e.preventDefault();
+    input.value=first.a[0];
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.closest('.row').querySelector('[data-f="v"]').focus();
+  });
   box.addEventListener('focusout',({target:t})=>{
     const row=getRows()[t.dataset.n];
     if(!row)return;
@@ -155,6 +167,7 @@ function bind(box,getRows,render,update){
     if(!b)return;
     const n=+b.dataset.del;
     getRows().splice(n,1);
+    if(!getRows().length)blank();
     render();
     box.querySelectorAll('[data-f="c"]')[Math.max(0,n-1)]?.focus();
   });
@@ -175,18 +188,30 @@ $('#tabs').addEventListener('click',e=>{
     $('#v-'+b.dataset.v+' .fs-slot').appendChild(fsEditor);
     financial.switchTo(b.dataset.v==='fs-bil'?'balance':'income');
   }
-  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);sheet.classList.remove('open');
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);hideSheet();
   closeDrawer();
   navigate(routes[b.dataset.v]);
   if(!restoring)window.scrollTo(0,0);
+  document.title=b.getAttribute('aria-label')+' · SCF Learn';
+  document.querySelectorAll('#tabs [data-v]').forEach(item=>{
+    if(item===b)item.setAttribute('aria-current','page');
+    else item.removeAttribute('aria-current');
+  });
 });
 const q=$('#q'),res=$('#res');
-q.addEventListener('input',()=>{const t=nz(digits(q.value).trim());if(!t){res.innerHTML='';return}const r=search(t);res.innerHTML=r.length?r.map(x=>`<button class="acc" style="--c:${C[x.i].c}" data-i="${x.i}" data-j="${x.j}"><b>${x.a[0]}</b><span>${x.a[1]}<small>${x.a[2]}</small></span></button>`).join(''):'<div class="hint">لا توجد نتائج. جرّب رقماً أو جزءاً من الاسم.</div>'});
+q.addEventListener('input',()=>{const t=q.value.trim();if(!t){res.innerHTML='';return}const r=search(t);res.innerHTML=r.length?r.map(x=>`<button class="acc" style="--c:${C[x.i].c}" data-i="${x.i}" data-j="${x.j}"><b>${x.a[0]}</b><span>${x.a[1]}<small>${x.a[2]}</small></span></button>`).join(''):'<div class="hint">لا توجد نتائج. جرّب رقماً أو جزءاً من الاسم.</div>'});
+q.addEventListener('keydown',e=>{
+  const first=res.querySelector('button');
+  if(e.key==='Enter'&&first){e.preventDefault();first.click()}
+  if(e.key==='ArrowDown'&&first){e.preventDefault();first.focus()}
+});
 res.addEventListener('click',e=>{const b=e.target.closest('.acc');if(!b)return;pin=true;showClass(+b.dataset.i);openAcc(+b.dataset.i,+b.dataset.j)});
 /* journal simulator */
 
 const lines=[];
 let cur=-1;
+const attempts=new Map(),beforeSolution=new Map();
+const copyLines=()=>lines.map(l=>({...l}));
 const blank=()=>lines.splice(0,lines.length,blankRow(),blankRow('c'));
 function explanation(row){
   const a=X(row.c)?.a;
@@ -197,14 +222,16 @@ function explanation(row){
 }
 function updateJE(){
   const sol=OPS[cur]?.[2];
-  const {debit,credit,invalid,empty,balanced,correct}=evaluate(lines,sol);
+  const {debit,credit,invalid,empty,noEffect,balanced,correct}=evaluate(lines,sol);
+  const incomplete=lines.some(l=>l.c&&!l.v&&!l.error);
+  const ready=balanced&&!incomplete;
   $('#jeBox').querySelectorAll('[data-why]').forEach((node,i)=>node.textContent=explanation(lines[i]));
-  const status=invalid?'صحّح المبالغ واختر حساباً لكل مبلغ':empty?'أدخل المبالغ':balanced?'القيد متوازن':'غير متوازن، الفرق '+fmt(Math.abs(debit-credit)/100);
+  const status=invalid?'صحّح المبالغ واختر حساباً لكل مبلغ':incomplete?'أدخل مبلغاً لكل حساب أو احذف السطر':empty?'أدخل المبالغ':noEffect?'لا أثر للقيد. راجع الحسابات المتقابلة':balanced?'القيد متوازن':'غير متوازن، الفرق '+fmt(Math.abs(debit-credit)/100);
   const summary=$('#jeTotal');
-  summary.className='tot '+(balanced?'ok':invalid||!empty?'bad':'');
+  summary.className='tot '+(ready?'ok':invalid||incomplete||!empty?'bad':'');
   summary.textContent=`مدين ${fmt(debit/100)} دج — دائن ${fmt(credit/100)} دج — ${status}`;
-  $('#correction').textContent=!sol||!balanced?'':correct?'مطابق للحل النموذجي. راجع أثر كل سطر أعلاه.':'القيد متوازن لكنه يختلف عن الحل. راجع أرقام الحسابات والجهات والمبالغ.';
-  $('#jePost').disabled=!balanced;
+  $('#correction').textContent=!sol||!ready?'':correct?'مطابق للحل النموذجي. راجع أثر كل سطر أعلاه.':'القيد متوازن لكنه يختلف عن الحل. راجع أرقام الحسابات والجهات والمبالغ.';
+  $('#jePost').disabled=!ready;
 }
 function rJE(){
   const exercise=OPS[cur];
@@ -212,6 +239,7 @@ function rJE(){
     lines.map((l,i)=>rowH(l,i,'je')+'<p class="why" data-why></p>').join('')+
     `<div class="chips"><button class="chip" id="jeAdd">إضافة سطر</button>
     ${exercise?'<button class="chip" id="jeSol">اعرض الحل النموذجي</button>':''}
+    ${beforeSolution.has(cur)?'<button class="chip" id="jeRestore">استرجاع محاولتي</button>':''}
     <button class="chip" id="jeRst">إعادة ضبط</button></div>
     <div class="tot" id="jeTotal" role="status"></div><p id="correction" aria-live="polite"></p>
     <button class="chip" id="jePost">عرض أثر القيد في القوائم</button>
@@ -222,15 +250,26 @@ $('#ops').innerHTML=OPS.map((o,n)=>`<button class="chip" data-n="${n}">${n+1}. $
 $('#ops').addEventListener('click',e=>{
   const b=e.target.closest('[data-n]');
   if(!b)return;
+  if(cur===+b.dataset.n)return;
+  attempts.set(cur,copyLines());
   cur=+b.dataset.n;
   $('#ops').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  blank();
+  if(attempts.has(cur))lines.splice(0,lines.length,...attempts.get(cur));
+  else blank();
   rJE();
 });
 $('#jeBox').addEventListener('click',({target:t})=>{
   if(t.id==='jeAdd')lines.push(blankRow());
-  else if(t.id==='jeSol')set(lines,OPS[cur][2]);
-  else if(t.id==='jeRst')blank();
+  else if(t.id==='jeSol'){
+    if(!beforeSolution.has(cur))beforeSolution.set(cur,copyLines());
+    set(lines,OPS[cur][2]);
+  }else if(t.id==='jeRestore'){
+    lines.splice(0,lines.length,...beforeSolution.get(cur));
+    beforeSolution.delete(cur);
+  }else if(t.id==='jeRst'){
+    beforeSolution.delete(cur);
+    blank();
+  }
   else if(t.id==='jePost'){
     financial.preview(lines);
     $('#tabs [data-v="fs-bil"]').click();
@@ -239,67 +278,89 @@ $('#jeBox').addEventListener('click',({target:t})=>{
   }else return;
   rJE();
   if(t.id==='jeAdd')$('#jeBox').querySelectorAll('[data-f="c"]')[lines.length-1].focus();
-  else $('#'+t.id)?.focus();
+  else ($('#'+t.id)||$('#jeSol'))?.focus();
 });
 bind($('#jeBox'),()=>lines,rJE,updateJE);
 blank();
 rJE();
 
-const financial=window.SCFFinancial({ST,TB,ALL,X,esc,fmt,nz,goTo});
+const financial=window.SCFFinancial({ST,TB,ALL,X,esc,fmt});
 
 /* learning mode: أسئلة مصاغة يدوياً + أسئلة تُولَّد من المدونة كلها (اسم، رقم، وظيفة) */
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mk=(p,opts,ci,h,e)=>{const ord=shuf(opts.map((_,k)=>k));return[p,ord.map(k=>opts[k]),ord.indexOf(ci),h,e]};
 const flat=C.flatMap((k,i)=>k.a.map(a=>({i,k,a})));
-const lm={cls:0,count:10,level:'all'};let QS=[],qi=-1,sc=0,ans=-1;
-function genQ(x,pool){
+const lm={cls:0,count:10,level:'all'};let QS=[],qi=-1,sc=0,ans=-1,answers=[];
+function genQ(x,pool,type){
   const {a,k}=x,same=pool.filter(y=>y.k===k&&y.a[0]!==a[0]),near=same.filter(y=>y.a[0].length===a[0].length);
   const pick=(arr,f)=>{const seen=new Set([f(x)]),out=[];for(const y of shuf(arr)){const v=f(y);if(v&&!seen.has(v)){seen.add(v);out.push(v)}if(out.length===3)break}return out};
-  const types=['name','code'];if(a[3]&&a[3].length>20)types.push('desc');
-  const t=types[Math.floor(Math.random()*types.length)],hint=`الصنف ${k.n}: ${k.ar}`,info=`${a[0]} — ${a[1]} (${a[2]}). ${a[3]||''}`.trim();
+  const qualifier=flat.some(y=>y!==x&&y.a[1]===a[1])?' من الصنف '+k.n+(a[7]?' (فرعي)':' (رئيسي)'):'';
+  const t=type,hint=`الصنف ${k.n}: ${k.ar}`,info=`${a[0]} — ${a[1]} (${a[2]}). ${a[3]||''}`.trim();
   if(t==='name'){const d=pick(same.length>=3?same:pool,y=>y.a[1]);return d.length<3?null:mk(`ما اسم الحساب رقم ${a[0]}؟`,[a[1],...d],0,hint,info)}
-  if(t==='code'){const d=pick(near.length>=3?near:same.length>=3?same:pool,y=>y.a[0]);return d.length<3?null:mk(`ما رقم الحساب «${a[1]}»؟`,[a[0],...d],0,hint,info)}
+  if(t==='code'){const d=pick(near.length>=3?near:same.length>=3?same:pool,y=>y.a[0]);return d.length<3?null:mk(`ما رقم الحساب «${a[1]}»${qualifier}؟`,[a[0],...d],0,hint,info)}
   const d=pick(same.length>=3?same:pool,y=>y.a[3]);return d.length<3?null:mk(`أي وصف يطابق الحساب ${a[0]} («${a[1]}»)؟`,[a[3],...d],0,hint,info)}
 function buildQS(){
   const pool=flat.filter(x=>(!lm.cls||x.k.n===lm.cls)&&(lm.level==='all'||!x.a[7])),out=[];
-  if(!lm.cls)shuf(Q).slice(0,Math.round(lm.count*.3)).forEach(z=>out.push(mk(z[0],z[1],z[2],z[3],z[4])));
-  for(const x of shuf(pool)){if(out.length>=lm.count)break;const z=genQ(x,pool.length>=12?pool:flat);if(z)out.push(z)}
+  if(!lm.cls&&lm.level==='all')shuf(Q).slice(0,Math.round(lm.count*.3)).forEach(z=>out.push(mk(z[0],z[1],z[2],z[3],z[4])));
+  // Ask about each eligible account before reusing it with a different prompt.
+  const deck=pool.map(x=>({x,types:shuf(x.a[3]?.length>20?['name','code','desc']:['name','code'])}));
+  for(let turn=0;turn<3&&out.length<lm.count;turn++){
+    for(const {x,types} of shuf(deck)){
+      if(out.length>=lm.count)break;
+      if(!types[turn])continue;
+      const z=genQ(x,pool,types[turn]);
+      if(z&&!out.some(q=>q[0]===z[0]))out.push(z);
+    }
+  }
   return shuf(out)}
 function rLM(){const b=$('#lmBox');
  if(qi<0){const chip=(on,attr,v,t)=>`<button class="chip${on?' on':''}" ${attr}="${v}">${t}</button>`;
-  b.innerHTML=`<h2>اختر المجال</h2><p class="why">الأسئلة تغطي أسماء الحسابات وأرقامها ووظائفها من المدونة كلها، وتُختار عشوائياً في كل جولة، ومعها أسئلة قيود ومفاهيم عند اختيار «كل الأصناف».</p><h3 class="lmh">الصنف</h3><div class="chips">`+[0,1,2,3,4,5,6,7].map(n=>chip(lm.cls===n,'data-cls',n,n?'الصنف '+n:'كل الأصناف')).join('')+`</div><h3 class="lmh">عدد الأسئلة</h3><div class="chips">`+[5,10,20].map(n=>chip(lm.count===n,'data-cnt',n,n)).join('')+`</div><h3 class="lmh">الحسابات</h3><div class="chips">`+chip(lm.level==='all','data-lvl','all','كل الحسابات')+chip(lm.level==='main','data-lvl','main','الرئيسية فقط (رقمان)')+`</div><div class="lm-go"><button class="chip primary" id="lmStart">ابدأ</button></div>`;return}
+  b.innerHTML=`<h2>اختر المجال</h2><p class="why">الأسئلة تغطي أسماء الحسابات وأرقامها ووظائفها من المدونة كلها، وتُختار عشوائياً في كل جولة، ومعها أسئلة قيود ومفاهيم عند اختيار «كل الأصناف» و«كل الحسابات».</p><h3 class="lmh">الصنف</h3><div class="chips">`+[0,1,2,3,4,5,6,7].map(n=>chip(lm.cls===n,'data-cls',n,n?'الصنف '+n:'كل الأصناف')).join('')+`</div><h3 class="lmh">عدد الأسئلة</h3><div class="chips">`+[5,10,20].map(n=>chip(lm.count===n,'data-cnt',n,n)).join('')+`</div><h3 class="lmh">الحسابات</h3><div class="chips">`+chip(lm.level==='all','data-lvl','all','كل الحسابات')+chip(lm.level==='main','data-lvl','main','الرئيسية فقط (رقمان)')+`</div><div class="lm-go"><button class="chip primary" id="lmStart">ابدأ</button></div>`;return}
  if(qi>=QS.length){
    saveRound(sc,QS.length);
+   const review=answers.map((choice,i)=>{
+     const [prompt,options,correct,,why]=QS[i];
+     if(correct===choice)return '';
+     return '<details class="review"><summary>'+prompt+'</summary><p>إجابتك — '+options[choice]+'</p><p>الصحيح — '+options[correct]+'</p><p class="why">'+why+'</p></details>';
+   }).join('');
+   const resultNote=document.createElement('p');
+   resultNote.className='mut';resultNote.id='sync';resultNote.setAttribute('role','status');
    if(!window.SCF_DATA)fetch('/api/attempts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score:sc,total:QS.length})})
-     .then(r=>{if(!r.ok)throw Error()})
-     .catch(()=>{const note=$('#sync');if(note)note.textContent='تعذّر تسجيل المحاولة على الخادم. نتيجتك ظاهرة هنا.'});
-b.innerHTML=`<h2>النتيجة: ${sc} من ${QS.length}</h2><p>${sc===QS.length?'أحسنت.':'راجع بطاقات الحسابات المرتبطة بالأسئلة التي أخطأت فيها، ثم جرّب جولة جديدة.'}</p><p class="mut" id="sync" role="status"></p><button class="chip" id="lmRs">جولة جديدة</button>`;return}
+     .then(r=>{if(!r.ok)throw Error();resultNote.textContent='تم تسجيل نتيجة الجولة.'})
+     .catch(()=>{resultNote.textContent='تعذّر تسجيل المحاولة على الخادم. نتيجتك ظاهرة هنا.'});
+b.innerHTML=`<h2>النتيجة: ${sc} من ${QS.length}</h2><p>${sc===QS.length?'أحسنت.':'راجع بطاقات الحسابات المرتبطة بالأسئلة التي أخطأت فيها، ثم جرّب جولة جديدة.'}</p>${review?'<h3>راجع أخطاءك</h3>'+review:''}<button class="chip" id="lmRs">جولة جديدة</button>`;b.append(resultNote);return}
  const z=QS[qi];b.innerHTML=`<p class="why">السؤال ${qi+1} من ${QS.length} · تدريب على المدونة المحاسبية</p><h2>${z[0]}</h2>`+z[1].map((o,k)=>`<button class="opt${ans<0?'':k===z[2]?' right':k===ans?' wrong':''}" data-k="${k}"${ans<0?'':' disabled'}>${o}${ans>=0&&k===z[2]?' ✓':''}</button>`).join('')+(ans<0?'<button class="chip" id="lmHint">تلميح</button><p class="why" id="hint"></p>':`<div class="tot ${ans===z[2]?'ok':'bad'}">${ans===z[2]?'إجابة صحيحة':'إجابة خاطئة'}: ${z[4]}</div><button class="chip" id="lmNext">${qi+1<QS.length?'السؤال التالي':'عرض النتيجة'}</button>`)}
 $('#lmBox').addEventListener('click',e=>{const t=e.target,k=t.closest('[data-k]'),c=t.closest('[data-cls],[data-cnt],[data-lvl]');
  const fa=document.activeElement,sel=fa&&fa.dataset?(fa.id?'#'+fa.id:['cls','cnt','lvl'].map(n=>fa.dataset[n]!=null?`[data-${n}="${fa.dataset[n]}"]`:null).find(Boolean)):null;
  if(c){if(c.dataset.cls!=null)lm.cls=+c.dataset.cls;if(c.dataset.cnt!=null)lm.count=+c.dataset.cnt;if(c.dataset.lvl!=null)lm.level=c.dataset.lvl}
- else if(t.id==='lmStart'){QS=buildQS();qi=0;sc=0;ans=-1}
- else if(k&&ans<0){ans=+k.dataset.k;if(ans===QS[qi][2])sc++}
+ else if(t.id==='lmStart'){QS=buildQS();answers=[];qi=0;sc=0;ans=-1}
+ else if(k&&ans<0){ans=+k.dataset.k;answers.push(ans);if(ans===QS[qi][2])sc++}
  else if(t.id==='lmHint'){$('#hint').textContent=QS[qi][3];return}
  else if(t.id==='lmNext'){qi++;ans=-1}
  else if(t.id==='lmRs'){qi=-1;sc=0;ans=-1}
  else return;
- rLM();const nx=$('#lmNext'),el=sel&&$('#lmBox').querySelector(sel);(nx||el||$('#lmBox h2')).focus&&((nx||el||$('#lmBox h2')).tabIndex>=-1,(nx||el||$('#lmBox h2')).focus())});
+ rLM();
+ const heading=$('#lmBox h2');
+ heading.tabIndex=-1;
+ const target=$('#lmNext')||(sel&&$('#lmBox').querySelector(sel))||heading;
+ target.focus({preventScroll:true});
+ if(!c)goTo(k?$('#lmBox .tot'):$('#lmBox'));
+});
 rLM();
 
 /* الصفحة الرئيسية من شعار SCF + إخفاء الشريط الجانبي والبطاقات */
-function goHome(){closeDrawer();$('#tabs [data-v="coa"]').click();q.value='';res.innerHTML='';pin=false;showClass(1);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function goHome(){closeDrawer();$('#tabs [data-v="coa"]').click();q.value='';res.innerHTML='';pin=false;showClass(0);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 $('#home').addEventListener('click',goHome);$('#home2').addEventListener('click',goHome);
 document.querySelectorAll('#tabs button').forEach(b=>b.title=b.textContent.trim());
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('side-open'))setOpen(false);else if(sheet.classList.contains('open'))close()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('side-open')){setOpen(false);$('#sideToggle').focus()}else if(sheet.classList.contains('open'))close()}});
 
 
 const panels=[...document.querySelectorAll('.col-side .gl')];panels.forEach(p=>p.title=p.querySelector('h3').textContent);
 const mq=matchMedia('(max-width:900px)');
-function setOpen(o){document.body.classList.toggle('side-open',o);const b=$('#sideToggle'),t=o?'إغلاق القائمة':'فتح القائمة';b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',t);b.title=t;b.querySelector('span').textContent=o?'إغلاق القائمة':'تصغير القائمة'}
+function setOpen(o){document.body.classList.toggle('side-open',o);$('.work').inert=o;const b=$('#sideToggle'),t=o?'إغلاق القائمة':'فتح القائمة';b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',t);b.title=t;b.querySelector('span').textContent=o?'إغلاق القائمة':'تصغير القائمة'}
 function closeDrawer(){if(document.body.classList.contains('side-open'))setOpen(false)}
 const setSide=m=>{document.body.classList.toggle('side-min',m);const b=$('#sideToggle'),t=m?'توسيع الشريط الجانبي':'تصغير الشريط الجانبي';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;ls.set('scf.side',m?'1':'0')};
-const setInfo=m=>{document.body.classList.toggle('info-min',m);const b=$('#infoToggle'),t=m?'إظهار البطاقات الجانبية':'إخفاء البطاقات الجانبية';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;
+const setInfo=m=>{document.body.classList.toggle('info-min',m);const b=$('#infoToggle'),t=m?'إظهار البطاقات الجانبية':'إخفاء البطاقات الجانبية';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;b.querySelector('span').textContent=m?'إظهار البطاقات':'إخفاء البطاقات';
   panels.forEach(p=>{if(m){p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label',p.title)}else{p.removeAttribute('tabindex');p.removeAttribute('role');p.removeAttribute('aria-label')}});ls.set('scf.info',m?'1':'0')};
 setSide(ls.get('scf.side')==='1');setInfo(ls.get('scf.info')==='1');
 $('#sideToggle').addEventListener('click',()=>{if(mq.matches)setOpen(!document.body.classList.contains('side-open'));else setSide(!document.body.classList.contains('side-min'))});
@@ -352,9 +413,11 @@ function saveRound(score,total){
 }
 showProgress();
 function restoreRoute(){
+  hideSheet();
   restoring=true;
   try{
     const path=location.hash.slice(2);
+    navStack.length=0;
     const view=Object.keys(routes).find(k=>routes[k]===path)||'coa';
     const account=path.match(/^account\/(\d+)$/);
     const group=path.match(/^class\/([1-7])$/);
@@ -371,6 +434,12 @@ function restoreRoute(){
     }else window.scrollTo(0,0);
   }finally{restoring=false}
 }
+window.addEventListener('beforeunload',e=>{
+  if(financial.unsaved()){
+    e.preventDefault();
+    e.returnValue=true;
+  }
+});
 window.addEventListener('hashchange',restoreRoute);
 if(location.hash)restoreRoute();
 })();

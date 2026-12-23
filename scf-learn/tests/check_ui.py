@@ -124,6 +124,126 @@ def verify(page, width, pdf):
     assert not errors, errors
 
 
+def verify_workflows(page, width, *, offline=False):
+    errors, submissions = [], []
+    page.set_default_timeout(8000)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.route("https://**", lambda route: route.abort())
+
+    def intercept(route):
+        submissions.append(route.request.post_data_json)
+        route.fulfill(status=503, body="unavailable")
+
+    page.route("**/api/attempts", intercept)
+    page.goto(Path("scf-learn-offline.html").resolve().as_uri() if offline else URL)
+    expect(page.locator("#grid .card")).to_have_count(7)
+    q = page.locator("#q")
+    q.fill("٥١")
+    q.press("Enter")
+    expect(page.locator("#sheet .code")).to_have_text("51")
+    page.locator("#sheet .acc").filter(has_text="512").first.click()
+    expect(page.locator("#sheet .code")).to_have_text("512")
+    page.locator("#back").click()
+    expect(page.locator("#sheet .code")).to_have_text("51")
+    page.keyboard.press("Escape")
+    expect(page.locator("#sheet")).to_be_hidden()
+    q.fill("reserves")
+    expect(page.locator("#res .acc").first).to_be_visible()
+    page.locator("#infoToggle").click()
+    page.locator(".col-side .gl").first.click()
+    expect(page.locator("#infoToggle")).to_have_attribute("aria-expanded", "true")
+    page.locator("#sideToggle").click()
+    if width <= 900:
+        expect(page.locator("#sideToggle")).to_have_attribute("aria-expanded", "true")
+    page.locator('[data-v="je"]').click()
+    page.locator('#ops [data-n="0"]').click()
+    code = page.locator('#jeBox [data-f="c"]')
+    value = page.locator('#jeBox [data-f="v"]')
+    code.first.fill("512")
+    value.first.fill("1 250,50")
+    page.locator("#jeSol").click()
+    page.locator("#jeRestore").click()
+    page.locator('#ops [data-n="1"]').click()
+    page.locator('#ops [data-n="0"]').click()
+    expect(code.first).to_have_value("512")
+    expect(value.first).to_have_value("1,250.50")
+    code.last.fill("512")
+    value.last.fill("1250,5")
+    expect(page.locator("#jePost")).to_be_disabled()
+    expect(page.locator("#jeTotal")).to_contain_text("لا أثر")
+    for i in range(8):
+        page.locator(f'#ops [data-n="{i}"]').click()
+        page.locator("#jeSol").click()
+        expect(page.locator("#correction")).to_contain_text("مطابق")
+    page.locator("#jePost").click()
+    page.locator("#previewNote [data-undo]").click()
+    expect(page.locator("#outBil")).not_to_contain_text("معاينة القيد")
+    page.locator("#fsAdd").click()
+    page.keyboard.press("Escape")
+    expect(page.locator("#fsBox [data-pick]")).to_have_count(2)
+    page.locator("#fsBox [data-pick]").first.click()
+    page.locator("#pickText").fill("51")
+    page.locator("#pickText").press("Enter")
+    expect(page.locator("#fsBox [data-pick] b").first).to_have_text("51")
+    page.locator('#fsBox [data-f="v"]').first.fill("1 250,50")
+    page.locator("#fsAdd").click()
+    page.locator('#pickList [data-code="51"]').click()
+    page.locator('#fsBox [data-f="v"]').last.fill("30")
+    expect(page.locator("#fsTotal")).to_contain_text("مكرّر")
+    expect(page.locator("#fsPrint")).to_be_disabled()
+    page.locator("#prior").click()
+    expect(page.locator("#fsHint")).to_contain_text("مكرّر")
+    page.locator("#current").click()
+    page.locator("#fsBox [data-remove]").last.click()
+    page.locator(".undo-delete").click()
+    expect(page.locator("#fsTotal")).to_contain_text("مكرّر")
+    page.locator("#fsBox [data-remove]").last.click()
+    page.locator("#saveDraft").check()
+    page.reload()
+    expect(page.locator("#saveDraft")).to_be_checked()
+    expect(page.locator("#fsSummary")).to_contain_text("1,250.50")
+    with page.expect_download() as export:
+        page.locator("#fsExport").click()
+    csv = export.value.path().read_bytes()
+    assert "51;1250.5;" in csv.decode("utf-8-sig")
+    import_document(page, "copy.csv", csv)
+    import_document(page, "group.csv", b"Compte;Debit;Credit\n28;;100", mismatch=True)
+    expect(page.locator("#fsSummary")).to_contain_text("1,250.50")
+    page.locator("#fsClear").select_option("0")
+    page.locator("#confirmClear").click()
+    page.locator("#saveDraft").uncheck()
+    page.reload()
+    expect(page.locator("#v-fs-bil")).to_be_visible()
+    expect(page.locator("#saveDraft")).not_to_be_checked()
+    expect(page.locator("#fsExport")).to_be_disabled()
+    page.locator('[data-v="lm"]').click()
+    for selector in ['[data-cls="5"]', '[data-lvl="main"]', '[data-cnt="20"]', '#lmStart']:
+        page.locator(selector).click()
+    prompts = set()
+    correct = 0
+    for n in range(1, 21):
+        expect(page.locator("#lmBox")).to_contain_text(f"السؤال {n} من 20")
+        prompts.add(page.locator("#lmBox h2").inner_text())
+        page.locator("#lmHint").click()
+        expect(page.locator("#hint")).to_contain_text("الصنف 5")
+        page.locator("#lmBox .opt").first.click()
+        correct += page.locator("#lmBox .opt").first.evaluate("b=>Number(b.classList.contains('right'))")
+        page.locator("#lmNext").click()
+    assert len(prompts) == 20
+    expect(page.locator("#lmBox h2")).to_contain_text(f"{correct} من 20")
+    expect(page.locator("#lmBox .review")).to_have_count(20 - correct)
+    if not offline:
+        expect(page.locator("#sync")).to_contain_text("تعذّر")
+        assert submissions == [{"score": correct, "total": 20}]
+    else:
+        assert not submissions
+    page.locator("#lmRs").click()
+    page.locator("#home2").click()
+    expect(page.locator("#rounds")).to_have_text("1")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    assert not errors, errors
+
+
 def main():
     if os.getenv("DATABASE_URL") != DB or os.getenv("GITHUB_ACTIONS") != "true":
         raise RuntimeError("This check requires the isolated CI database")
@@ -142,6 +262,11 @@ def main():
         for width in (1440, 390):
             page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
             verify(page, width, pdf)
+            page.close()
+        for width in (1440, 390, 360):
+            page = browser.new_page(viewport={"width": width, "height": 860}, reduced_motion="reduce",
+                                    has_touch=width < 900, is_mobile=width < 900)
+            verify_workflows(page, width, offline=width == 360)
             page.close()
         request = p.request.new_context(base_url=URL)
         response = request.post("/api/attempts", data={"score": 4, "total": 5})

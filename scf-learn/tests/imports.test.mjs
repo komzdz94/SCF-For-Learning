@@ -43,4 +43,14 @@ test('Text PDF positions preserve empty cells, including RTL columns',()=>{
   assert.equal(result.errors.length,0);
   assert.equal(result.rows[1].s,'c');
   assert.throws(()=>pdfTable([[]]),/المسح/);
+  const first=[token('Compte',10,90),token('Debit',160,90),token('Credit',300,90),token('512',10,70),token('100',160,70)];
+  assert.throws(()=>pdfTable([first,[token('101',10,50),token('100',300,50)]]),/عناوين/);
+  assert.throws(()=>pdfTable([first,[]]),/الصفحة 2/);
+  assert.throws(()=>pdfTable([[...first,token('101',10,50),token('100',230,50)]]),/عمودين/);
+});
+test('Refuse shifted CSV amounts instead of silently truncating thousands',()=>{
+  for(const row of ['512,1,000,','101,,2,000','512,12,0,27'])
+    assert.match(parse('Compte,Debit,Credit\n'+row).errors[0],/أعمدة|الأعمدة/);
+  assert.equal(parse('Compte,Debit,Credit\n101,,"2,000"').rows[0].v,2000);
+  assert.throws(()=>parse('Compte;Side;Amount;Credit\n512;d;100;0'));
 });

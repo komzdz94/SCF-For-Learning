@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
-root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
-  const {digits,amount,evaluate}=root.SCFPractice;
+root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
+  const {amount,evaluate,matchAccounts}=root.SCFPractice;
   const {buildStatements}=root.SCFEngine;
   const {sectionOf,labels,analyze,parseFile}=root.SCFImport;
   const $=s=>document.querySelector(s);
@@ -14,10 +14,61 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
   const rows=()=>years[year][section];
   const money=c=>c==null?'—':c<0?'('+fmt(-c/100)+')':fmt(c/100);
   const title=()=>labels[section]+' · '+names[year];
-  const notice=text=>{$('#fsNotice').textContent=text};
+  const notice=text=>{
+    $('#fsNotice').textContent=text;
+    box.querySelector('.undo-delete')?.remove();
+  };
   const populated=list=>list.some(r=>r.c||r.v||r.error);
   const sample=kind=>TB.filter(([c])=>sectionOf(c)===kind).map(([c,s,v])=>({c,s,v}));
   const classes=()=>section==='income'?[6,7]:[1,2,3,4,5];
+  const storageKey='scf.statements.v1',remember=$('#saveDraft'),draftNote=$('#draftNote');
+  let saved=false;
+  function restoreDraft(){
+    remember.checked=false;
+    try{
+      const data=JSON.parse(sessionStorage.getItem(storageKey));
+      if(!data)return;
+      const restored=[0,1].map(i=>Object.fromEntries(['income','balance'].map(kind=>{
+        const list=data.years[i][kind];
+        if(!Array.isArray(list)||!list.length||list.length>500)throw Error();
+        return [kind,list.map(({c,s,raw})=>{
+          if(typeof c!=='string'||(c&&(!X(c)||sectionOf(c)!==kind))||
+             !['c','d'].includes(s)||typeof raw!=='string')throw Error();
+          const parsed=amount(raw);
+          return {c,s,...parsed,...(parsed.error?{raw}:{})};
+        })];
+      })));
+      years.splice(0,2,...restored);
+      year=data.year===1?1:0;
+      remember.checked=true;
+      saved=true;
+    }catch{
+      draftNote.textContent='تعذّر استرجاع الأرصدة من هذا التبويب. احتفظ بنسخة CSV قبل المغادرة.';
+    }
+  }
+  function saveDraft(){
+    try{
+      saved=false;
+      if(remember.checked){
+        const data=years.map(y=>Object.fromEntries(Object.entries(y).map(([kind,list])=>
+          [kind,list.map(({c,s,v,raw})=>({c,s,raw:raw??(v?String(v):'')}))])));
+        sessionStorage.setItem(storageKey,JSON.stringify({years:data,year}));
+        saved=true;
+        draftNote.textContent='حُفظت الأرصدة في هذا التبويب فقط. معاينة القيد مؤقتة ولا تُحفظ.';
+      }else{
+        sessionStorage.removeItem(storageKey);
+        draftNote.textContent='الأرصدة مؤقتة. فعّل الحفظ أو نزّل CSV لكل قسم وسنة قبل المغادرة.';
+      }
+    }catch{
+      remember.checked=false;
+      try{sessionStorage.removeItem(storageKey)}catch{}
+      draftNote.textContent='تعذّر تحديث الحفظ في المتصفح. نزّل نسخة CSV قبل المغادرة.';
+    }
+  }
+  restoreDraft();
+  remember.onchange=saveDraft;
+  const unsaved=()=>!saved&&years.some(y=>populated(y.income)||populated(y.balance));
+  const placements=new Map();
   function close(){
     revision++;
     if(dialog.open)dialog.close();
@@ -34,11 +85,17 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
   dialog.oncancel=()=>{revision++};
   function describe(l){
     if(!l.c)return '';
+    const key=l.c+l.s;
+    if(placements.has(key))return placements.get(key);
     const report=buildStatements(ST,[{...l,v:1}]);
     const tables=section==='income'?[['',report.tcr]]:[['الأصول · ',report.actif],['الخصوم · ',report.passif]];
     for(const [place,t] of tables){
       const item=t.rows.find(r=>r.kind==='item'&&(r.val||r.brut||r.amort));
-      if(item)return place+item.ar+(item.amort?' · خصم':'');
+      if(item){
+        const label=place+item.ar+(item.amort?' · خصم':'');
+        placements.set(key,label);
+        return label;
+      }
     }
     return 'بلا بند مباشر · اختر حساباً تفصيلياً';
   }
@@ -72,11 +129,12 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
     }
     box.innerHTML='<div class="row row-titles" aria-hidden="true"><span>الحساب والبند</span><span>جهة الرصيد</span><span>المبلغ (دج)</span><span>حذف</span></div>'+
       rows().map(rowHTML).join('');
+    $('#fsAdd').disabled=rows().length>=500;
     update();
   }
   function chooseYear(n){year=n;notice('');render()}
   function pick(i){
-    const entry=rows()[i];
+    const entry=rows()[i]||blank();
     open('اختيار حساب · '+title(),`<div class="picker-controls">
       <input id="pickText" type="search" placeholder="رقم الحساب أو اسمه بالعربية أو الفرنسية" aria-label="البحث عن حساب" autocomplete="off">
       <select id="pickClass" aria-label="تصفية حسب الصنف"><option value="">كل الأصناف</option>
@@ -84,9 +142,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       </div><div id="pickList" class="pick-list"></div>`);
     const search=$('#pickText'),filter=$('#pickClass'),list=$('#pickList');
     function refresh(){
-      const term=nz(digits(search.value).trim());
-      const options=ALL.filter(({a})=>sectionOf(a[0])===section&&a[0].startsWith(filter.value)&&
-        nz(a.slice(0,3).join(' ')).includes(term));
+      const options=matchAccounts(ALL.filter(({a})=>sectionOf(a[0])===section&&a[0].startsWith(filter.value)),search.value);
       list.innerHTML=options.map(({a})=>`<button class="pick-item" data-code="${a[0]}" aria-pressed="${a[0]===entry.c}">
         <b>${a[0]}</b><span>${a[1]}<small dir="ltr">${a[2]}</small></span></button>`).join('')||
         '<p class="mut">لا يوجد حساب مطابق في '+labels[section]+'. راجع الرقم أو الصنف.</p>';
@@ -109,13 +165,14 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       const option=e.target.closest('[data-code]');
       if(!option)return;
       const code=option.dataset.code;
+      if(!rows()[i])rows().push(entry);
       if(entry.c!==code){
         entry.c=code;
         const normal=X(code).a[4];
         if(normal==='دائن'||normal==='مدين')entry.s=normal==='دائن'?'c':'d';
       }
       close();notice('');render();
-      box.querySelector('[data-row="'+i+'"] [data-f="v"]').focus({preventScroll:true});
+      box.querySelector('[data-row="'+i+'"] [data-f="v"]').focus();
     };
     search.focus();
   }
@@ -123,9 +180,21 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
     const pickBtn=e.target.closest('[data-pick]'),remove=e.target.closest('[data-remove]');
     if(pickBtn)pick(+pickBtn.dataset.pick);
     if(remove){
-      rows().splice(+remove.dataset.remove,1);
+      const i=+remove.dataset.remove;
+      const [removed]=rows().splice(i,1);
+      const last=!rows().length;
       if(!rows().length)rows().push(blank());
       notice('');render();
+      if(populated([removed])){
+        const undo=document.createElement('button');
+        undo.className='chip undo-delete';undo.textContent='تراجع عن حذف السطر '+(i+1);
+        undo.onclick=()=>{
+          rows().splice(i,last?1:0,removed);notice('');render();
+          box.querySelector('[data-pick="'+i+'"]').focus();
+        };
+        box.insertBefore(undo,box.querySelector('[data-row="'+i+'"]'));
+        undo.focus({preventScroll:true});
+      }
     }
   };
   box.oninput=({target:t})=>{
@@ -154,11 +223,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
   $('#current').onclick=()=>chooseYear(0);
   $('#prior').onclick=()=>chooseYear(1);
   $('#fsPrint').onclick=()=>window.print();
-  $('#fsAdd').onclick=()=>{
-    rows().push(blank());render();
-    box.querySelector('[data-pick="'+(rows().length-1)+'"]').focus();
-    pick(rows().length-1);
-  };
+  $('#fsAdd').onclick=()=>pick(rows().length);
   $('#fsClear').onchange=e=>{
     const target=Number(e.target.value);
     e.target.value='';
@@ -197,19 +262,31 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
     const list=kind=>replacement&&section===kind?replacement:data[kind];
     const balance=list('balance'),income=list('income');
     const extra=index||replacement?[]:preview;
-    const own=[...list(section),...extra.filter(r=>sectionOf(r.c)===section)];
-    const all=section==='income'?own:[...balance,...income,...extra];
+    const all=section==='income'?[...income,...extra.filter(r=>sectionOf(r.c)==='income')]:[...balance,...income,...extra];
     const valid=all.filter(r=>r.c&&r.v&&!r.error);
-    const state=evaluate(own);
-    const invalid=evaluate(all).invalid;
+    const state=evaluate(all);
     const report=buildStatements(ST,valid);
     const notes=[];
-    const hasIncome=valid.some(r=>sectionOf(r.c)==='income');
+    const hasIncome=report.hasActivity;
     const closed=valid.filter(r=>['120','129'].includes(r.c));
-    if(invalid)notes.push('راجع المبالغ واختر حساباً لكل رصيد، بما في ذلك أرصدة حساب النتائج.');
+    // Check entered balances separately from the simulated journal movements.
+    for(const kind of section==='income'?['income']:['balance','income']){
+      const seen=new Set();
+      list(kind).forEach((r,i)=>{
+        const at=labels[kind]+'، السطر '+(i+1)+' — ';
+        if(r.error)notes.push(at+r.error);
+        else if(!r.c&&r.v)notes.push(at+'اختر حساباً للمبلغ.');
+        else if(r.c&&!r.v)notes.push(at+'أدخل مبلغاً للحساب '+r.c+' أو احذف السطر.');
+        if(r.c&&seen.has(r.c))notes.push(at+'الحساب '+r.c+' مكرّر. أدخل رصيده في سطر واحد.');
+        if(r.c)seen.add(r.c);
+      });
+    }
+    if(state.invalid&&!notes.length)notes.push('مجموع الأرصدة كبير جداً.');
     if(section==='balance'&&closed.length&&hasIncome)notes.push('لا تجمع 120 أو 129 مع حسابات الأعباء والمنتوجات. استُخدمت النتيجة المحسوبة فقط.');
     if(closed.some(r=>r.c==='120')&&closed.some(r=>r.c==='129'))notes.push('راجع نتيجة الإقفال. اختر الربح أو الخسارة للسنة نفسها.');
-    for(const u of [...report.unmapped,...report.warnings])notes.push(u.code+' — '+u.reason);
+    for(const u of report.unmapped)if(!hasIncome||!['120','129'].includes(u.code))notes.push(u.code+' — '+u.reason);
+    const invalid=state.invalid||notes.length>0;
+    for(const u of report.warnings)notes.push(u.code+' — '+u.reason);
     if(section==='balance'&&!state.empty&&!report.checks.bilanBalanced)
       notes.push('الفرق بين الأصول والخصوم '+money(Math.abs(report.assets-report.liabilities))+' دج.');
     const metrics=section==='balance'?
@@ -231,6 +308,8 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       }).join('')+'</tbody></table></div>';
   }
   function update(){
+    if(remember.checked)saveDraft();
+    else if(!draftNote.textContent)draftNote.textContent='الأرصدة مؤقتة. فعّل الحفظ أو نزّل CSV لكل قسم وسنة قبل المغادرة.';
     const states=[calculate(0),calculate(1)];
     const {state,metrics,notes,report}=states[year];
     const R=states[0].report,P=states[1].state.empty?null:states[1].report;
@@ -241,31 +320,57 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       section==='balance'?'الميزانية متوازنة · الأصول = الخصوم':
       report.result===0?'النتيجة الصافية تساوي صفراً':(report.result>0?'ربح صافٍ':'خسارة صافية')+' · '+money(Math.abs(report.result))+' دج';
     const diagnostics=states.flatMap((s,i)=>s.notes.map(t=>names[i]+' · '+t));
-    const diag=diagnostics.length?`<div class="tot bad output-warnings">${diagnostics.join('<br>')}</div>`:'';
+    const diag=diagnostics.length?'<div class="tot bad output-warnings">'+diagnostics.join('<br>')+'</div>':'';
+    const other=states[1-year];
+    const blocked=states.some(s=>s.invalid);
+    const tips=[];
+    if(other.notes.length)tips.push('راجع السنة '+names[1-year]+' — '+other.notes[0]);
+    if(blocked)tips.push('الأرقام مؤقتة. صحّح الأرصدة غير المكتملة للسنتين لتفعيل الطباعة.');
+    else if(states.every(s=>s.state.empty))tips.push('تُتاح الطباعة بعد إدخال الأرصدة.');
+    if(rows().length>=500)tips.push('بلغت الحد الأقصى وهو 500 سطر.');
+    $('#fsHint').textContent=tips.join(' ');
+    $('#previewNote').innerHTML=preview.length?'<div class="tot">تشمل أرقام السنة N معاينة القيد المؤقتة. <button data-undo class="chip">إلغاء المعاينة</button></div>':'';
     const details=preview.length?`<div class="tot">معاينة القيد المضاف إلى السنة N · ${preview.map(l=>l.c+' '+(l.s==='d'?'مدين':'دائن')+' '+fmt(l.v)).join('، ')} <button data-undo class="chip">إلغاء المعاينة</button></div>`:'';
     const foot='<p class="why">المبالغ بالدينار الجزائري. القيم السالبة بين قوسين. الشكل من ملحقات قرار 26 جويلية 2008 كما نُقلت في مرجع جامعي. الترجمة تعليمية.</p>';
     const output=section==='balance'?$('#outBil'):$('#outTcr');
     output.innerHTML=details+diag+(section==='income'?table(ST.tcr,R.tcr,P?.tcr):
       table(ST.bilan_actif,R.actif,P?.actif)+table(ST.bilan_passif,R.passif,P?.passif))+foot;
-    $('#fsPrint').disabled=states.some(s=>s.invalid)||states.every(s=>s.state.empty);
+    $('#fsPrint').disabled=blocked||states.every(s=>s.state.empty);
+    $('#fsPrint').setAttribute('aria-describedby','fsHint');
+    const active=rows().filter(r=>r.c||r.v||r.error);
+    const canExport=active.length&&!evaluate(active).invalid&&active.every(r=>r.c&&r.v)&&
+      new Set(active.map(r=>r.c)).size===active.length;
+    $('#fsExport').disabled=!canExport;
+    $('#fsExport').title='الأرصدة المدخلة في '+title()+' فقط، دون معاينة القيد';
   }
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-undo]')){preview=[];update()}
   });
-  function downloadTemplate(){
-    const data=sample(section).map(r=>[r.c,r.s==='d'?r.v:'',r.s==='c'?r.v:''].join(';'));
+  function downloadCSV(template){
+    const source=template?sample(section):rows().filter(r=>r.c&&r.v);
+    const data=source.map(r=>[r.c,r.s==='d'?r.v:'',r.s==='c'?r.v:''].join(';'));
     const csv=['رقم الحساب;مدين;دائن',...data].join('\r\n');
     const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
     const link=document.createElement('a');
-    link.href=url;link.download='SCF-'+section+'-'+names[year]+'.csv';link.click();
+    link.href=url;link.download='SCF-'+(template?'example-':'')+section+'-'+names[year]+'.csv';link.click();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
+  $('#fsExport').onclick=()=>{
+    downloadCSV(false);
+    notice('يشمل الملف أرصدة '+title()+' المدخلة فقط، دون معاينة القيد.');
+  };
   function previewFile(file,parsed){
     const result=$('#fileResult');
     const {rows:loaded,errors,zeroCount}=parsed;
     if(errors.length){
       result.innerHTML=`<div class="tot bad">لم يتم الاستيراد. ${errors.length} سطر غير صالح.</div>
         <ul>${errors.slice(0,12).map(msg=>'<li>'+esc(msg)+'</li>').join('')}</ul>`;
+      return;
+    }
+    const unmapped=buildStatements(ST,loaded).unmapped;
+    if(unmapped.length){
+      result.innerHTML='<div class="tot bad">لم يتم الاستيراد. لا يمكن إدراج الأرصدة التالية في بنود القائمة.</div><ul>'+
+        unmapped.map(u=>'<li>'+u.code+' — '+u.reason+'</li>').join('')+'</ul>';
       return;
     }
     const {metrics,notes}=calculate(year,loaded);
@@ -294,7 +399,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       <div role="status" id="fileResult"></div>`);
     const input=$('#fsFile');
     $('#chooseFile').onclick=()=>input.click();
-    $('#downloadTemplate').onclick=downloadTemplate;
+    $('#downloadTemplate').onclick=()=>downloadCSV(true);
     input.onchange=async()=>{
       const file=input.files[0];
       if(!file)return;
@@ -312,6 +417,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
   };
   return {
     close,
+    unsaved,
     switchTo(kind){section=kind;notice('');render()},
     preview(lines){preview=lines.filter(l=>l.v).map(({c,s,v})=>({c,s,v}));year=0}
   };

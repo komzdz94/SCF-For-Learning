@@ -146,3 +146,47 @@ a{color:var(--teal)}
   #fsBox .row{grid-template-columns:1fr 1fr}
 }
 @media print{.output-warnings{display:block}}
+
+.draft-choice{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.draft-choice input{accent-color:var(--teal);width:18px;height:18px;flex:none}
+#draftNote{margin:2px 0 14px}
+#fsExport,.undo-delete{margin-block:10px}
+#fsHint:empty{display:none}
+.review{padding:12px 0;border-block-start:1px solid var(--line)}
+.review summary{cursor:pointer;font-weight:700}
+#lmBox,#lmBox .tot,.row input,.row button{scroll-margin-block:88px 24px}
+.shead{position:sticky;top:0;z-index:2;padding-block:8px;background:#151a23}
+.sheet{overscroll-behavior:contain}
+body:has(.sheet.open),body.side-open{overflow:hidden}
+.side .nav,.side .tog,.side .brand{flex-shrink:0}
+.scroll{overscroll-behavior-inline:contain}
+.stmt th:not(:first-child),.stmt td.n{text-align:right}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:900px){
+  /* Keep the menu above the backdrop even when the sidebar is expanded. */
+  .shell{z-index:auto}
+  .side-open .side{overscroll-behavior:contain}
+  .side-open .nav button{min-height:46px}
+  #q{font-size:16px}
+  .acc,.chip,.tog,.x,.back,.row input,.row select{min-height:44px}
+  .col-main,.col-side,.list,.grid{grid-template-columns:minmax(0,1fr)}
+  #fsAdd,#fsExport{width:100%}
+  #fsExport{margin-bottom:0}
+  .view,.gl,.acc span,.card{min-width:0}
+  .stmt caption{position:sticky;right:0}
+}
+@media(max-width:380px){
+  .fs-toolbar>.chips:not(.period){grid-template-columns:minmax(0,1fr)}
+  .fs-summary{grid-template-columns:minmax(0,1fr)}
+  .fs-summary>div:last-child{display:block}
+  .row,#fsBox .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row .field:nth-child(3){grid-row:3}
+}
+@media print{
+  body::before{display:none}
+  .stmt{table-layout:fixed;width:100%}
+  .stmt th:first-child{width:37%}
+  .stmt th,.stmt td,.stmt td.n{white-space:normal;overflow-wrap:anywhere}
+  .stmt caption{position:static}
+  .stmt .n{font-size:8pt}
+}

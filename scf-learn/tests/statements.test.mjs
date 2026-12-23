@@ -9,6 +9,19 @@ const ST = data.statements;
 const tb = data.trial_balance.map(l => ({ c: l.account, s: l.side, v: l.amount }));
 const DA = n => n * 100; // دينار -> سنتيم
 
+test('كل حساب مصنّف يؤثر بكامل قيمته مرة واحدة في كل جهة',()=>{
+  for(const {accounts} of data.classes)for(const {code} of accounts)for(const s of ['d','c']){
+    const r=buildStatements(ST,[{c:code,s,v:123.45}]);
+    if(r.unmapped.length)continue;
+    assert.equal(r.assets-r.liabilities,s==='d'?12345:-12345,code+':'+s);
+  }
+});
+test('الحركات المتعاكسة في الحساب نفسه لا تلغي نتيجة الإقفال',()=>{
+  const r=buildStatements(ST,[{c:'120',s:'c',v:10},{c:'700',s:'d',v:5},{c:'700',s:'c',v:5}]);
+  assert.equal(r.hasActivity,false);
+  assert.equal(r.passif.by.p_resultat.val,1000);
+});
+
 test('الشكل الرسمي: معرّفات فريدة ومراجع صالحة', () => {
   for (const k of ['bilan_actif', 'bilan_passif', 'tcr']) {
     const ids = ST[k].lines.map(l => l.id);

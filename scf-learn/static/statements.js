@@ -22,8 +22,9 @@ function buildStatements(ST, tb) {
   const take = (rules = []) => rules.reduce((sum, r) => {
     for (const [code, n] of net) {
       if (!code.startsWith(r.a) || n === 0 || (r.x || []).some(x => code.startsWith(x))) continue;
-      used.add(code);
       let v = r.n === 'd' ? n : -n;
+      if(r.split && v<=0)continue;
+      used.add(code);
       if (r.split) v = Math.max(v, 0);
       else if (v < 0 && !r.signed && !(r.rev || []).some(x => code.startsWith(x))) warnings.push({ code, reason: 'رصيد في الجهة المعاكسة للطبيعي' });
       sum += (r.sign || 1) * v;
@@ -59,7 +60,7 @@ function buildStatements(ST, tb) {
     .map(([code]) => ({ code, reason: groupReason(ST.group_accounts || {}, code) || 'لا يوجد له بند في الشكل الرسمي المعتمد هنا' }));
   const A = actif.by.a_total.net, P = passif.by.p_total.val;
   return {
-    tcr, actif, passif, unmapped, warnings,
+    tcr, actif, passif, unmapped, warnings, hasActivity,
     totals: { D, K }, assets: A, liabilities: P, result: tcr.by.x_net.val,
     checks: { tbBalanced: D === K, bilanBalanced: A === P, complete: unmapped.length === 0 },
   };

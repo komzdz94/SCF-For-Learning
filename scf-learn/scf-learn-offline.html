@@ -391,6 +391,50 @@ a{color:var(--teal)}
   #fsBox .row{grid-template-columns:1fr 1fr}
 }
 @media print{.output-warnings{display:block}}
+
+.draft-choice{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.draft-choice input{accent-color:var(--teal);width:18px;height:18px;flex:none}
+#draftNote{margin:2px 0 14px}
+#fsExport,.undo-delete{margin-block:10px}
+#fsHint:empty{display:none}
+.review{padding:12px 0;border-block-start:1px solid var(--line)}
+.review summary{cursor:pointer;font-weight:700}
+#lmBox,#lmBox .tot,.row input,.row button{scroll-margin-block:88px 24px}
+.shead{position:sticky;top:0;z-index:2;padding-block:8px;background:#151a23}
+.sheet{overscroll-behavior:contain}
+body:has(.sheet.open),body.side-open{overflow:hidden}
+.side .nav,.side .tog,.side .brand{flex-shrink:0}
+.scroll{overscroll-behavior-inline:contain}
+.stmt th:not(:first-child),.stmt td.n{text-align:right}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:900px){
+  /* Keep the menu above the backdrop even when the sidebar is expanded. */
+  .shell{z-index:auto}
+  .side-open .side{overscroll-behavior:contain}
+  .side-open .nav button{min-height:46px}
+  #q{font-size:16px}
+  .acc,.chip,.tog,.x,.back,.row input,.row select{min-height:44px}
+  .col-main,.col-side,.list,.grid{grid-template-columns:minmax(0,1fr)}
+  #fsAdd,#fsExport{width:100%}
+  #fsExport{margin-bottom:0}
+  .view,.gl,.acc span,.card{min-width:0}
+  .stmt caption{position:sticky;right:0}
+}
+@media(max-width:380px){
+  .fs-toolbar>.chips:not(.period){grid-template-columns:minmax(0,1fr)}
+  .fs-summary{grid-template-columns:minmax(0,1fr)}
+  .fs-summary>div:last-child{display:block}
+  .row,#fsBox .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row .field:nth-child(3){grid-row:3}
+}
+@media print{
+  body::before{display:none}
+  .stmt{table-layout:fixed;width:100%}
+  .stmt th:first-child{width:37%}
+  .stmt th,.stmt td,.stmt td.n{white-space:normal;overflow-wrap:anywhere}
+  .stmt caption{position:static}
+  .stmt .n{font-size:8pt}
+}
 </style>
 </head>
 <body>
@@ -439,6 +483,9 @@ a{color:var(--teal)}
     </div>
   </div>
   <div id="fsNotice" role="status"></div>
+  <label class="draft-choice"><input type="checkbox" id="saveDraft"> احتفظ بأرصدة القسمين عند التحديث في هذا التبويب</label>
+  <p id="draftNote" role="status" class="mut xs"></p>
+  <div id="previewNote"></div>
   <div id="fsSummary" class="fs-summary"></div>
   <section class="panel fs-panel">
     <div class="fs-heading">
@@ -451,7 +498,9 @@ a{color:var(--teal)}
     </div>
     <div id="fsBox"></div>
     <button class="chip" id="fsAdd">+ إضافة حساب</button>
+    <button class="chip" id="fsExport">تنزيل أرصدة السنة CSV</button>
     <div id="fsTotal" role="status"></div>
+    <p id="fsHint" class="why"></p>
   </section>
 </div>
 </div>
@@ -472,10 +521,31 @@ a{color:var(--teal)}
 <datalist id="accounts"></datalist>
 <div class="sheet" id="sheet" role="dialog" aria-label="تفاصيل الحساب"></div>
 <script>
-/* أي عطل يظهر كرسالة مرئية بدل صفحة فارغة */
-(function(){function fatal(m){if(document.querySelector('.fatal[data-js]'))return;var d=document.createElement('div');d.className='fatal';d.setAttribute('data-js','1');d.setAttribute('role','alert');var t=document.createElement('b');t.textContent='تعذّر تشغيل الصفحة';var p=document.createElement('p');p.textContent=m;d.appendChild(t);d.appendChild(p);document.body.insertBefore(d,document.body.firstChild)}
-window.addEventListener('error',function(e){fatal(e.message||'خطأ غير معروف')});
-window.addEventListener('unhandledrejection',function(e){fatal(String(e.reason&&e.reason.message||e.reason))})})();
+(function(){
+  function fatal(message){
+    if(document.querySelector('.fatal[data-js]'))return;
+    const box=document.createElement('div');
+    box.className='fatal';
+    box.dataset.js='1';
+    box.setAttribute('role','alert');
+    const title=document.createElement('b'),description=document.createElement('p');
+    title.textContent='تعذّر إكمال العملية';
+    description.textContent=message;
+    const retry=document.createElement('button'),dismiss=document.createElement('button');
+    retry.className=dismiss.className='chip';
+    retry.textContent='إعادة تحميل الصفحة';
+    retry.onclick=()=>location.reload();
+    dismiss.textContent='إغلاق';
+    dismiss.onclick=()=>box.remove();
+    box.append(title,description,retry,dismiss);
+    document.body.prepend(box);
+  }
+  window.addEventListener('error',e=>{
+    if(e.target instanceof HTMLScriptElement)fatal('تعذّر تحميل أحد ملفات التطبيق. تحقّق من الاتصال وأعد المحاولة.');
+    else if(e.message)fatal(e.message);
+  },true);
+  window.addEventListener('unhandledrejection',e=>fatal(String(e.reason?.message||e.reason)));
+})();
 </script>
 <script>
 (function (root) {
@@ -502,8 +572,9 @@ function buildStatements(ST, tb) {
   const take = (rules = []) => rules.reduce((sum, r) => {
     for (const [code, n] of net) {
       if (!code.startsWith(r.a) || n === 0 || (r.x || []).some(x => code.startsWith(x))) continue;
-      used.add(code);
       let v = r.n === 'd' ? n : -n;
+      if(r.split && v<=0)continue;
+      used.add(code);
       if (r.split) v = Math.max(v, 0);
       else if (v < 0 && !r.signed && !(r.rev || []).some(x => code.startsWith(x))) warnings.push({ code, reason: 'رصيد في الجهة المعاكسة للطبيعي' });
       sum += (r.sign || 1) * v;
@@ -539,7 +610,7 @@ function buildStatements(ST, tb) {
     .map(([code]) => ({ code, reason: groupReason(ST.group_accounts || {}, code) || 'لا يوجد له بند في الشكل الرسمي المعتمد هنا' }));
   const A = actif.by.a_total.net, P = passif.by.p_total.val;
   return {
-    tcr, actif, passif, unmapped, warnings,
+    tcr, actif, passif, unmapped, warnings, hasActivity,
     totals: { D, K }, assets: A, liabilities: P, result: tcr.by.x_net.val,
     checks: { tbBalanced: D === K, bilanBalanced: A === P, complete: unmapped.length === 0 },
   };
@@ -557,14 +628,31 @@ const digits = value => String(value)
   .replace(/[۰-۹]/g, c => c.charCodeAt(0)-1776);
 
 function amount(raw) {
-  const s = digits(raw).trim().replace(/٫/g,'.').replace(/٬/g,',');
+  let s = digits(raw).trim().replace(/٫/g,'.');
   if (!s) return {v:0};
   if (/^[-−]/.test(s)) return {v:0,error:'المبلغ يجب أن يكون موجبًا'};
+  // Keep explicit Arabic thousands separators distinct from decimal commas.
+  if (/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d{1,2})?$/.test(s)) s=s.replace(/\s/g,'');
+  if (/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(s)) s=s.replaceAll('.','');
+  if (/^\d+,\d{1,2}$/.test(s)) s=s.replace(',','.');
+  s=s.replace(/٬/g,',');
   if (!/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{0,2})?|\.\d{1,2})$/.test(s))
     return {v:0,error:'اكتب مبلغاً بخانتين عشريتين على الأكثر، مثل 1,250.50'};
   const v = Number(s.replace(/,/g,''));
-  if (!Number.isSafeInteger(Math.round(v*100))) return {v:0,error:'المبلغ كبير جداً'};
+  if (!Number.isSafeInteger(Math.round(v*100)) || v>=2**46) return {v:0,error:'المبلغ كبير جداً'};
   return {v};
+}
+
+function normalizeSearch(value){
+  return digits(value).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065fـ]/g,'')
+    .replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[’']/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+}
+function matchAccounts(accounts,value){
+  const term=normalizeSearch(value);
+  if(!term)return accounts;
+  if(/^\d+$/.test(term))return accounts.filter(({a})=>a[0].startsWith(term))
+    .sort((x,y)=>Number(y.a[0]===term)-Number(x.a[0]===term));
+  return accounts.filter(({a})=>normalizeSearch(a.slice(0,3).join(' ').replaceAll('&#39;',"'")).includes(term));
 }
 
 function evaluate(lines,solution) {
@@ -578,18 +666,21 @@ function evaluate(lines,solution) {
     return JSON.stringify([...sums].sort());
   };
   let debit=0,credit=0;
+  const net=new Map();
   for (const row of lines) {
     const cents=Math.round(row.v*100);
+    net.set(row.c,(net.get(row.c)||0)+(row.s==='d'?cents:-cents));
     if (row.s==='d') debit+=cents;
     else credit+=cents;
   }
   const invalid=lines.some(l=>l.error || l.accountError || (!l.c && l.v)) ||
     !Number.isSafeInteger(debit) || !Number.isSafeInteger(credit);
   const empty=!debit && !credit;
-  const balanced=!invalid && !empty && debit===credit;
-  return {debit,credit,invalid,empty,balanced,correct:balanced && !!solution && key(lines)===key(solution)};
+  const noEffect=!invalid&&!empty&&[...net.values()].every(v=>!v);
+  const balanced=!invalid && !empty && !noEffect && debit===credit;
+  return {debit,credit,invalid,empty,noEffect,balanced,correct:balanced && !!solution && key(lines)===key(solution)};
 }
-root.SCFPractice={digits,amount,evaluate};
+root.SCFPractice={digits,amount,evaluate,matchAccounts};
 if(typeof module!=='undefined' && module.exports) module.exports=root.SCFPractice;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
@@ -618,9 +709,9 @@ function header(row){
   const index=Object.fromEntries(fields.map((name,i)=>[name,i]).filter(([k])=>k));
   if(index.code==null)return null;
   if((index.debit!=null&&index.credit!=null)||(index.side!=null&&index.value!=null)){
-    if(fields.filter(Boolean).length!==Object.keys(index).length||index.debit!=null&&index.value!=null)
+    if(fields.filter(Boolean).length!==3)
       fail('توجد أعمدة أرصدة متكررة. استورد سنة واحدة في كل مرة.');
-    return index;
+    return {...index,width:row.length};
   }
   return null;
 }
@@ -628,7 +719,7 @@ function readCSV(text){
   const input=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
   if(input.includes('\0'))fail('اختر ملفاً نصياً بترميز UTF-8.');
   const records=input.split('\n').filter(l=>l.trim()).slice(0,15);
-  const sep=['\t',';',',','،'].find(s=>records.some(line=>line.split(s).length>=3));
+  const sep=['\t',';',',','،'].find(s=>records.some(line=>header(line.split(s).map(v=>v.trim().replace(/^"|"$/g,'')))));
   if(!sep)fail('لم أجد أعمدة الحساب والمدين والدائن. نزّل النموذج لمعرفة التنسيق.');
   const rows=[];
   let row=[],cell='',quoted=false;
@@ -649,14 +740,13 @@ function readCSV(text){
 function numeric(value){
   let s=clean(value).replace(/\s*(?:DA|DZD|دج)$/i,'').trim();
   if(!s||/^[-—–]$/.test(s))return 0;
-  if(/^\d{1,3}(?:[\s\u202f]\d{3})+(?:[.,٫]\d{1,2})?$/.test(s))s=s.replace(/\s/g,'');
-  if(/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(s))s=s.replaceAll('.','');
-  if(/^\d+,\d{1,2}$/.test(s))s=s.replace(',','.');
   const res=amount(s);
   if(res.error)fail(res.error);
   return res.v;
 }
 function decodeRow(row,index){
+  if(row.length>index.width)
+    fail('عدد الخانات يتجاوز عدد الأعمدة. ضع المبلغ الذي يحتوي على فاصلة بين علامتي تنصيص.');
   const c=clean(row[index.code]);
   if(!/^\d{2,}$/.test(c))fail('رقم الحساب غير صالح.');
   if(index.debit!=null){
@@ -686,7 +776,7 @@ function analyze(matrix,section,lookup){
     const head=header(row);
     if(head){index=head;continue}
     if(!index){
-      if(i<10&&!row.some(v=>/^\d{2,4}$/.test(clean(v))))continue;
+      if(i<10&&!row.some(v=>/^\d{2,}$/.test(clean(v))))continue;
       fail('تعذّر تحديد الأعمدة. استعمل رقم الحساب، مدين، دائن أو رقم الحساب، الجهة، المبلغ.');
     }
     try{
@@ -770,6 +860,7 @@ async function readXLSX(buffer){
       const raw=tags(cell,'v')[0]?.textContent??'';
       cells[col]=type==='s'?strings[Number(raw)]:type==='inlineStr'?texts(cell):raw;
     }
+    while(cells.length&&!clean(cells.at(-1)))cells.pop();
     return Array.from(cells,v=>v??'');
   });
 }
@@ -777,7 +868,7 @@ async function readXLSX(buffer){
 function pdfTable(pages){
   const matrix=[];
   let found=false;
-  for(const items of pages){
+  for(const [pageIndex,items] of pages.entries()){
     const lines=[];
     const tokens=items.filter(t=>clean(t.str)).map(t=>({s:clean(t.str),x:t.transform[4],y:t.transform[5],w:t.width}));
     tokens.sort((a,b)=>b.y-a.y);
@@ -802,21 +893,29 @@ function pdfTable(pages){
         found=true;
         continue;
       }
-      if(!anchors){
-        if(/^\d{2,}[\s;,]/.test(text)&&/\d[.,]\d/.test(text))
-          fail('وجدت أرصدة دون رؤوس أعمدة واضحة. كرّر عناوين الجدول في كل صفحة.');
-        if(/^(bilan|tcr|compte de résultat|الميزانية|حساب النتائج)$/i.test(text))matrix.push([text]);
+      if(/^(bilan|tcr|compte de résultat|الميزانية|حساب النتائج)$/i.test(text)){
+        matrix.push([text]);
         continue;
       }
-      if(!/\d/.test(text)||/^(?:page|صفحة)\s*\d+/i.test(text))continue;
+      if(!anchors){
+        if(values.filter(v=>/^\d/.test(v)).length>=2 || /^\d{2,}[\s;,]+\d/.test(text))
+          fail('وجدت أرصدة دون رؤوس أعمدة واضحة. كرّر عناوين الجدول في كل صفحة.');
+        continue;
+      }
+      if(/^(?:page|صفحة)\s*\d+/i.test(text))continue;
+      if(!/\d/.test(text))continue;
       const row=anchors.map(()=>'');
       for(const t of spans){
         const distances=anchors.map(x=>Math.abs(x-(t.x+t.end)/2));
         const i=distances.indexOf(Math.min(...distances));
+        if(distances.some((d,j)=>j!==i&&Math.abs(d-distances[i])<2))
+          fail('موضع المبلغ غير واضح بين عمودين. راجع محاذاة الجدول أو استعمل CSV.');
         row[i]=(row[i]+' '+t.s).trim();
       }
       matrix.push(row);
     }
+    if(!anchors&&pages.length>1)
+      fail('لا تظهر عناوين الجدول في الصفحة '+(pageIndex+1)+'. كرّر العناوين في كل صفحة لتجنب فقدان أرصدة.');
   }
   if(!found)fail('لم أجد جدولاً نصياً بعناوين الحساب والمدين والدائن. الصور وملفات المسح الضوئي لا تدعم الاستخراج المباشر.');
   return matrix;
@@ -866,8 +965,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;
 <script>
 (function(root){
 'use strict';
-root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
-  const {digits,amount,evaluate}=root.SCFPractice;
+root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
+  const {amount,evaluate,matchAccounts}=root.SCFPractice;
   const {buildStatements}=root.SCFEngine;
   const {sectionOf,labels,analyze,parseFile}=root.SCFImport;
   const $=s=>document.querySelector(s);
@@ -880,10 +979,61 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
   const rows=()=>years[year][section];
   const money=c=>c==null?'—':c<0?'('+fmt(-c/100)+')':fmt(c/100);
   const title=()=>labels[section]+' · '+names[year];
-  const notice=text=>{$('#fsNotice').textContent=text};
+  const notice=text=>{
+    $('#fsNotice').textContent=text;
+    box.querySelector('.undo-delete')?.remove();
+  };
   const populated=list=>list.some(r=>r.c||r.v||r.error);
   const sample=kind=>TB.filter(([c])=>sectionOf(c)===kind).map(([c,s,v])=>({c,s,v}));
   const classes=()=>section==='income'?[6,7]:[1,2,3,4,5];
+  const storageKey='scf.statements.v1',remember=$('#saveDraft'),draftNote=$('#draftNote');
+  let saved=false;
+  function restoreDraft(){
+    remember.checked=false;
+    try{
+      const data=JSON.parse(sessionStorage.getItem(storageKey));
+      if(!data)return;
+      const restored=[0,1].map(i=>Object.fromEntries(['income','balance'].map(kind=>{
+        const list=data.years[i][kind];
+        if(!Array.isArray(list)||!list.length||list.length>500)throw Error();
+        return [kind,list.map(({c,s,raw})=>{
+          if(typeof c!=='string'||(c&&(!X(c)||sectionOf(c)!==kind))||
+             !['c','d'].includes(s)||typeof raw!=='string')throw Error();
+          const parsed=amount(raw);
+          return {c,s,...parsed,...(parsed.error?{raw}:{})};
+        })];
+      })));
+      years.splice(0,2,...restored);
+      year=data.year===1?1:0;
+      remember.checked=true;
+      saved=true;
+    }catch{
+      draftNote.textContent='تعذّر استرجاع الأرصدة من هذا التبويب. احتفظ بنسخة CSV قبل المغادرة.';
+    }
+  }
+  function saveDraft(){
+    try{
+      saved=false;
+      if(remember.checked){
+        const data=years.map(y=>Object.fromEntries(Object.entries(y).map(([kind,list])=>
+          [kind,list.map(({c,s,v,raw})=>({c,s,raw:raw??(v?String(v):'')}))])));
+        sessionStorage.setItem(storageKey,JSON.stringify({years:data,year}));
+        saved=true;
+        draftNote.textContent='حُفظت الأرصدة في هذا التبويب فقط. معاينة القيد مؤقتة ولا تُحفظ.';
+      }else{
+        sessionStorage.removeItem(storageKey);
+        draftNote.textContent='الأرصدة مؤقتة. فعّل الحفظ أو نزّل CSV لكل قسم وسنة قبل المغادرة.';
+      }
+    }catch{
+      remember.checked=false;
+      try{sessionStorage.removeItem(storageKey)}catch{}
+      draftNote.textContent='تعذّر تحديث الحفظ في المتصفح. نزّل نسخة CSV قبل المغادرة.';
+    }
+  }
+  restoreDraft();
+  remember.onchange=saveDraft;
+  const unsaved=()=>!saved&&years.some(y=>populated(y.income)||populated(y.balance));
+  const placements=new Map();
   function close(){
     revision++;
     if(dialog.open)dialog.close();
@@ -900,11 +1050,17 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
   dialog.oncancel=()=>{revision++};
   function describe(l){
     if(!l.c)return '';
+    const key=l.c+l.s;
+    if(placements.has(key))return placements.get(key);
     const report=buildStatements(ST,[{...l,v:1}]);
     const tables=section==='income'?[['',report.tcr]]:[['الأصول · ',report.actif],['الخصوم · ',report.passif]];
     for(const [place,t] of tables){
       const item=t.rows.find(r=>r.kind==='item'&&(r.val||r.brut||r.amort));
-      if(item)return place+item.ar+(item.amort?' · خصم':'');
+      if(item){
+        const label=place+item.ar+(item.amort?' · خصم':'');
+        placements.set(key,label);
+        return label;
+      }
     }
     return 'بلا بند مباشر · اختر حساباً تفصيلياً';
   }
@@ -938,11 +1094,12 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
     }
     box.innerHTML='<div class="row row-titles" aria-hidden="true"><span>الحساب والبند</span><span>جهة الرصيد</span><span>المبلغ (دج)</span><span>حذف</span></div>'+
       rows().map(rowHTML).join('');
+    $('#fsAdd').disabled=rows().length>=500;
     update();
   }
   function chooseYear(n){year=n;notice('');render()}
   function pick(i){
-    const entry=rows()[i];
+    const entry=rows()[i]||blank();
     open('اختيار حساب · '+title(),`<div class="picker-controls">
       <input id="pickText" type="search" placeholder="رقم الحساب أو اسمه بالعربية أو الفرنسية" aria-label="البحث عن حساب" autocomplete="off">
       <select id="pickClass" aria-label="تصفية حسب الصنف"><option value="">كل الأصناف</option>
@@ -950,9 +1107,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       </div><div id="pickList" class="pick-list"></div>`);
     const search=$('#pickText'),filter=$('#pickClass'),list=$('#pickList');
     function refresh(){
-      const term=nz(digits(search.value).trim());
-      const options=ALL.filter(({a})=>sectionOf(a[0])===section&&a[0].startsWith(filter.value)&&
-        nz(a.slice(0,3).join(' ')).includes(term));
+      const options=matchAccounts(ALL.filter(({a})=>sectionOf(a[0])===section&&a[0].startsWith(filter.value)),search.value);
       list.innerHTML=options.map(({a})=>`<button class="pick-item" data-code="${a[0]}" aria-pressed="${a[0]===entry.c}">
         <b>${a[0]}</b><span>${a[1]}<small dir="ltr">${a[2]}</small></span></button>`).join('')||
         '<p class="mut">لا يوجد حساب مطابق في '+labels[section]+'. راجع الرقم أو الصنف.</p>';
@@ -975,13 +1130,14 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       const option=e.target.closest('[data-code]');
       if(!option)return;
       const code=option.dataset.code;
+      if(!rows()[i])rows().push(entry);
       if(entry.c!==code){
         entry.c=code;
         const normal=X(code).a[4];
         if(normal==='دائن'||normal==='مدين')entry.s=normal==='دائن'?'c':'d';
       }
       close();notice('');render();
-      box.querySelector('[data-row="'+i+'"] [data-f="v"]').focus({preventScroll:true});
+      box.querySelector('[data-row="'+i+'"] [data-f="v"]').focus();
     };
     search.focus();
   }
@@ -989,9 +1145,21 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
     const pickBtn=e.target.closest('[data-pick]'),remove=e.target.closest('[data-remove]');
     if(pickBtn)pick(+pickBtn.dataset.pick);
     if(remove){
-      rows().splice(+remove.dataset.remove,1);
+      const i=+remove.dataset.remove;
+      const [removed]=rows().splice(i,1);
+      const last=!rows().length;
       if(!rows().length)rows().push(blank());
       notice('');render();
+      if(populated([removed])){
+        const undo=document.createElement('button');
+        undo.className='chip undo-delete';undo.textContent='تراجع عن حذف السطر '+(i+1);
+        undo.onclick=()=>{
+          rows().splice(i,last?1:0,removed);notice('');render();
+          box.querySelector('[data-pick="'+i+'"]').focus();
+        };
+        box.insertBefore(undo,box.querySelector('[data-row="'+i+'"]'));
+        undo.focus({preventScroll:true});
+      }
     }
   };
   box.oninput=({target:t})=>{
@@ -1020,11 +1188,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
   $('#current').onclick=()=>chooseYear(0);
   $('#prior').onclick=()=>chooseYear(1);
   $('#fsPrint').onclick=()=>window.print();
-  $('#fsAdd').onclick=()=>{
-    rows().push(blank());render();
-    box.querySelector('[data-pick="'+(rows().length-1)+'"]').focus();
-    pick(rows().length-1);
-  };
+  $('#fsAdd').onclick=()=>pick(rows().length);
   $('#fsClear').onchange=e=>{
     const target=Number(e.target.value);
     e.target.value='';
@@ -1063,19 +1227,31 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
     const list=kind=>replacement&&section===kind?replacement:data[kind];
     const balance=list('balance'),income=list('income');
     const extra=index||replacement?[]:preview;
-    const own=[...list(section),...extra.filter(r=>sectionOf(r.c)===section)];
-    const all=section==='income'?own:[...balance,...income,...extra];
+    const all=section==='income'?[...income,...extra.filter(r=>sectionOf(r.c)==='income')]:[...balance,...income,...extra];
     const valid=all.filter(r=>r.c&&r.v&&!r.error);
-    const state=evaluate(own);
-    const invalid=evaluate(all).invalid;
+    const state=evaluate(all);
     const report=buildStatements(ST,valid);
     const notes=[];
-    const hasIncome=valid.some(r=>sectionOf(r.c)==='income');
+    const hasIncome=report.hasActivity;
     const closed=valid.filter(r=>['120','129'].includes(r.c));
-    if(invalid)notes.push('راجع المبالغ واختر حساباً لكل رصيد، بما في ذلك أرصدة حساب النتائج.');
+    // Check entered balances separately from the simulated journal movements.
+    for(const kind of section==='income'?['income']:['balance','income']){
+      const seen=new Set();
+      list(kind).forEach((r,i)=>{
+        const at=labels[kind]+'، السطر '+(i+1)+' — ';
+        if(r.error)notes.push(at+r.error);
+        else if(!r.c&&r.v)notes.push(at+'اختر حساباً للمبلغ.');
+        else if(r.c&&!r.v)notes.push(at+'أدخل مبلغاً للحساب '+r.c+' أو احذف السطر.');
+        if(r.c&&seen.has(r.c))notes.push(at+'الحساب '+r.c+' مكرّر. أدخل رصيده في سطر واحد.');
+        if(r.c)seen.add(r.c);
+      });
+    }
+    if(state.invalid&&!notes.length)notes.push('مجموع الأرصدة كبير جداً.');
     if(section==='balance'&&closed.length&&hasIncome)notes.push('لا تجمع 120 أو 129 مع حسابات الأعباء والمنتوجات. استُخدمت النتيجة المحسوبة فقط.');
     if(closed.some(r=>r.c==='120')&&closed.some(r=>r.c==='129'))notes.push('راجع نتيجة الإقفال. اختر الربح أو الخسارة للسنة نفسها.');
-    for(const u of [...report.unmapped,...report.warnings])notes.push(u.code+' — '+u.reason);
+    for(const u of report.unmapped)if(!hasIncome||!['120','129'].includes(u.code))notes.push(u.code+' — '+u.reason);
+    const invalid=state.invalid||notes.length>0;
+    for(const u of report.warnings)notes.push(u.code+' — '+u.reason);
     if(section==='balance'&&!state.empty&&!report.checks.bilanBalanced)
       notes.push('الفرق بين الأصول والخصوم '+money(Math.abs(report.assets-report.liabilities))+' دج.');
     const metrics=section==='balance'?
@@ -1097,6 +1273,8 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       }).join('')+'</tbody></table></div>';
   }
   function update(){
+    if(remember.checked)saveDraft();
+    else if(!draftNote.textContent)draftNote.textContent='الأرصدة مؤقتة. فعّل الحفظ أو نزّل CSV لكل قسم وسنة قبل المغادرة.';
     const states=[calculate(0),calculate(1)];
     const {state,metrics,notes,report}=states[year];
     const R=states[0].report,P=states[1].state.empty?null:states[1].report;
@@ -1107,31 +1285,57 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       section==='balance'?'الميزانية متوازنة · الأصول = الخصوم':
       report.result===0?'النتيجة الصافية تساوي صفراً':(report.result>0?'ربح صافٍ':'خسارة صافية')+' · '+money(Math.abs(report.result))+' دج';
     const diagnostics=states.flatMap((s,i)=>s.notes.map(t=>names[i]+' · '+t));
-    const diag=diagnostics.length?`<div class="tot bad output-warnings">${diagnostics.join('<br>')}</div>`:'';
+    const diag=diagnostics.length?'<div class="tot bad output-warnings">'+diagnostics.join('<br>')+'</div>':'';
+    const other=states[1-year];
+    const blocked=states.some(s=>s.invalid);
+    const tips=[];
+    if(other.notes.length)tips.push('راجع السنة '+names[1-year]+' — '+other.notes[0]);
+    if(blocked)tips.push('الأرقام مؤقتة. صحّح الأرصدة غير المكتملة للسنتين لتفعيل الطباعة.');
+    else if(states.every(s=>s.state.empty))tips.push('تُتاح الطباعة بعد إدخال الأرصدة.');
+    if(rows().length>=500)tips.push('بلغت الحد الأقصى وهو 500 سطر.');
+    $('#fsHint').textContent=tips.join(' ');
+    $('#previewNote').innerHTML=preview.length?'<div class="tot">تشمل أرقام السنة N معاينة القيد المؤقتة. <button data-undo class="chip">إلغاء المعاينة</button></div>':'';
     const details=preview.length?`<div class="tot">معاينة القيد المضاف إلى السنة N · ${preview.map(l=>l.c+' '+(l.s==='d'?'مدين':'دائن')+' '+fmt(l.v)).join('، ')} <button data-undo class="chip">إلغاء المعاينة</button></div>`:'';
     const foot='<p class="why">المبالغ بالدينار الجزائري. القيم السالبة بين قوسين. الشكل من ملحقات قرار 26 جويلية 2008 كما نُقلت في مرجع جامعي. الترجمة تعليمية.</p>';
     const output=section==='balance'?$('#outBil'):$('#outTcr');
     output.innerHTML=details+diag+(section==='income'?table(ST.tcr,R.tcr,P?.tcr):
       table(ST.bilan_actif,R.actif,P?.actif)+table(ST.bilan_passif,R.passif,P?.passif))+foot;
-    $('#fsPrint').disabled=states.some(s=>s.invalid)||states.every(s=>s.state.empty);
+    $('#fsPrint').disabled=blocked||states.every(s=>s.state.empty);
+    $('#fsPrint').setAttribute('aria-describedby','fsHint');
+    const active=rows().filter(r=>r.c||r.v||r.error);
+    const canExport=active.length&&!evaluate(active).invalid&&active.every(r=>r.c&&r.v)&&
+      new Set(active.map(r=>r.c)).size===active.length;
+    $('#fsExport').disabled=!canExport;
+    $('#fsExport').title='الأرصدة المدخلة في '+title()+' فقط، دون معاينة القيد';
   }
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-undo]')){preview=[];update()}
   });
-  function downloadTemplate(){
-    const data=sample(section).map(r=>[r.c,r.s==='d'?r.v:'',r.s==='c'?r.v:''].join(';'));
+  function downloadCSV(template){
+    const source=template?sample(section):rows().filter(r=>r.c&&r.v);
+    const data=source.map(r=>[r.c,r.s==='d'?r.v:'',r.s==='c'?r.v:''].join(';'));
     const csv=['رقم الحساب;مدين;دائن',...data].join('\r\n');
     const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
     const link=document.createElement('a');
-    link.href=url;link.download='SCF-'+section+'-'+names[year]+'.csv';link.click();
+    link.href=url;link.download='SCF-'+(template?'example-':'')+section+'-'+names[year]+'.csv';link.click();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
+  $('#fsExport').onclick=()=>{
+    downloadCSV(false);
+    notice('يشمل الملف أرصدة '+title()+' المدخلة فقط، دون معاينة القيد.');
+  };
   function previewFile(file,parsed){
     const result=$('#fileResult');
     const {rows:loaded,errors,zeroCount}=parsed;
     if(errors.length){
       result.innerHTML=`<div class="tot bad">لم يتم الاستيراد. ${errors.length} سطر غير صالح.</div>
         <ul>${errors.slice(0,12).map(msg=>'<li>'+esc(msg)+'</li>').join('')}</ul>`;
+      return;
+    }
+    const unmapped=buildStatements(ST,loaded).unmapped;
+    if(unmapped.length){
+      result.innerHTML='<div class="tot bad">لم يتم الاستيراد. لا يمكن إدراج الأرصدة التالية في بنود القائمة.</div><ul>'+
+        unmapped.map(u=>'<li>'+u.code+' — '+u.reason+'</li>').join('')+'</ul>';
       return;
     }
     const {metrics,notes}=calculate(year,loaded);
@@ -1160,7 +1364,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
       <div role="status" id="fileResult"></div>`);
     const input=$('#fsFile');
     $('#chooseFile').onclick=()=>input.click();
-    $('#downloadTemplate').onclick=downloadTemplate;
+    $('#downloadTemplate').onclick=()=>downloadCSV(true);
     input.onchange=async()=>{
       const file=input.files[0];
       if(!file)return;
@@ -1178,6 +1382,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
   };
   return {
     close,
+    unsaved,
     switchTo(kind){section=kind;notice('');render()},
     preview(lines){preview=lines.filter(l=>l.v).map(({c,s,v})=>({c,s,v}));year=0}
   };
@@ -1189,7 +1394,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt,nz,goTo}){
 (async function(){
 if(!window.SCFEngine)throw new Error('تعذّر تحميل ملف المحرك (statements.js). افتح الموقع عبر رابطه، وليس كملف محلي. وللعرض بلا خادم استعمل ملف scf-learn-offline.html.');
 
-const content=window.SCF_DATA || await fetch('/api/content',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('الخادم أعاد الحالة '+r.status);return r.json()}).catch(e=>{throw new Error('تعذّر تحميل المحتوى من الخادم. إن فتحتَ الملف مباشرة من الحاسوب فافتح الموقع عبر رابطه، وإن كان الخادم قد نام فانتظر نحو دقيقة ثم أعد تحميل الصفحة. ('+(e&&e.message||e)+')')});
+const content=window.SCF_DATA || await fetch('/api/content',{cache:'no-cache',signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(90000):undefined}).then(r=>{if(!r.ok)throw new Error('الخادم أعاد الحالة '+r.status);return r.json()}).catch(e=>{throw new Error('تعذّر تحميل المحتوى من الخادم. إن فتحتَ الملف مباشرة من الحاسوب فافتح الموقع عبر رابطه، وإن كان الخادم قد نام فانتظر نحو دقيقة ثم أعد تحميل الصفحة. ('+(e&&e.message||e)+')')});
 // Keep data interpolated in HTML separate from user-entered field values.
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const safeText=v=>Array.isArray(v)?v.map(safeText):v && typeof v==='object'?
@@ -1218,7 +1423,7 @@ function showClass(i){shown=i;
   k.a.map((a,j)=>{if(a[7])return'';const n=k.a.filter(x=>x[7]===a[0]).length;return`<button class="acc" data-i="${i}" data-j="${j}"><b>${a[0]}</b><span>${a[1]}<small>${a[2]}${n?` · ${subs(n)}`:''}</small></span></button>`}).join('')+'</div>';
   document.documentElement.style.setProperty('--p',(k.n/7).toFixed(3));
 }
-showClass(1);
+showClass(0);
 const crumb=$('#crumb');$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)crumb.textContent='مساحة التعلّم  /  '+(b.dataset.v==='coa'?'دليل المحاسبة المالية SCF':(b.dataset.crumb||b.textContent.trim()))});
 grid.addEventListener('mouseover',e=>{const b=e.target.closest('.card');if(b&&canHover&&!pin)showClass(+b.dataset.i)});
 grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b){pin=true;showClass(+b.dataset.i);navigate("class/"+C[shown].n);goTo(accs)}});
@@ -1243,6 +1448,8 @@ function openAcc(i,j,keepStack){
   (kids.length?`<h4>الحسابات الفرعية (${kids.length})</h4><div class="list">${kids.map(([x,jj])=>`<button class="acc" data-i="${i}" data-j="${jj}"><b>${x[0]}</b><span>${x[1]}<small>${x[2]}</small></span></button>`).join('')}</div>`:'')+
   `<h4>مرجع الحساب</h4><p>مدوّنة حسابات النظام المحاسبي المالي الجزائري (SCF)</p>`;
   sheet.classList.add('open');
+  sheet.setAttribute('aria-modal','true');
+  $('.shell').inert=true;
   sheet.scrollTop=0;
   $('#close').focus({preventScroll:true});
   navigate('account/'+a[0]);
@@ -1254,10 +1461,14 @@ accs.addEventListener('click',e=>{
   openAcc(+b.dataset.i,+b.dataset.j);
 });
 let lastFocus=null;
+function hideSheet(){
+  sheet.classList.remove('open');
+  $('.shell').inert=false;
+}
 function close(){
   if(!sheet.classList.contains('open'))return;
-  sheet.classList.remove('open');
-  if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+  hideSheet();
+  (lastFocus?.isConnected&&lastFocus!==document.body?lastFocus:q).focus({preventScroll:true});
   navigate('class/'+C[shown].n,true);
 }
 function goBack(){
@@ -1271,21 +1482,17 @@ function backToList(){
   if(shown!==i)showClass(i);
   while(k.a[t][7])t=k.a.findIndex(x=>x[0]===k.a[t][7]);
   const row=accs.querySelector(`.acc[data-j="${t}"]`);goTo(accs);
-  if(row){row.classList.remove('pulse');void row.offsetWidth;row.classList.add('pulse')}
+  if(row){row.focus({preventScroll:true});row.classList.remove('pulse');void row.offsetWidth;row.classList.add('pulse')}
 }
 sheet.addEventListener('click',e=>{if(e.target.closest('#close'))close();else if(e.target.closest('#back'))goBack();const b=e.target.closest('.acc');if(b){navStack.push([+sheet.dataset.i,+sheet.dataset.j]);openAcc(+b.dataset.i,+b.dataset.j,true)}});
 
 const ALL=C.flatMap((k,i)=>k.a.map((a,j)=>({i,j,a})));
-const nz=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),X=c=>ALL.find(x=>x.a[0]===c);
 
-const {digits,amount,evaluate}=window.SCFPractice;
+const {digits,amount,evaluate,matchAccounts}=window.SCFPractice;
 const set=(rows,source)=>rows.splice(0,rows.length,...source.map(([c,s,v])=>({c,s,v})));
 const blankRow=(s='d')=>({c:'',s,v:0});
-const search=(value,limit=12)=>{
-  const term=nz(digits(value).trim());
-  return ALL.filter(({a})=>nz(a.slice(0,3).join(' ')).includes(term)).slice(0,limit);
-};
+const search=(value,limit=12)=>matchAccounts(ALL,value).slice(0,limit);
 function suggest(value){
   const choices=search(value).map(({a})=>new Option(a[1]+' · '+a[2],a[0]));
   $('#accounts').replaceChildren(...choices);
@@ -1329,6 +1536,16 @@ function bind(box,getRows,render,update){
     else return;
     update();
   });
+  box.addEventListener('keydown',e=>{
+    const input=e.target;
+    if(e.key!=='Enter'||input.dataset.f!=='c'||!input.value.trim())return;
+    const first=search(input.value,1)[0];
+    if(!first)return;
+    e.preventDefault();
+    input.value=first.a[0];
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.closest('.row').querySelector('[data-f="v"]').focus();
+  });
   box.addEventListener('focusout',({target:t})=>{
     const row=getRows()[t.dataset.n];
     if(!row)return;
@@ -1343,6 +1560,7 @@ function bind(box,getRows,render,update){
     if(!b)return;
     const n=+b.dataset.del;
     getRows().splice(n,1);
+    if(!getRows().length)blank();
     render();
     box.querySelectorAll('[data-f="c"]')[Math.max(0,n-1)]?.focus();
   });
@@ -1363,18 +1581,30 @@ $('#tabs').addEventListener('click',e=>{
     $('#v-'+b.dataset.v+' .fs-slot').appendChild(fsEditor);
     financial.switchTo(b.dataset.v==='fs-bil'?'balance':'income');
   }
-  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);sheet.classList.remove('open');
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);hideSheet();
   closeDrawer();
   navigate(routes[b.dataset.v]);
   if(!restoring)window.scrollTo(0,0);
+  document.title=b.getAttribute('aria-label')+' · SCF Learn';
+  document.querySelectorAll('#tabs [data-v]').forEach(item=>{
+    if(item===b)item.setAttribute('aria-current','page');
+    else item.removeAttribute('aria-current');
+  });
 });
 const q=$('#q'),res=$('#res');
-q.addEventListener('input',()=>{const t=nz(digits(q.value).trim());if(!t){res.innerHTML='';return}const r=search(t);res.innerHTML=r.length?r.map(x=>`<button class="acc" style="--c:${C[x.i].c}" data-i="${x.i}" data-j="${x.j}"><b>${x.a[0]}</b><span>${x.a[1]}<small>${x.a[2]}</small></span></button>`).join(''):'<div class="hint">لا توجد نتائج. جرّب رقماً أو جزءاً من الاسم.</div>'});
+q.addEventListener('input',()=>{const t=q.value.trim();if(!t){res.innerHTML='';return}const r=search(t);res.innerHTML=r.length?r.map(x=>`<button class="acc" style="--c:${C[x.i].c}" data-i="${x.i}" data-j="${x.j}"><b>${x.a[0]}</b><span>${x.a[1]}<small>${x.a[2]}</small></span></button>`).join(''):'<div class="hint">لا توجد نتائج. جرّب رقماً أو جزءاً من الاسم.</div>'});
+q.addEventListener('keydown',e=>{
+  const first=res.querySelector('button');
+  if(e.key==='Enter'&&first){e.preventDefault();first.click()}
+  if(e.key==='ArrowDown'&&first){e.preventDefault();first.focus()}
+});
 res.addEventListener('click',e=>{const b=e.target.closest('.acc');if(!b)return;pin=true;showClass(+b.dataset.i);openAcc(+b.dataset.i,+b.dataset.j)});
 /* journal simulator */
 
 const lines=[];
 let cur=-1;
+const attempts=new Map(),beforeSolution=new Map();
+const copyLines=()=>lines.map(l=>({...l}));
 const blank=()=>lines.splice(0,lines.length,blankRow(),blankRow('c'));
 function explanation(row){
   const a=X(row.c)?.a;
@@ -1385,14 +1615,16 @@ function explanation(row){
 }
 function updateJE(){
   const sol=OPS[cur]?.[2];
-  const {debit,credit,invalid,empty,balanced,correct}=evaluate(lines,sol);
+  const {debit,credit,invalid,empty,noEffect,balanced,correct}=evaluate(lines,sol);
+  const incomplete=lines.some(l=>l.c&&!l.v&&!l.error);
+  const ready=balanced&&!incomplete;
   $('#jeBox').querySelectorAll('[data-why]').forEach((node,i)=>node.textContent=explanation(lines[i]));
-  const status=invalid?'صحّح المبالغ واختر حساباً لكل مبلغ':empty?'أدخل المبالغ':balanced?'القيد متوازن':'غير متوازن، الفرق '+fmt(Math.abs(debit-credit)/100);
+  const status=invalid?'صحّح المبالغ واختر حساباً لكل مبلغ':incomplete?'أدخل مبلغاً لكل حساب أو احذف السطر':empty?'أدخل المبالغ':noEffect?'لا أثر للقيد. راجع الحسابات المتقابلة':balanced?'القيد متوازن':'غير متوازن، الفرق '+fmt(Math.abs(debit-credit)/100);
   const summary=$('#jeTotal');
-  summary.className='tot '+(balanced?'ok':invalid||!empty?'bad':'');
+  summary.className='tot '+(ready?'ok':invalid||incomplete||!empty?'bad':'');
   summary.textContent=`مدين ${fmt(debit/100)} دج — دائن ${fmt(credit/100)} دج — ${status}`;
-  $('#correction').textContent=!sol||!balanced?'':correct?'مطابق للحل النموذجي. راجع أثر كل سطر أعلاه.':'القيد متوازن لكنه يختلف عن الحل. راجع أرقام الحسابات والجهات والمبالغ.';
-  $('#jePost').disabled=!balanced;
+  $('#correction').textContent=!sol||!ready?'':correct?'مطابق للحل النموذجي. راجع أثر كل سطر أعلاه.':'القيد متوازن لكنه يختلف عن الحل. راجع أرقام الحسابات والجهات والمبالغ.';
+  $('#jePost').disabled=!ready;
 }
 function rJE(){
   const exercise=OPS[cur];
@@ -1400,6 +1632,7 @@ function rJE(){
     lines.map((l,i)=>rowH(l,i,'je')+'<p class="why" data-why></p>').join('')+
     `<div class="chips"><button class="chip" id="jeAdd">إضافة سطر</button>
     ${exercise?'<button class="chip" id="jeSol">اعرض الحل النموذجي</button>':''}
+    ${beforeSolution.has(cur)?'<button class="chip" id="jeRestore">استرجاع محاولتي</button>':''}
     <button class="chip" id="jeRst">إعادة ضبط</button></div>
     <div class="tot" id="jeTotal" role="status"></div><p id="correction" aria-live="polite"></p>
     <button class="chip" id="jePost">عرض أثر القيد في القوائم</button>
@@ -1410,15 +1643,26 @@ $('#ops').innerHTML=OPS.map((o,n)=>`<button class="chip" data-n="${n}">${n+1}. $
 $('#ops').addEventListener('click',e=>{
   const b=e.target.closest('[data-n]');
   if(!b)return;
+  if(cur===+b.dataset.n)return;
+  attempts.set(cur,copyLines());
   cur=+b.dataset.n;
   $('#ops').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  blank();
+  if(attempts.has(cur))lines.splice(0,lines.length,...attempts.get(cur));
+  else blank();
   rJE();
 });
 $('#jeBox').addEventListener('click',({target:t})=>{
   if(t.id==='jeAdd')lines.push(blankRow());
-  else if(t.id==='jeSol')set(lines,OPS[cur][2]);
-  else if(t.id==='jeRst')blank();
+  else if(t.id==='jeSol'){
+    if(!beforeSolution.has(cur))beforeSolution.set(cur,copyLines());
+    set(lines,OPS[cur][2]);
+  }else if(t.id==='jeRestore'){
+    lines.splice(0,lines.length,...beforeSolution.get(cur));
+    beforeSolution.delete(cur);
+  }else if(t.id==='jeRst'){
+    beforeSolution.delete(cur);
+    blank();
+  }
   else if(t.id==='jePost'){
     financial.preview(lines);
     $('#tabs [data-v="fs-bil"]').click();
@@ -1427,67 +1671,89 @@ $('#jeBox').addEventListener('click',({target:t})=>{
   }else return;
   rJE();
   if(t.id==='jeAdd')$('#jeBox').querySelectorAll('[data-f="c"]')[lines.length-1].focus();
-  else $('#'+t.id)?.focus();
+  else ($('#'+t.id)||$('#jeSol'))?.focus();
 });
 bind($('#jeBox'),()=>lines,rJE,updateJE);
 blank();
 rJE();
 
-const financial=window.SCFFinancial({ST,TB,ALL,X,esc,fmt,nz,goTo});
+const financial=window.SCFFinancial({ST,TB,ALL,X,esc,fmt});
 
 /* learning mode: أسئلة مصاغة يدوياً + أسئلة تُولَّد من المدونة كلها (اسم، رقم، وظيفة) */
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mk=(p,opts,ci,h,e)=>{const ord=shuf(opts.map((_,k)=>k));return[p,ord.map(k=>opts[k]),ord.indexOf(ci),h,e]};
 const flat=C.flatMap((k,i)=>k.a.map(a=>({i,k,a})));
-const lm={cls:0,count:10,level:'all'};let QS=[],qi=-1,sc=0,ans=-1;
-function genQ(x,pool){
+const lm={cls:0,count:10,level:'all'};let QS=[],qi=-1,sc=0,ans=-1,answers=[];
+function genQ(x,pool,type){
   const {a,k}=x,same=pool.filter(y=>y.k===k&&y.a[0]!==a[0]),near=same.filter(y=>y.a[0].length===a[0].length);
   const pick=(arr,f)=>{const seen=new Set([f(x)]),out=[];for(const y of shuf(arr)){const v=f(y);if(v&&!seen.has(v)){seen.add(v);out.push(v)}if(out.length===3)break}return out};
-  const types=['name','code'];if(a[3]&&a[3].length>20)types.push('desc');
-  const t=types[Math.floor(Math.random()*types.length)],hint=`الصنف ${k.n}: ${k.ar}`,info=`${a[0]} — ${a[1]} (${a[2]}). ${a[3]||''}`.trim();
+  const qualifier=flat.some(y=>y!==x&&y.a[1]===a[1])?' من الصنف '+k.n+(a[7]?' (فرعي)':' (رئيسي)'):'';
+  const t=type,hint=`الصنف ${k.n}: ${k.ar}`,info=`${a[0]} — ${a[1]} (${a[2]}). ${a[3]||''}`.trim();
   if(t==='name'){const d=pick(same.length>=3?same:pool,y=>y.a[1]);return d.length<3?null:mk(`ما اسم الحساب رقم ${a[0]}؟`,[a[1],...d],0,hint,info)}
-  if(t==='code'){const d=pick(near.length>=3?near:same.length>=3?same:pool,y=>y.a[0]);return d.length<3?null:mk(`ما رقم الحساب «${a[1]}»؟`,[a[0],...d],0,hint,info)}
+  if(t==='code'){const d=pick(near.length>=3?near:same.length>=3?same:pool,y=>y.a[0]);return d.length<3?null:mk(`ما رقم الحساب «${a[1]}»${qualifier}؟`,[a[0],...d],0,hint,info)}
   const d=pick(same.length>=3?same:pool,y=>y.a[3]);return d.length<3?null:mk(`أي وصف يطابق الحساب ${a[0]} («${a[1]}»)؟`,[a[3],...d],0,hint,info)}
 function buildQS(){
   const pool=flat.filter(x=>(!lm.cls||x.k.n===lm.cls)&&(lm.level==='all'||!x.a[7])),out=[];
-  if(!lm.cls)shuf(Q).slice(0,Math.round(lm.count*.3)).forEach(z=>out.push(mk(z[0],z[1],z[2],z[3],z[4])));
-  for(const x of shuf(pool)){if(out.length>=lm.count)break;const z=genQ(x,pool.length>=12?pool:flat);if(z)out.push(z)}
+  if(!lm.cls&&lm.level==='all')shuf(Q).slice(0,Math.round(lm.count*.3)).forEach(z=>out.push(mk(z[0],z[1],z[2],z[3],z[4])));
+  // Ask about each eligible account before reusing it with a different prompt.
+  const deck=pool.map(x=>({x,types:shuf(x.a[3]?.length>20?['name','code','desc']:['name','code'])}));
+  for(let turn=0;turn<3&&out.length<lm.count;turn++){
+    for(const {x,types} of shuf(deck)){
+      if(out.length>=lm.count)break;
+      if(!types[turn])continue;
+      const z=genQ(x,pool,types[turn]);
+      if(z&&!out.some(q=>q[0]===z[0]))out.push(z);
+    }
+  }
   return shuf(out)}
 function rLM(){const b=$('#lmBox');
  if(qi<0){const chip=(on,attr,v,t)=>`<button class="chip${on?' on':''}" ${attr}="${v}">${t}</button>`;
-  b.innerHTML=`<h2>اختر المجال</h2><p class="why">الأسئلة تغطي أسماء الحسابات وأرقامها ووظائفها من المدونة كلها، وتُختار عشوائياً في كل جولة، ومعها أسئلة قيود ومفاهيم عند اختيار «كل الأصناف».</p><h3 class="lmh">الصنف</h3><div class="chips">`+[0,1,2,3,4,5,6,7].map(n=>chip(lm.cls===n,'data-cls',n,n?'الصنف '+n:'كل الأصناف')).join('')+`</div><h3 class="lmh">عدد الأسئلة</h3><div class="chips">`+[5,10,20].map(n=>chip(lm.count===n,'data-cnt',n,n)).join('')+`</div><h3 class="lmh">الحسابات</h3><div class="chips">`+chip(lm.level==='all','data-lvl','all','كل الحسابات')+chip(lm.level==='main','data-lvl','main','الرئيسية فقط (رقمان)')+`</div><div class="lm-go"><button class="chip primary" id="lmStart">ابدأ</button></div>`;return}
+  b.innerHTML=`<h2>اختر المجال</h2><p class="why">الأسئلة تغطي أسماء الحسابات وأرقامها ووظائفها من المدونة كلها، وتُختار عشوائياً في كل جولة، ومعها أسئلة قيود ومفاهيم عند اختيار «كل الأصناف» و«كل الحسابات».</p><h3 class="lmh">الصنف</h3><div class="chips">`+[0,1,2,3,4,5,6,7].map(n=>chip(lm.cls===n,'data-cls',n,n?'الصنف '+n:'كل الأصناف')).join('')+`</div><h3 class="lmh">عدد الأسئلة</h3><div class="chips">`+[5,10,20].map(n=>chip(lm.count===n,'data-cnt',n,n)).join('')+`</div><h3 class="lmh">الحسابات</h3><div class="chips">`+chip(lm.level==='all','data-lvl','all','كل الحسابات')+chip(lm.level==='main','data-lvl','main','الرئيسية فقط (رقمان)')+`</div><div class="lm-go"><button class="chip primary" id="lmStart">ابدأ</button></div>`;return}
  if(qi>=QS.length){
    saveRound(sc,QS.length);
+   const review=answers.map((choice,i)=>{
+     const [prompt,options,correct,,why]=QS[i];
+     if(correct===choice)return '';
+     return '<details class="review"><summary>'+prompt+'</summary><p>إجابتك — '+options[choice]+'</p><p>الصحيح — '+options[correct]+'</p><p class="why">'+why+'</p></details>';
+   }).join('');
+   const resultNote=document.createElement('p');
+   resultNote.className='mut';resultNote.id='sync';resultNote.setAttribute('role','status');
    if(!window.SCF_DATA)fetch('/api/attempts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score:sc,total:QS.length})})
-     .then(r=>{if(!r.ok)throw Error()})
-     .catch(()=>{const note=$('#sync');if(note)note.textContent='تعذّر تسجيل المحاولة على الخادم. نتيجتك ظاهرة هنا.'});
-b.innerHTML=`<h2>النتيجة: ${sc} من ${QS.length}</h2><p>${sc===QS.length?'أحسنت.':'راجع بطاقات الحسابات المرتبطة بالأسئلة التي أخطأت فيها، ثم جرّب جولة جديدة.'}</p><p class="mut" id="sync" role="status"></p><button class="chip" id="lmRs">جولة جديدة</button>`;return}
+     .then(r=>{if(!r.ok)throw Error();resultNote.textContent='تم تسجيل نتيجة الجولة.'})
+     .catch(()=>{resultNote.textContent='تعذّر تسجيل المحاولة على الخادم. نتيجتك ظاهرة هنا.'});
+b.innerHTML=`<h2>النتيجة: ${sc} من ${QS.length}</h2><p>${sc===QS.length?'أحسنت.':'راجع بطاقات الحسابات المرتبطة بالأسئلة التي أخطأت فيها، ثم جرّب جولة جديدة.'}</p>${review?'<h3>راجع أخطاءك</h3>'+review:''}<button class="chip" id="lmRs">جولة جديدة</button>`;b.append(resultNote);return}
  const z=QS[qi];b.innerHTML=`<p class="why">السؤال ${qi+1} من ${QS.length} · تدريب على المدونة المحاسبية</p><h2>${z[0]}</h2>`+z[1].map((o,k)=>`<button class="opt${ans<0?'':k===z[2]?' right':k===ans?' wrong':''}" data-k="${k}"${ans<0?'':' disabled'}>${o}${ans>=0&&k===z[2]?' ✓':''}</button>`).join('')+(ans<0?'<button class="chip" id="lmHint">تلميح</button><p class="why" id="hint"></p>':`<div class="tot ${ans===z[2]?'ok':'bad'}">${ans===z[2]?'إجابة صحيحة':'إجابة خاطئة'}: ${z[4]}</div><button class="chip" id="lmNext">${qi+1<QS.length?'السؤال التالي':'عرض النتيجة'}</button>`)}
 $('#lmBox').addEventListener('click',e=>{const t=e.target,k=t.closest('[data-k]'),c=t.closest('[data-cls],[data-cnt],[data-lvl]');
  const fa=document.activeElement,sel=fa&&fa.dataset?(fa.id?'#'+fa.id:['cls','cnt','lvl'].map(n=>fa.dataset[n]!=null?`[data-${n}="${fa.dataset[n]}"]`:null).find(Boolean)):null;
  if(c){if(c.dataset.cls!=null)lm.cls=+c.dataset.cls;if(c.dataset.cnt!=null)lm.count=+c.dataset.cnt;if(c.dataset.lvl!=null)lm.level=c.dataset.lvl}
- else if(t.id==='lmStart'){QS=buildQS();qi=0;sc=0;ans=-1}
- else if(k&&ans<0){ans=+k.dataset.k;if(ans===QS[qi][2])sc++}
+ else if(t.id==='lmStart'){QS=buildQS();answers=[];qi=0;sc=0;ans=-1}
+ else if(k&&ans<0){ans=+k.dataset.k;answers.push(ans);if(ans===QS[qi][2])sc++}
  else if(t.id==='lmHint'){$('#hint').textContent=QS[qi][3];return}
  else if(t.id==='lmNext'){qi++;ans=-1}
  else if(t.id==='lmRs'){qi=-1;sc=0;ans=-1}
  else return;
- rLM();const nx=$('#lmNext'),el=sel&&$('#lmBox').querySelector(sel);(nx||el||$('#lmBox h2')).focus&&((nx||el||$('#lmBox h2')).tabIndex>=-1,(nx||el||$('#lmBox h2')).focus())});
+ rLM();
+ const heading=$('#lmBox h2');
+ heading.tabIndex=-1;
+ const target=$('#lmNext')||(sel&&$('#lmBox').querySelector(sel))||heading;
+ target.focus({preventScroll:true});
+ if(!c)goTo(k?$('#lmBox .tot'):$('#lmBox'));
+});
 rLM();
 
 /* الصفحة الرئيسية من شعار SCF + إخفاء الشريط الجانبي والبطاقات */
-function goHome(){closeDrawer();$('#tabs [data-v="coa"]').click();q.value='';res.innerHTML='';pin=false;showClass(1);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function goHome(){closeDrawer();$('#tabs [data-v="coa"]').click();q.value='';res.innerHTML='';pin=false;showClass(0);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 $('#home').addEventListener('click',goHome);$('#home2').addEventListener('click',goHome);
 document.querySelectorAll('#tabs button').forEach(b=>b.title=b.textContent.trim());
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('side-open'))setOpen(false);else if(sheet.classList.contains('open'))close()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('side-open')){setOpen(false);$('#sideToggle').focus()}else if(sheet.classList.contains('open'))close()}});
 
 
 const panels=[...document.querySelectorAll('.col-side .gl')];panels.forEach(p=>p.title=p.querySelector('h3').textContent);
 const mq=matchMedia('(max-width:900px)');
-function setOpen(o){document.body.classList.toggle('side-open',o);const b=$('#sideToggle'),t=o?'إغلاق القائمة':'فتح القائمة';b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',t);b.title=t;b.querySelector('span').textContent=o?'إغلاق القائمة':'تصغير القائمة'}
+function setOpen(o){document.body.classList.toggle('side-open',o);$('.work').inert=o;const b=$('#sideToggle'),t=o?'إغلاق القائمة':'فتح القائمة';b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',t);b.title=t;b.querySelector('span').textContent=o?'إغلاق القائمة':'تصغير القائمة'}
 function closeDrawer(){if(document.body.classList.contains('side-open'))setOpen(false)}
 const setSide=m=>{document.body.classList.toggle('side-min',m);const b=$('#sideToggle'),t=m?'توسيع الشريط الجانبي':'تصغير الشريط الجانبي';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;ls.set('scf.side',m?'1':'0')};
-const setInfo=m=>{document.body.classList.toggle('info-min',m);const b=$('#infoToggle'),t=m?'إظهار البطاقات الجانبية':'إخفاء البطاقات الجانبية';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;
+const setInfo=m=>{document.body.classList.toggle('info-min',m);const b=$('#infoToggle'),t=m?'إظهار البطاقات الجانبية':'إخفاء البطاقات الجانبية';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',t);b.title=t;b.querySelector('span').textContent=m?'إظهار البطاقات':'إخفاء البطاقات';
   panels.forEach(p=>{if(m){p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label',p.title)}else{p.removeAttribute('tabindex');p.removeAttribute('role');p.removeAttribute('aria-label')}});ls.set('scf.info',m?'1':'0')};
 setSide(ls.get('scf.side')==='1');setInfo(ls.get('scf.info')==='1');
 $('#sideToggle').addEventListener('click',()=>{if(mq.matches)setOpen(!document.body.classList.contains('side-open'));else setSide(!document.body.classList.contains('side-min'))});
@@ -1540,9 +1806,11 @@ function saveRound(score,total){
 }
 showProgress();
 function restoreRoute(){
+  hideSheet();
   restoring=true;
   try{
     const path=location.hash.slice(2);
+    navStack.length=0;
     const view=Object.keys(routes).find(k=>routes[k]===path)||'coa';
     const account=path.match(/^account\/(\d+)$/);
     const group=path.match(/^class\/([1-7])$/);
@@ -1559,9 +1827,15 @@ function restoreRoute(){
     }else window.scrollTo(0,0);
   }finally{restoring=false}
 }
+window.addEventListener('beforeunload',e=>{
+  if(financial.unsaved()){
+    e.preventDefault();
+    e.returnValue=true;
+  }
+});
 window.addEventListener('hashchange',restoreRoute);
 if(location.hash)restoreRoute();
 })();
-</script></script>
+</script>
 </body>
 </html>

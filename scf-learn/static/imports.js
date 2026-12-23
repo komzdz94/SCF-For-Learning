@@ -22,9 +22,9 @@ function header(row){
   const index=Object.fromEntries(fields.map((name,i)=>[name,i]).filter(([k])=>k));
   if(index.code==null)return null;
   if((index.debit!=null&&index.credit!=null)||(index.side!=null&&index.value!=null)){
-    if(fields.filter(Boolean).length!==Object.keys(index).length||index.debit!=null&&index.value!=null)
+    if(fields.filter(Boolean).length!==3)
       fail('توجد أعمدة أرصدة متكررة. استورد سنة واحدة في كل مرة.');
-    return index;
+    return {...index,width:row.length};
   }
   return null;
 }
@@ -32,7 +32,7 @@ function readCSV(text){
   const input=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
   if(input.includes('\0'))fail('اختر ملفاً نصياً بترميز UTF-8.');
   const records=input.split('\n').filter(l=>l.trim()).slice(0,15);
-  const sep=['\t',';',',','،'].find(s=>records.some(line=>line.split(s).length>=3));
+  const sep=['\t',';',',','،'].find(s=>records.some(line=>header(line.split(s).map(v=>v.trim().replace(/^"|"$/g,'')))));
   if(!sep)fail('لم أجد أعمدة الحساب والمدين والدائن. نزّل النموذج لمعرفة التنسيق.');
   const rows=[];
   let row=[],cell='',quoted=false;
@@ -53,14 +53,13 @@ function readCSV(text){
 function numeric(value){
   let s=clean(value).replace(/\s*(?:DA|DZD|دج)$/i,'').trim();
   if(!s||/^[-—–]$/.test(s))return 0;
-  if(/^\d{1,3}(?:[\s\u202f]\d{3})+(?:[.,٫]\d{1,2})?$/.test(s))s=s.replace(/\s/g,'');
-  if(/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(s))s=s.replaceAll('.','');
-  if(/^\d+,\d{1,2}$/.test(s))s=s.replace(',','.');
   const res=amount(s);
   if(res.error)fail(res.error);
   return res.v;
 }
 function decodeRow(row,index){
+  if(row.length>index.width)
+    fail('عدد الخانات يتجاوز عدد الأعمدة. ضع المبلغ الذي يحتوي على فاصلة بين علامتي تنصيص.');
   const c=clean(row[index.code]);
   if(!/^\d{2,}$/.test(c))fail('رقم الحساب غير صالح.');
   if(index.debit!=null){
@@ -90,7 +89,7 @@ function analyze(matrix,section,lookup){
     const head=header(row);
     if(head){index=head;continue}
     if(!index){
-      if(i<10&&!row.some(v=>/^\d{2,4}$/.test(clean(v))))continue;
+      if(i<10&&!row.some(v=>/^\d{2,}$/.test(clean(v))))continue;
       fail('تعذّر تحديد الأعمدة. استعمل رقم الحساب، مدين، دائن أو رقم الحساب، الجهة، المبلغ.');
     }
     try{
@@ -174,6 +173,7 @@ async function readXLSX(buffer){
       const raw=tags(cell,'v')[0]?.textContent??'';
       cells[col]=type==='s'?strings[Number(raw)]:type==='inlineStr'?texts(cell):raw;
     }
+    while(cells.length&&!clean(cells.at(-1)))cells.pop();
     return Array.from(cells,v=>v??'');
   });
 }
@@ -181,7 +181,7 @@ async function readXLSX(buffer){
 function pdfTable(pages){
   const matrix=[];
   let found=false;
-  for(const items of pages){
+  for(const [pageIndex,items] of pages.entries()){
     const lines=[];
     const tokens=items.filter(t=>clean(t.str)).map(t=>({s:clean(t.str),x:t.transform[4],y:t.transform[5],w:t.width}));
     tokens.sort((a,b)=>b.y-a.y);
@@ -206,21 +206,29 @@ function pdfTable(pages){
         found=true;
         continue;
       }
-      if(!anchors){
-        if(/^\d{2,}[\s;,]/.test(text)&&/\d[.,]\d/.test(text))
-          fail('وجدت أرصدة دون رؤوس أعمدة واضحة. كرّر عناوين الجدول في كل صفحة.');
-        if(/^(bilan|tcr|compte de résultat|الميزانية|حساب النتائج)$/i.test(text))matrix.push([text]);
+      if(/^(bilan|tcr|compte de résultat|الميزانية|حساب النتائج)$/i.test(text)){
+        matrix.push([text]);
         continue;
       }
-      if(!/\d/.test(text)||/^(?:page|صفحة)\s*\d+/i.test(text))continue;
+      if(!anchors){
+        if(values.filter(v=>/^\d/.test(v)).length>=2 || /^\d{2,}[\s;,]+\d/.test(text))
+          fail('وجدت أرصدة دون رؤوس أعمدة واضحة. كرّر عناوين الجدول في كل صفحة.');
+        continue;
+      }
+      if(/^(?:page|صفحة)\s*\d+/i.test(text))continue;
+      if(!/\d/.test(text))continue;
       const row=anchors.map(()=>'');
       for(const t of spans){
         const distances=anchors.map(x=>Math.abs(x-(t.x+t.end)/2));
         const i=distances.indexOf(Math.min(...distances));
+        if(distances.some((d,j)=>j!==i&&Math.abs(d-distances[i])<2))
+          fail('موضع المبلغ غير واضح بين عمودين. راجع محاذاة الجدول أو استعمل CSV.');
         row[i]=(row[i]+' '+t.s).trim();
       }
       matrix.push(row);
     }
+    if(!anchors&&pages.length>1)
+      fail('لا تظهر عناوين الجدول في الصفحة '+(pageIndex+1)+'. كرّر العناوين في كل صفحة لتجنب فقدان أرصدة.');
   }
   if(!found)fail('لم أجد جدولاً نصياً بعناوين الحساب والمدين والدائن. الصور وملفات المسح الضوئي لا تدعم الاستخراج المباشر.');
   return matrix;

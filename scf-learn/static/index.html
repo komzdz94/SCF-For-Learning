@@ -290,6 +290,9 @@ main{padding:16px}
     </div>
   </div>
   <div id="fsNotice" role="status"></div>
+  <label class="draft-choice"><input type="checkbox" id="saveDraft"> احتفظ بأرصدة القسمين عند التحديث في هذا التبويب</label>
+  <p id="draftNote" role="status" class="mut xs"></p>
+  <div id="previewNote"></div>
   <div id="fsSummary" class="fs-summary"></div>
   <section class="panel fs-panel">
     <div class="fs-heading">
@@ -302,7 +305,9 @@ main{padding:16px}
     </div>
     <div id="fsBox"></div>
     <button class="chip" id="fsAdd">+ إضافة حساب</button>
+    <button class="chip" id="fsExport">تنزيل أرصدة السنة CSV</button>
     <div id="fsTotal" role="status"></div>
+    <p id="fsHint" class="why"></p>
   </section>
 </div>
 </div>
@@ -327,6 +332,6 @@ main{padding:16px}
 <script src="/static/practice.js"></script>
 <script src="/static/imports.js"></script>
 <script src="/static/financial.js"></script>
-<script src="/static/app.js"></script></script>
+<script src="/static/app.js"></script>
 </body>
 </html>
