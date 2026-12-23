@@ -188,6 +188,7 @@ $('#tabs').addEventListener('click',e=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   fsGroup.classList.toggle('has-on',inFs);
   if(jeDialog.open){jeOrigin=null;jeDialog.close()}
+  journalPrint.close();
   financial.close();
   if(inFs){
     setGroup(true);
@@ -216,6 +217,9 @@ res.addEventListener('click',e=>{const b=e.target.closest('.acc');if(!b)return;p
 
 const lines=[];
 let cur=-1;
+const journalPrint=window.SCFJournalPrint.createJournalPrint({
+  lookup:X,evaluate,esc,fmt,getCurrent:()=>({lines,description:OPS[cur]?.[0]||'قيد حر'})
+});
 const attempts=new Map(),beforeSolution=new Map();
 const copyLines=()=>lines.map(l=>({...l}));
 const blank=()=>{const count=Math.max(2,OPS[cur]?.[2].length||2);lines.splice(0,lines.length,...Array.from({length:count},(_,i)=>blankRow(i===count-1?'c':'d')))};
@@ -238,6 +242,7 @@ function updateJE(){
   summary.textContent=`مدين ${fmt(debit/100)} دج — دائن ${fmt(credit/100)} دج — ${status}`;
   $('#correction').textContent=!sol||!ready?'':correct?'مطابق للحل النموذجي. راجع أثر كل سطر أعلاه.':'القيد متوازن لكنه يختلف عن الحل. راجع أرقام الحسابات والجهات والمبالغ.';
   $('#jePost').disabled=!ready;
+  $('#jePrint').disabled=!ready||!journalPrint.canPrint();
 }
 function rJE(){
   const exercise=OPS[cur];
@@ -249,7 +254,8 @@ function rJE(){
     ${beforeSolution.has(cur)?'<button class="chip" id="jeRestore">استرجاع محاولتي</button>':''}
     <button class="chip" id="jeRst">إعادة ضبط</button></div>
     <div class="tot" id="jeTotal" role="status"></div><p id="correction" aria-live="polite"></p>
-    <button class="chip" id="jePost">عرض أثر القيد في القوائم</button>
+    <div class="chips journal-editor-actions"><button class="chip" id="jePost">عرض أثر القيد في القوائم</button>
+    <button class="chip" id="jePrint" aria-haspopup="dialog">معاينة وطباعة القيد</button></div>
     <p class="mut xs">تُضاف معاينة القيد إلى أرصدة السنة الحالية حتى تُلغيها. التوازن وحده لا يضمن صحة المعالجة.</p>`;
   updateJE();
 }
@@ -291,6 +297,9 @@ $('#jeBox').addEventListener('click',({target:t})=>{
     financial.preview(lines);
     $('#tabs [data-v="fs-bil"]').click();
     goTo($('#outBil'));
+    return;
+  }else if(t.id==='jePrint'){
+    journalPrint.open(t);
     return;
   }else return;
   rJE();

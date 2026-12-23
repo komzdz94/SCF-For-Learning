@@ -266,6 +266,75 @@ def verify_journal_picker(page):
     page.locator("#jeRst").click()
 
 
+def verify_journal_print(page, width, offline):
+    expect(page.locator("#jePrint")).to_be_disabled()
+    page.locator('#ops [data-n="6"]').click()
+    page.locator("#jeSol").click()
+    expect(page.locator("#jePrint")).to_be_enabled()
+    page.locator("#jePrint").click()
+    expect(page.locator("#journalDialog")).to_be_visible()
+    lines = page.locator("#journalPreview .journal-line")
+    expect(lines).to_have_count(3)
+    assert lines.evaluate_all("rows => rows.map(r => [r.cells[0].innerText, r.cells[1].innerText])") == [
+        ["380", ""], ["4456", ""], ["", "401"]
+    ]
+    expect(lines.first).to_contain_text("من حـ/")
+    expect(lines.last).to_contain_text("إلى حـ/")
+    page.locator("#journalDescription").fill("قيد شراء بضاعة مع الرسم")
+    page.locator("#journalDate").fill("2026-12-23")
+    expect(page.locator("#journalPreview .journal-description")).to_contain_text("23/12/2026")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    page.locator("#journalAdd").click()
+    expect(page.locator("#journalEntries .journal-saved")).to_have_count(1)
+
+    page.locator('#ops [data-n="0"]').click()
+    page.locator("#jeSol").click()
+    page.locator("#jePrint").click()
+    page.locator("#journalDescription").fill("قيد البيع بالأجل")
+    page.locator("#journalAdd").click()
+    expect(page.locator("#journalEntries .journal-saved")).to_have_count(2)
+    page.locator("#journalSheetTitle").fill("حل تمرين في اليومية")
+
+    # Intercept only the native print dialog; Chromium still generates real PDFs.
+    page.evaluate("window.print = () => {}")
+    page.locator("#jePrint").click()
+    page.locator("#journalPrintNow").click()
+    expect(page.locator("#journalPrintout .journal-entry")).to_have_count(1)
+    page.emulate_media(media="print")
+    expect(page.locator("#journalPrintout")).to_be_visible()
+    expect(page.locator("#jeBox")).not_to_be_visible()
+    expect(page.locator("#journalSheet")).not_to_be_visible()
+    expect(page.locator("#journalPrintout .journal-grid thead th")).to_have_count(5)
+    paper = page.pdf(path=f"previews/journal-single-{width}.pdf", prefer_css_page_size=True)
+    assert len(re.findall(rb"/Type\s*/Page\b", paper)) == 1
+    page.emulate_media(media="screen")
+
+    page.locator("#journalPrintAll").click()
+    expect(page.locator("#journalPrintout .journal-entry")).to_have_count(2)
+    expect(page.locator("#journalPrintout h1")).to_have_text("حل تمرين في اليومية")
+    expect(page.locator("#journalPrintout .journal-description").first).to_contain_text("قيد شراء بضاعة مع الرسم")
+    page.emulate_media(media="print")
+    expect(page.locator("#journalPrintout")).to_be_visible()
+    paper = page.pdf(path=f"previews/journal-sheet-{width}.pdf", prefer_css_page_size=True)
+    assert len(re.findall(rb"/Type\s*/Page\b", paper)) == 1
+    page.emulate_media(media="screen")
+    expect(page.locator("#journalPrintout")).not_to_be_visible()
+    expect(page.locator("#correction")).to_contain_text("مطابق")
+    page.locator("#journalEntries [data-journal-remove]").first.click()
+    expect(page.locator("#journalEntries .journal-saved")).to_have_count(1)
+    # The worksheet survives reloading when this browser permits tab storage.
+    persisted = page.evaluate("""() => {try{return !!sessionStorage.getItem('scf.journal.sheet.v1')}catch{return false}}""")
+    if persisted:
+        page.reload()
+        expect(page.locator("#journalEntries .journal-saved")).to_have_count(1)
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#journalClear").click()
+    expect(page.locator("#journalEntries .journal-saved")).to_have_count(0)
+    expect(page.locator("#journalPrintAll")).to_be_disabled()
+    page.locator('#ops [data-n="-1"]').click()
+    page.locator("#jeRst").click()
+
+
 def verify_workflows(page, width, *, offline=False):
     errors, submissions = [], []
     page.set_default_timeout(8000)
@@ -299,6 +368,7 @@ def verify_workflows(page, width, *, offline=False):
         expect(page.locator("#sideToggle")).to_have_attribute("aria-expanded", "true")
     page.locator('[data-v="je"]').click()
     verify_journal_picker(page)
+    verify_journal_print(page, width, offline)
     page.locator('#ops [data-n="0"]').click()
     code = page.locator('#jeBox [data-f="c"]')
     value = page.locator('#jeBox [data-f="v"]')

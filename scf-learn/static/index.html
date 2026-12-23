@@ -272,7 +272,22 @@ main{padding:16px}
 <section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg><h3>كيف تستخدم الدليل؟</h3><ol class="steps"><li><span class="num">01</span>ابحث برقم الحساب أو اسمه</li><li><span class="num">02</span>اختر الصنف المناسب</li><li><span class="num">03</span>افتح الحساب لمراجعة تفاصيله</li></ol></section>
 <section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>نشاط التعلّم</h3><p class="mut">نتائجك في هذا المتصفح</p><div class="hr"></div><div class="stat big"><b id="rounds">0</b><span>جولات مكتملة</span></div><p class="mut xs">ابدأ جولة في وضع التعلّم</p></section>
 </div></div></div>
-<section class="view" id="v-je" hidden><h1>محاكي القيود</h1><p class="sub">اختر تمريناً، ثم ابحث عن الحسابات واكتب المبالغ. يبدأ التدريب بقيود بسيطة وينتهي بقيود مركّبة.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div></section>
+<section class="view" id="v-je" hidden><h1>محاكي القيود</h1><p class="sub">اختر تمريناً، ثم ابحث عن الحسابات واكتب المبالغ. يبدأ التدريب بقيود بسيطة وينتهي بقيود مركّبة.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div>
+  <section id="journalSheet" class="panel" aria-labelledby="journalSheetHeading">
+    <div class="fs-heading"><h2 id="journalSheetHeading">ورقة القيود للطباعة</h2><span id="journalCount" class="mut"></span></div>
+    <p class="mut">أضف عدة قيود متوازنة من زر «معاينة وطباعة القيد» ثم اطبعها في جدول يومية واحد.</p>
+    <label class="journal-field">عنوان الوثيقة<input id="journalSheetTitle" type="text" maxlength="100" value="دفتر اليومية"></label>
+    <p id="journalEmpty" class="mut">لم تُضف قيود بعد.</p>
+    <ol id="journalEntries"></ol>
+    <p id="journalNotice" role="status" class="mut"></p>
+    <div class="chips journal-sheet-actions">
+      <button id="journalPrintAll" class="chip primary" disabled>طباعة الورقة / حفظ PDF</button>
+      <button id="journalClear" class="chip" disabled>إفراغ الورقة</button>
+    </div>
+    <p id="journalStorage" class="mut xs"></p>
+  </section>
+  <section id="journalPrintout" dir="rtl" lang="ar" aria-label="معاينة طباعة القيود"></section>
+</section>
 <section class="view" id="v-fs-tcr" hidden>
 <h1>حساب النتائج</h1>
 <p class="sub">أدخل الأعباء من الصنف 6 والمنتوجات من الصنف 7. تنتقل النتيجة الصافية تلقائياً إلى ميزانية السنة نفسها.</p>
@@ -340,10 +355,24 @@ main{padding:16px}
   <p id="jeCount" class="mut xs" role="status"></p>
   <div id="jePickList" class="pick-list"></div>
 </dialog>
+<dialog id="journalDialog" class="account-dialog" aria-labelledby="journalDialogTitle">
+  <div class="fs-heading"><h2 id="journalDialogTitle">معاينة القيد للطباعة</h2><button id="journalClose" class="chip" aria-label="إغلاق معاينة القيد">إغلاق</button></div>
+  <div class="journal-meta">
+    <label class="journal-field">بيان القيد<input id="journalDescription" type="text" maxlength="160" required></label>
+    <label class="journal-field">تاريخ القيد (اختياري)<input id="journalDate" type="date"></label>
+  </div>
+  <div id="journalPreview" tabindex="0" role="region" aria-label="معاينة جدول القيد"></div>
+  <p id="journalLimit" class="mut xs" role="status"></p>
+  <div class="chips dialog-actions journal-dialog-actions">
+    <button id="journalPrintNow" class="chip primary" type="button">طباعة القيد / حفظ PDF</button>
+    <button id="journalAdd" class="chip" type="button">إضافة إلى ورقة القيود</button>
+  </div>
+</dialog>
 <div class="sheet" id="sheet" role="dialog" aria-label="تفاصيل الحساب"></div>
 <script src="/static/errors.js"></script>
 <script src="/static/statements.js"></script>
 <script src="/static/practice.js"></script>
+<script src="/static/journal-print.js"></script>
 <script src="/static/imports.js"></script>
 <script src="/static/financial.js"></script>
 <script src="/static/app.js"></script>

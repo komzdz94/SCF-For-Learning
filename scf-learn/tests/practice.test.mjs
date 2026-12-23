@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {amount,evaluate,matchAccounts,journalAccounts}=require('../static/practice.js');
+const {journalSnapshot}=require('../static/journal-print.js');
 const data=require('../data/scf_dz.json');
 
 test('Arabic, decimal and invalid amounts',()=>{
@@ -50,4 +51,33 @@ test('Every exercise balances and accepts reordered entries',()=>{
     rows[0].v+=0.01;
     assert.equal(evaluate(rows,sol).balanced,false);
   }
+});
+
+test('Journal print snapshot preserves amounts, groups debits first and does not mutate the attempt',()=>{
+  const lines=[{c:'401',s:'c',v:59500},{c:'380',s:'d',v:50000},{c:'4456',s:'d',v:9500},{c:'',s:'d',v:0}];
+  const lookup=c=>['401','380','4456'].includes(c);
+  const entry=journalSnapshot(lines,lookup,evaluate,'شراء بضاعة برسم','2026-12-23');
+  assert.deepEqual(entry.lines.map(r=>r.c),['380','4456','401']);
+  assert.deepEqual(entry.lines.map(r=>r.v),[50000,9500,59500]);
+  assert.equal(lines[0].c,'401');
+  assert.equal(entry.description,'شراء بضاعة برسم');
+  assert.equal(entry.date,'2026-12-23');
+  lines[0].v=1;
+  assert.equal(entry.lines[2].v,59500);
+  assert.equal(journalSnapshot(lines,lookup,evaluate),null);
+});
+
+test('Journal print rejects incomplete, unknown, invalid, zero-effect or invalid-date entries',()=>{
+  const lookup=c=>['512','101'].includes(c);
+  const lines=[{c:'512',s:'d',v:10},{c:'101',s:'c',v:10}];
+  for(const bad of [
+    [{c:'512',s:'d',v:10},{c:'',s:'c',v:10}],
+    [{c:'512',s:'d',v:10},{c:'101',s:'c',v:10},{c:'101',s:'d',v:0}],
+    [{c:'999',s:'d',v:10},{c:'101',s:'c',v:10}],
+    [{c:'512',s:'d',v:10,error:'invalid'},{c:'101',s:'c',v:10}],
+    [{c:'512',s:'d',v:10},{c:'512',s:'c',v:10}],
+    [{c:'512',s:'d',v:1.001},{c:'101',s:'c',v:1.001}]
+  ])assert.equal(journalSnapshot(bad,lookup,evaluate),null);
+  assert.equal(journalSnapshot(lines,lookup,evaluate,'قيد','2026-02-30'),null);
+  assert.ok(journalSnapshot(lines,lookup,evaluate));
 });

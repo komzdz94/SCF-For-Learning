@@ -607,6 +607,85 @@ body:has(.sheet.open),body.side-open{overflow:hidden}
   .official-unit{margin-inline-start:0}
   .note-edit{min-height:44px}
 }
+
+/* Journal worksheet: digital preparation, a five-column paper journal on print. */
+#journalPrintout{display:none}
+.journal-editor-actions{margin-top:10px;flex-wrap:wrap}
+#journalSheet{margin-top:16px;scroll-margin-top:88px}
+#journalSheet .fs-heading{margin-bottom:4px}
+#journalSheet .fs-heading h2{font-size:16px}
+.journal-field{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--text);min-width:0}
+.journal-field input{
+  width:100%;min-width:0;min-height:44px;color:var(--text);font:inherit;
+  background:var(--inner);border:1px solid var(--line);border-radius:10px;padding:8px 12px
+}
+#journalEntries{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+#journalEntries:empty,#journalNotice:empty,#journalLimit:empty{display:none}
+.journal-saved{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--line);background:var(--inner);border-radius:12px;padding:10px 12px;min-width:0
+}
+.journal-saved div{min-width:0;overflow-wrap:anywhere}
+.journal-saved strong{font-size:14px}
+.journal-saved small{display:block;color:var(--muted);font-size:12px}
+.journal-saved button{flex:0 0 auto}
+.journal-sheet-actions,.journal-dialog-actions{flex-wrap:wrap}
+#journalPrintAll,#journalPrintNow{background:var(--teal);color:#092723;border-color:var(--teal)}
+.light #journalPrintAll,.light #journalPrintNow{color:white}
+#journalDialog{width:min(820px,94vw)}
+.journal-meta{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
+#journalPreview{overflow-x:auto;max-width:100%;border:1px solid #aaa;background:#fff;color:#111;border-radius:4px;padding:12px;overscroll-behavior-inline:contain}
+.journal-grid{
+  border-collapse:collapse;table-layout:fixed;width:100%;min-width:570px;
+  direction:rtl;color:#111;background:white;border:1px solid #333;
+  font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Times New Roman",serif;
+  font-size:16px;line-height:1.4
+}
+.journal-grid .j-code{width:10%}
+.journal-grid .j-description{width:42%}
+.journal-grid .j-amount{width:19%}
+.journal-grid th,.journal-grid td{border-inline:1px solid #555;padding:5px 8px;vertical-align:top;overflow-wrap:anywhere}
+.journal-grid thead th{border-bottom:1px solid #333;text-align:center;font-weight:700;background:#f1f1f1}
+.journal-grid .journal-line td:first-child,.journal-grid .journal-line td:nth-child(2){
+  text-align:center;font-family:Arial,"Liberation Sans",sans-serif;font-size:.85em;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+.journal-grid .journal-account{text-align:start}
+.journal-grid .journal-credit .journal-account{padding-inline-start:22px}
+.journal-grid .journal-number{
+  text-align:right;font-family:Arial,"Liberation Sans",sans-serif;font-size:.82em;
+  font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere
+}
+.journal-grid .journal-description>*{border-bottom:1px solid #333}
+.journal-grid .journal-description th{text-align:center;font-weight:700;padding-block:9px}
+@media screen and (max-width:600px){
+  .journal-meta{grid-template-columns:minmax(0,1fr)}
+  .journal-editor-actions>button,.journal-dialog-actions>button,.journal-sheet-actions>button{flex:1 1 140px}
+  #journalPreview{padding:8px}
+  .journal-field input{font-size:16px}
+}
+@media print{
+  #v-je:not([hidden])>h1,#v-je:not([hidden])>#ops,#v-je:not([hidden])>#jeBox,#journalSheet{display:none!important}
+  #v-je:not([hidden])>#journalPrintout{
+    display:block;width:100%;color:#111;background:white;
+    font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Times New Roman",serif;
+    print-color-adjust:exact;-webkit-print-color-adjust:exact
+  }
+  .journal-print-heading{break-after:avoid;color:#111;margin-bottom:4mm;text-align:center}
+  .journal-print-heading h1{font:700 18pt/1.2 "Noto Naskh Arabic","Amiri","Traditional Arabic","Times New Roman",serif;margin:0 0 2mm}
+  .journal-print-heading p{font-size:10pt;text-align:end;margin:0}
+  .journal-grid{min-width:0;width:100%;font-size:11pt;line-height:1.2;border:.7pt solid #333}
+  .journal-grid th,.journal-grid td{padding:1.1mm 1.5mm;border-inline:.55pt solid #555}
+  .journal-grid thead th{background:#f3f3f3;border-bottom:.7pt solid #333}
+  .journal-grid thead{display:table-header-group}
+  .journal-grid .journal-credit .journal-account{padding-inline-start:5mm}
+  .journal-grid .journal-number{font-size:9pt}
+  .journal-grid .journal-line td:first-child,.journal-grid .journal-line td:nth-child(2){font-size:9pt}
+  .journal-grid .journal-description th{padding-block:1.8mm}
+  .journal-grid .journal-entry{break-inside:avoid;page-break-inside:avoid}
+  .journal-grid .journal-long-entry{break-inside:auto;page-break-inside:auto}
+  .journal-grid tr{break-inside:avoid;page-break-inside:avoid}
+  .journal-grid .journal-description{break-before:avoid}
+}
 </style>
 </head>
 <body>
@@ -637,7 +716,22 @@ body:has(.sheet.open),body.side-open{overflow:hidden}
 <section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg><h3>كيف تستخدم الدليل؟</h3><ol class="steps"><li><span class="num">01</span>ابحث برقم الحساب أو اسمه</li><li><span class="num">02</span>اختر الصنف المناسب</li><li><span class="num">03</span>افتح الحساب لمراجعة تفاصيله</li></ol></section>
 <section class="gl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>نشاط التعلّم</h3><p class="mut">نتائجك في هذا المتصفح</p><div class="hr"></div><div class="stat big"><b id="rounds">0</b><span>جولات مكتملة</span></div><p class="mut xs">ابدأ جولة في وضع التعلّم</p></section>
 </div></div></div>
-<section class="view" id="v-je" hidden><h1>محاكي القيود</h1><p class="sub">اختر تمريناً، ثم ابحث عن الحسابات واكتب المبالغ. يبدأ التدريب بقيود بسيطة وينتهي بقيود مركّبة.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div></section>
+<section class="view" id="v-je" hidden><h1>محاكي القيود</h1><p class="sub">اختر تمريناً، ثم ابحث عن الحسابات واكتب المبالغ. يبدأ التدريب بقيود بسيطة وينتهي بقيود مركّبة.</p><div id="ops" class="chips"></div><div id="jeBox" class="panel"></div>
+  <section id="journalSheet" class="panel" aria-labelledby="journalSheetHeading">
+    <div class="fs-heading"><h2 id="journalSheetHeading">ورقة القيود للطباعة</h2><span id="journalCount" class="mut"></span></div>
+    <p class="mut">أضف عدة قيود متوازنة من زر «معاينة وطباعة القيد» ثم اطبعها في جدول يومية واحد.</p>
+    <label class="journal-field">عنوان الوثيقة<input id="journalSheetTitle" type="text" maxlength="100" value="دفتر اليومية"></label>
+    <p id="journalEmpty" class="mut">لم تُضف قيود بعد.</p>
+    <ol id="journalEntries"></ol>
+    <p id="journalNotice" role="status" class="mut"></p>
+    <div class="chips journal-sheet-actions">
+      <button id="journalPrintAll" class="chip primary" disabled>طباعة الورقة / حفظ PDF</button>
+      <button id="journalClear" class="chip" disabled>إفراغ الورقة</button>
+    </div>
+    <p id="journalStorage" class="mut xs"></p>
+  </section>
+  <section id="journalPrintout" dir="rtl" lang="ar" aria-label="معاينة طباعة القيود"></section>
+</section>
 <section class="view" id="v-fs-tcr" hidden>
 <h1>حساب النتائج</h1>
 <p class="sub">أدخل الأعباء من الصنف 6 والمنتوجات من الصنف 7. تنتقل النتيجة الصافية تلقائياً إلى ميزانية السنة نفسها.</p>
@@ -704,6 +798,19 @@ body:has(.sheet.open),body.side-open{overflow:hidden}
   </div>
   <p id="jeCount" class="mut xs" role="status"></p>
   <div id="jePickList" class="pick-list"></div>
+</dialog>
+<dialog id="journalDialog" class="account-dialog" aria-labelledby="journalDialogTitle">
+  <div class="fs-heading"><h2 id="journalDialogTitle">معاينة القيد للطباعة</h2><button id="journalClose" class="chip" aria-label="إغلاق معاينة القيد">إغلاق</button></div>
+  <div class="journal-meta">
+    <label class="journal-field">بيان القيد<input id="journalDescription" type="text" maxlength="160" required></label>
+    <label class="journal-field">تاريخ القيد (اختياري)<input id="journalDate" type="date"></label>
+  </div>
+  <div id="journalPreview" tabindex="0" role="region" aria-label="معاينة جدول القيد"></div>
+  <p id="journalLimit" class="mut xs" role="status"></p>
+  <div class="chips dialog-actions journal-dialog-actions">
+    <button id="journalPrintNow" class="chip primary" type="button">طباعة القيد / حفظ PDF</button>
+    <button id="journalAdd" class="chip" type="button">إضافة إلى ورقة القيود</button>
+  </div>
 </dialog>
 <div class="sheet" id="sheet" role="dialog" aria-label="تفاصيل الحساب"></div>
 <script>
@@ -887,6 +994,164 @@ function evaluate(lines,solution) {
 }
 root.SCFPractice={digits,amount,evaluate,matchAccounts,journalAccounts};
 if(typeof module!=='undefined' && module.exports) module.exports=root.SCFPractice;
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+<script>
+(function(root){
+'use strict';
+const MAX_ENTRIES=50,MAX_LINES=500;
+const defaultTitle='دفتر اليومية';
+const clean=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
+function validDate(value){
+  if(value==='')return true;
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const d=new Date(value+'T00:00:00Z');
+  return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;
+}
+
+// An immutable-by-copy snapshot, never the exercise solution or a live row reference.
+function journalSnapshot(lines,lookup,evaluate,description='قيد محاسبي',date=''){
+  if(!Array.isArray(lines)||lines.length>MAX_LINES||!validDate(date))return null;
+  if(lines.some(r=>!r||!['d','c'].includes(r.s)||typeof r.c!=='string'||
+    !Number.isFinite(r.v)||r.v<0||r.v>=2**46||Number(r.v.toFixed(2))!==r.v||r.error||r.accountError||
+    (r.c&&(!lookup(r.c)||!r.v))||(!r.c&&r.v)))return null;
+  const rows=lines.filter(r=>r.c&&r.v).map(({c,s,v})=>({c,s,v}));
+  if(!evaluate(rows).balanced)return null;
+  return {description:clean(description,160)||'قيد محاسبي',date,
+    lines:[...rows.filter(r=>r.s==='d'),...rows.filter(r=>r.s==='c')]};
+}
+
+function createJournalPrint({lookup,evaluate,esc,fmt,getCurrent}){
+  const $=s=>document.querySelector(s),dialog=$('#journalDialog'),sheet=$('#journalSheet');
+  const output=$('#journalPrintout'),preview=$('#journalPreview'),title=$('#journalSheetTitle');
+  const storageKey='scf.journal.sheet.v1';
+  let entries=[],draft=null,printSelection=null,storageAvailable=true,focusOrigin=null;
+  function snapshot(){
+    const {lines,description}=getCurrent();
+    return journalSnapshot(lines,lookup,evaluate,description);
+  }
+  function save(){
+    try{sessionStorage.setItem(storageKey,JSON.stringify({title:title.value,entries}));storageAvailable=true}
+    catch{storageAvailable=false}
+    $('#journalStorage').textContent=storageAvailable?'تُحفظ الورقة في هذا التبويب فقط، دون إرسالها إلى الخادم.':'تبقى الورقة في هذه الصفحة حتى تحديثها.';
+  }
+  function restore(){
+    try{
+      const data=JSON.parse(sessionStorage.getItem(storageKey));
+      if(!data||!Array.isArray(data.entries))return;
+      title.value=clean(data.title,100)||defaultTitle;
+      let count=0;
+      for(const e of data.entries.slice(0,MAX_ENTRIES)){
+        if(!e)continue;
+        const item=journalSnapshot(e.lines,lookup,evaluate,e.description,e.date);
+        if(!item||count+item.lines.length>MAX_LINES)continue;
+        entries.push(item);count+=item.lines.length;
+      }
+    }catch{storageAvailable=false}
+  }
+  function docTitle(){return clean(title.value,100)||defaultTitle}
+  const dateText=date=>date?date.split('-').reverse().join('/'):'';
+  function grid(items){
+    return '<table class="journal-grid" aria-label="جدول القيود المحاسبية">'+
+      '<colgroup><col class="j-code"><col class="j-code"><col class="j-description"><col class="j-amount"><col class="j-amount"></colgroup>'+
+      '<thead><tr><th scope="col">رقم الحساب<br>مدين</th><th scope="col">رقم الحساب<br>دائن</th><th scope="col">البيان</th><th scope="col">مدين</th><th scope="col">دائن</th></tr></thead>'+
+      items.map(entry=>{
+        let firstDebit=true,firstCredit=true;
+        const rows=entry.lines.map(r=>{
+          const debit=r.s==='d',prefix=debit?(firstDebit?'من حـ/ ':''):(firstCredit?'إلى حـ/ ':'');
+          if(debit)firstDebit=false;else firstCredit=false;
+          return `<tr class="journal-line ${debit?'journal-debit':'journal-credit'}"><td dir="ltr">${debit?esc(r.c):''}</td><td dir="ltr">${debit?'':esc(r.c)}</td><td class="journal-account">${prefix}${lookup(r.c).a[1]}</td><td class="journal-number" dir="ltr">${debit?fmt(r.v):''}</td><td class="journal-number" dir="ltr">${debit?'':fmt(r.v)}</td></tr>`;
+        }).join('');
+        return `<tbody class="journal-entry${entry.lines.length>22?' journal-long-entry':''}">${rows}<tr class="journal-description"><td></td><td></td><th scope="row">${esc(entry.description)}${entry.date?' · <bdi dir="ltr">'+dateText(entry.date)+'</bdi>':''}</th><td></td><td></td></tr></tbody>`;
+      }).join('')+'</table>';
+  }
+  function printDocument(items){
+    output.innerHTML=`<header class="journal-print-heading"><h1>${esc(docTitle())}</h1><p>الوحدة: الدينار الجزائري (دج)</p></header>${grid(items)}`;
+  }
+  function refresh(){
+    $('#journalCount').textContent=entries.length+' قيد';
+    $('#journalEntries').innerHTML=entries.map((e,i)=>{
+      const total=e.lines.filter(r=>r.s==='d').reduce((sum,r)=>sum+Math.round(r.v*100),0);
+      return `<li class="journal-saved"><div><strong>${i+1}. ${esc(e.description)}</strong><small>${e.date?dateText(e.date)+' · ':''}${e.lines.length} حساب · <bdi dir="ltr">${fmt(total/100)}</bdi> دج</small></div><button type="button" class="chip" data-journal-remove="${i}" aria-label="حذف القيد ${i+1} من الورقة">حذف</button></li>`;
+    }).join('');
+    $('#journalEmpty').hidden=entries.length>0;
+    $('#journalPrintAll').disabled=!entries.length;
+    $('#journalClear').disabled=!entries.length;
+    save();
+  }
+  function currentDraft(){
+    if(!draft)return null;
+    const description=$('#journalDescription').value.trim();
+    if(!description||!$('#journalDate').validity.valid)return null;
+    return journalSnapshot(draft.lines,lookup,evaluate,description,$('#journalDate').value);
+  }
+  function refreshPreview(){
+    const item=currentDraft();
+    preview.innerHTML=item?grid([item]):'';
+    $('#journalPrintNow').disabled=!item;
+    $('#journalAdd').disabled=!item||entries.length>=MAX_ENTRIES||
+      entries.reduce((n,e)=>n+e.lines.length,0)+(item?.lines.length||0)>MAX_LINES;
+    $('#journalLimit').textContent=item&&$('#journalAdd').disabled?'الورقة ممتلئة (50 قيداً أو 500 سطر). اطبعها أو احذف بعض القيود.':'';
+  }
+  function open(origin){
+    draft=snapshot();
+    if(!draft)return;
+    focusOrigin=origin;
+    $('#journalDescription').value=draft.description;
+    $('#journalDate').value='';
+    refreshPreview();
+    dialog.showModal();
+    $('#journalDescription').focus();
+  }
+  function print(items){
+    if(!items.length)return;
+    printSelection=items;
+    printDocument(items);
+    try{window.print()}catch{printSelection=null}
+  }
+  function close(){
+    if(dialog.open)dialog.close();
+  }
+  $('#journalClose').onclick=close;
+  dialog.addEventListener('close',()=>{draft=null;preview.replaceChildren();if(focusOrigin?.isConnected)focusOrigin.focus({preventScroll:true})});
+  $('#journalDescription').oninput=refreshPreview;
+  $('#journalDate').oninput=refreshPreview;
+  $('#journalAdd').onclick=()=>{
+    const entry=currentDraft();
+    if(!entry||$('#journalAdd').disabled)return;
+    entries.push(entry);refresh();close();
+    $('#journalNotice').textContent='أُضيف القيد إلى ورقة القيود.';
+  };
+  $('#journalPrintNow').onclick=()=>{
+    const entry=currentDraft();
+    if(!entry)return;
+    close();print([entry]);
+  };
+  $('#journalPrintAll').onclick=()=>print(entries.slice());
+  $('#journalClear').onclick=()=>{
+    if(entries.length&&window.confirm('إفراغ ورقة القيود؟ لن تُحذف القيود من المحاكي.')){
+      entries=[];refresh();$('#journalNotice').textContent='أُفرغت الورقة.';
+    }
+  };
+  sheet.addEventListener('click',({target})=>{
+    const button=target.closest('[data-journal-remove]');
+    if(!button)return;
+    entries.splice(+button.dataset.journalRemove,1);refresh();
+    $('#journalNotice').textContent='حُذف القيد من الورقة.';
+    $('#journalPrintAll').focus({preventScroll:true});
+  });
+  title.addEventListener('input',save);
+  window.addEventListener('beforeprint',()=>{
+    if($('#v-je').hidden)return;
+    const current=snapshot();
+    printDocument(printSelection|| (current?[current]:entries));
+  });
+  window.addEventListener('afterprint',()=>{printSelection=null;output.replaceChildren()});
+  restore();refresh();
+  return {open,close,canPrint:()=>!!snapshot()};
+}
+root.SCFJournalPrint={journalSnapshot,createJournalPrint};
+if(typeof module!=='undefined'&&module.exports)module.exports=root.SCFJournalPrint;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 <script>
@@ -1893,6 +2158,7 @@ $('#tabs').addEventListener('click',e=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   fsGroup.classList.toggle('has-on',inFs);
   if(jeDialog.open){jeOrigin=null;jeDialog.close()}
+  journalPrint.close();
   financial.close();
   if(inFs){
     setGroup(true);
@@ -1921,6 +2187,9 @@ res.addEventListener('click',e=>{const b=e.target.closest('.acc');if(!b)return;p
 
 const lines=[];
 let cur=-1;
+const journalPrint=window.SCFJournalPrint.createJournalPrint({
+  lookup:X,evaluate,esc,fmt,getCurrent:()=>({lines,description:OPS[cur]?.[0]||'قيد حر'})
+});
 const attempts=new Map(),beforeSolution=new Map();
 const copyLines=()=>lines.map(l=>({...l}));
 const blank=()=>{const count=Math.max(2,OPS[cur]?.[2].length||2);lines.splice(0,lines.length,...Array.from({length:count},(_,i)=>blankRow(i===count-1?'c':'d')))};
@@ -1943,6 +2212,7 @@ function updateJE(){
   summary.textContent=`مدين ${fmt(debit/100)} دج — دائن ${fmt(credit/100)} دج — ${status}`;
   $('#correction').textContent=!sol||!ready?'':correct?'مطابق للحل النموذجي. راجع أثر كل سطر أعلاه.':'القيد متوازن لكنه يختلف عن الحل. راجع أرقام الحسابات والجهات والمبالغ.';
   $('#jePost').disabled=!ready;
+  $('#jePrint').disabled=!ready||!journalPrint.canPrint();
 }
 function rJE(){
   const exercise=OPS[cur];
@@ -1954,7 +2224,8 @@ function rJE(){
     ${beforeSolution.has(cur)?'<button class="chip" id="jeRestore">استرجاع محاولتي</button>':''}
     <button class="chip" id="jeRst">إعادة ضبط</button></div>
     <div class="tot" id="jeTotal" role="status"></div><p id="correction" aria-live="polite"></p>
-    <button class="chip" id="jePost">عرض أثر القيد في القوائم</button>
+    <div class="chips journal-editor-actions"><button class="chip" id="jePost">عرض أثر القيد في القوائم</button>
+    <button class="chip" id="jePrint" aria-haspopup="dialog">معاينة وطباعة القيد</button></div>
     <p class="mut xs">تُضاف معاينة القيد إلى أرصدة السنة الحالية حتى تُلغيها. التوازن وحده لا يضمن صحة المعالجة.</p>`;
   updateJE();
 }
@@ -1996,6 +2267,9 @@ $('#jeBox').addEventListener('click',({target:t})=>{
     financial.preview(lines);
     $('#tabs [data-v="fs-bil"]').click();
     goTo($('#outBil'));
+    return;
+  }else if(t.id==='jePrint'){
+    journalPrint.open(t);
     return;
   }else return;
   rJE();
