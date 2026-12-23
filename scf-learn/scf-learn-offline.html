@@ -444,8 +444,8 @@ body:has(.sheet.open),body.side-open{overflow:hidden}
   .stmt .n{font-size:8pt}
 }
 
-/* Financial documents use a paper palette in either application theme.
-   The interactive editor remains in the application's normal visual language. */
+/* Shared statement structure and monochrome print treatment.
+   The screen-only rules below restore the digital theme. */
 .doc-form{display:grid;gap:14px}
 .doc-form label{display:grid;gap:6px;font-weight:700}
 .doc-form input,.doc-form select{width:100%;min-height:44px;font:inherit;color:var(--text);background:var(--inner);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
@@ -498,6 +498,7 @@ body:has(.sheet.open),body.side-open{overflow:hidden}
 .note-print{display:none}
 .official-foot,.official-source{font-size:.78em;line-height:1.4;margin:8px 0 0;overflow-wrap:anywhere;color:#333}
 .official-source{border-top:1px solid #bbb;padding-top:6px}
+.digital-title-detail,.digital-scroll-hint{display:none}
 @media(max-width:900px){
   .official-paper{padding:16px 12px}
   .official-scroll{overscroll-behavior-inline:contain;scrollbar-width:thin}
@@ -539,6 +540,72 @@ body:has(.sheet.open),body.side-open{overflow:hidden}
   .official-table thead{display:table-header-group}
   .official-table tr{break-inside:avoid}
   .official-foot,.official-source{break-inside:avoid}
+}
+
+/* The same accounting grid follows the application's theme on screen.
+   Keep this separate from print so A4 geometry and grayscale remain unchanged. */
+@media screen{
+  .official-paper,.official-paper[lang=fr]{
+    color-scheme:inherit;color:var(--text);background:var(--glass);
+    font-family:var(--font);font-size:14px;line-height:1.6;
+    margin:0 0 16px;padding:20px;max-width:none;min-width:0;
+    border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow)
+  }
+  .official-heading{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 14px}
+  .official-heading h2{order:-2;flex:1 0 100%;font-size:19px;line-height:1.4;text-align:start;margin:0;color:var(--text)}
+  .digital-title-detail{display:inline;color:var(--teal)}
+  .official-sub{order:-1;flex:1 0 100%;text-align:start;color:var(--muted);font-size:13px;font-weight:400;margin:0 0 3px}
+  .official-entity,.official-period,.official-unit{font-size:12px;color:var(--muted);margin:0;text-align:start}
+  .official-entity{min-width:0}
+  .official-entity bdi,.official-period bdi{color:var(--text);font-weight:600}
+  .official-unit{margin-inline-start:auto}
+  .official-invalid{color:var(--negative);border-color:color-mix(in srgb,var(--negative) 38%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--negative) 8%,transparent);font:inherit;font-size:13px}
+  .official-scroll{background:var(--inner);border:1px solid var(--line);border-radius:12px;margin:0;scrollbar-width:thin}
+  .official-table{border:0;line-height:1.5}
+  .official-table th,.official-table td{
+    border:0;border-block-end:1px solid var(--line);padding:8px 12px;
+    color:var(--text);background:transparent
+  }
+  .official-table th:not(:first-child),.official-table td{border-inline-start:1px solid var(--line)}
+  .official-table thead th{
+    background:color-mix(in srgb,var(--text) 5%,transparent);
+    border-block-end:1px solid var(--line2);color:var(--text);font-size:13px;padding-block:10px
+  }
+  .official-table thead th span{color:var(--muted);font-size:.92em}
+  .official-table tbody th{line-height:1.55}
+  .official-table .lv1 th{padding-inline-start:20px}
+  .official-table .lv2 th{padding-inline-start:30px}
+  .official-table .k-header th,.official-table .official-group th{color:var(--teal)}
+  .official-table .official-major>*{background:color-mix(in srgb,var(--teal) 7%,transparent);border-block-start:1px solid var(--line2)}
+  .official-table .k-sum,.official-table .k-calc{background:color-mix(in srgb,var(--teal) 6%,transparent)}
+  .official-table .k-sum:not(.official-group)>*,.official-table .k-calc>*{border-block-start:1px solid var(--line2)}
+  .official-table .official-group{background:transparent}
+  .official-table .official-final>*{
+    color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);
+    border-block:1px solid color-mix(in srgb,var(--teal) 35%,var(--line));font-weight:700
+  }
+  .official-table td.n{font-family:var(--font);font-size:13px;padding-inline:5px}
+  .official-table td.n-wide{font-size:11px}
+  .official-table td.n-extra-wide{font-size:9px}
+  .official-table .official-note{padding:0}
+  .note-edit{color:var(--teal);font-size:12px;min-height:32px;border-radius:6px}
+  .note-edit:hover,.note-edit:focus-visible{
+    background:color-mix(in srgb,var(--teal) 12%,transparent);color:var(--teal);
+    outline:2px solid var(--teal);outline-offset:-2px
+  }
+  .official-foot,.official-source{color:var(--muted);font-size:12px;line-height:1.6}
+  .official-source{border-color:var(--line);padding-top:8px}
+}
+@media screen and (max-width:1100px){
+  .digital-scroll-hint{display:block;color:var(--muted);font-size:12px;margin:0 0 8px}
+}
+@media screen and (max-width:900px){
+  .official-paper,.official-paper[lang=fr]{padding:14px;border-radius:16px}
+  .official-heading{gap:6px 12px;margin-bottom:10px}
+  .official-heading h2{font-size:17px}
+  .official-entity,.official-period{flex:1 0 100%}
+  .official-unit{margin-inline-start:0}
+  .note-edit{min-height:44px}
 }
 </style>
 </head>
@@ -1482,10 +1549,11 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
     return `<article class="official-paper" lang="${fr?'fr':'ar'}" dir="${fr?'ltr':'rtl'}" aria-label="${title} ${head}">
       <header class="official-heading">
         <div class="official-entity"><span>${tr('الكيان','Entité')} : </span><bdi>${esc(documentInfo.entity)||'……………………'}</bdi></div>
-        <h2>${title}</h2>${sub?'<p class="official-sub">'+sub+'</p>':''}
+        <h2>${title}${income?'':'<span class="digital-title-detail"> · '+head+'</span>'}</h2>${sub?'<p class="official-sub">'+sub+'</p>':''}
         <p class="official-period">${period}</p>
         <p class="official-unit">${tr('الوحدة: الدينار الجزائري (دج)','Unité : dinar algérien (DA)')}</p>
       </header>
+      <p class="digital-scroll-hint">${tr('مرّر الجدول أفقياً لعرض جميع الأعمدة.','Faire défiler le tableau horizontalement pour afficher toutes les colonnes.')}</p>
       ${invalid?'<div class="official-invalid">'+tr('معاينة غير مكتملة — راجع الأرصدة قبل الطباعة.','Aperçu non validé — vérifier les soldes.')+'</div>':''}
       <div class="official-scroll scroll" tabindex="0" role="region" aria-label="${head} · ${tr('جدول قابل للتمرير','Tableau défilant')}">
       <table class="stmt official-table ${assets?'official-assets':''}" aria-label="${head}">

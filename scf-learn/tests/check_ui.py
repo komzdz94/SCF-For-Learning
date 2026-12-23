@@ -44,6 +44,18 @@ def verify_statements(page, width, pdf):
     expect(page.locator("#fsSummary")).to_contain_text("120,000.00")
     expect(page.locator("#outBil table").first).to_contain_text("N-1")
     expect(page.locator("#outBil .official-paper")).to_have_count(2)
+    # On screen, preserve the product palette and rounded digital cards in both themes.
+    document = page.locator("#outBil .official-paper").first
+    initial_light = page.locator("html").evaluate("(el) => el.classList.contains('light')")
+    for _ in range(2):
+        light = page.locator("html").evaluate("(el) => el.classList.contains('light')")
+        expect(document).to_have_css("color", "rgb(23, 38, 59)" if light else "rgb(243, 246, 255)")
+        expect(document).to_have_css("border-top-left-radius", "16px" if width <= 900 else "20px")
+        expect(document.locator(".digital-title-detail")).to_be_visible()
+        expect(document.locator(".note-print").first).not_to_be_visible()
+        assert document.evaluate("(el) => getComputedStyle(el).fontFamily.includes('Cairo')")
+        page.locator("#theme").click()
+    assert page.locator("html").evaluate("(el) => el.classList.contains('light')") == initial_light
     expect(page.locator("#outBil .official-table").first.locator("thead th")).to_have_count(6)
     expect(page.locator("#outBil .official-table").last.locator("thead th")).to_have_count(4)
     expect(page.locator("#outBil [data-statement-row=a_land]")).to_contain_text("أراض")
@@ -70,9 +82,19 @@ def verify_statements(page, width, pdf):
     page.locator("#documentForm button").click()
     expect(page.locator("#outBil .official-paper").first).to_have_attribute("dir", "rtl")
     expect(page.locator("#fsPrint")).to_be_enabled()
+    page.emulate_media(media="print")
+    expect(document).to_have_css("background-color", "rgb(255, 255, 255)")
+    expect(document).to_have_css("color", "rgb(17, 17, 17)")
+    expect(document).to_have_css("border-top-left-radius", "0px")
+    expect(document.locator(".digital-title-detail")).not_to_be_visible()
+    expect(document.locator(".digital-scroll-hint")).not_to_be_visible()
+    expect(document.locator(".note-edit").first).not_to_be_visible()
+    expect(document.locator(".note-print").first).to_have_css("display", "inline")
+    assert document.evaluate("(el) => getComputedStyle(el).fontFamily.includes('Noto Naskh Arabic')")
     paper = page.pdf(path=f"previews/official-balance-{width}.pdf", prefer_css_page_size=True)
     pages = len(re.findall(rb"/Type\s*/Page\b", paper))
     assert pages == 2, f"Expected separate A4 asset and liability pages, got {pages}"
+    page.emulate_media(media="screen")
     expect(page.locator("#fsBox [data-pick]")).to_have_count(9)
     page.locator("#fsBox [data-pick]").first.click()
     expect(page.locator('#pickList [data-code="700"]')).to_have_count(0)

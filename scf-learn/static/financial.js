@@ -379,10 +379,11 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
     return `<article class="official-paper" lang="${fr?'fr':'ar'}" dir="${fr?'ltr':'rtl'}" aria-label="${title} ${head}">
       <header class="official-heading">
         <div class="official-entity"><span>${tr('الكيان','Entité')} : </span><bdi>${esc(documentInfo.entity)||'……………………'}</bdi></div>
-        <h2>${title}</h2>${sub?'<p class="official-sub">'+sub+'</p>':''}
+        <h2>${title}${income?'':'<span class="digital-title-detail"> · '+head+'</span>'}</h2>${sub?'<p class="official-sub">'+sub+'</p>':''}
         <p class="official-period">${period}</p>
         <p class="official-unit">${tr('الوحدة: الدينار الجزائري (دج)','Unité : dinar algérien (DA)')}</p>
       </header>
+      <p class="digital-scroll-hint">${tr('مرّر الجدول أفقياً لعرض جميع الأعمدة.','Faire défiler le tableau horizontalement pour afficher toutes les colonnes.')}</p>
       ${invalid?'<div class="official-invalid">'+tr('معاينة غير مكتملة — راجع الأرصدة قبل الطباعة.','Aperçu non validé — vérifier les soldes.')+'</div>':''}
       <div class="official-scroll scroll" tabindex="0" role="region" aria-label="${head} · ${tr('جدول قابل للتمرير','Tableau défilant')}">
       <table class="stmt official-table ${assets?'official-assets':''}" aria-label="${head}">
