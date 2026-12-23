@@ -367,7 +367,11 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
       const cells=r.kind==='header'?
         Array.from({length:cellCount},()=>'<td></td>').join(''):
         `<td class="official-note"><button type="button" class="note-edit" data-note="${noteKey}" aria-label="${tr('تعديل ملاحظة','Modifier la note')} · ${label(r)}">${esc(note)||'—'}</button><span class="note-print">${esc(note)}</span></td>`+
-        [...layout.cols.map(c=>value(current,r,c)),value(prior,r,assets?'net':'val')].map(v=>`<td class="n" dir="ltr">${v==null?'—':money(v)}</td>`).join('');
+        [...layout.cols.map(c=>value(current,r,c)),value(prior,r,assets?'net':'val')].map(v=>{
+          const formatted=v==null?'—':money(v);
+          const size=formatted.length>18?' n-extra-wide':formatted.length>13?' n-wide':'';
+          return `<td class="n${size}" dir="ltr">${formatted}</td>`;
+        }).join('');
       return `<tr data-statement-row="${r.id}" class="k-${r.kind} lv${r.lvl}${major?' official-major':''}${group?' official-group':''}${isFinal(r.id)?' official-final':''}"><th scope="row">${label(r)}</th>${cells}</tr>`;
     }).join('');
     const foot=assets&&(unallocated(current)||unallocated(prior))?

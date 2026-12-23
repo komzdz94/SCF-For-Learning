@@ -71,7 +71,8 @@ def verify_statements(page, width, pdf):
     expect(page.locator("#outBil .official-paper").first).to_have_attribute("dir", "rtl")
     expect(page.locator("#fsPrint")).to_be_enabled()
     paper = page.pdf(path=f"previews/official-balance-{width}.pdf", prefer_css_page_size=True)
-    assert len(re.findall(rb"/Type\s*/Page\b", paper)) == 2, "Expected separate A4 asset and liability pages"
+    pages = len(re.findall(rb"/Type\s*/Page\b", paper))
+    assert pages == 2, f"Expected separate A4 asset and liability pages, got {pages}"
     expect(page.locator("#fsBox [data-pick]")).to_have_count(9)
     page.locator("#fsBox [data-pick]").first.click()
     expect(page.locator('#pickList [data-code="700"]')).to_have_count(0)
@@ -117,7 +118,8 @@ def verify_statements(page, width, pdf):
     expect(page.locator("#outTcr .official-period")).to_contain_text("31/12/2026")
     expect(page.locator("#outTcr [data-statement-row=x_net]")).to_contain_text("325.00")
     paper = page.pdf(path=f"previews/income-{width}.pdf", prefer_css_page_size=True)
-    assert len(re.findall(rb"/Type\s*/Page\b", paper)) == 1, "Expected one A4 income statement"
+    pages = len(re.findall(rb"/Type\s*/Page\b", paper))
+    assert pages == 1, f"Expected one A4 income statement, got {pages}"
     page.locator("#prior").click()
     expect(page.locator("#fsSummary")).to_contain_text("120,000.00")
     page.locator("#current").click()
