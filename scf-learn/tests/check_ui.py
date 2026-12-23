@@ -117,9 +117,13 @@ def verify_statements(page, width, pdf):
     expect(page.locator("#outTcr .official-period")).to_contain_text("01/01/2026")
     expect(page.locator("#outTcr .official-period")).to_contain_text("31/12/2026")
     expect(page.locator("#outTcr [data-statement-row=x_net]")).to_contain_text("325.00")
+    page.emulate_media(media="print")
+    expect(page.locator("#v-fs-bil")).not_to_be_visible()
+    expect(page.locator("#fsEditor")).not_to_be_visible()
     paper = page.pdf(path=f"previews/income-{width}.pdf", prefer_css_page_size=True)
     pages = len(re.findall(rb"/Type\s*/Page\b", paper))
     assert pages == 1, f"Expected one A4 income statement, got {pages}"
+    page.emulate_media(media="screen")
     page.locator("#prior").click()
     expect(page.locator("#fsSummary")).to_contain_text("120,000.00")
     page.locator("#current").click()
