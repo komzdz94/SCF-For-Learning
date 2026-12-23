@@ -11,6 +11,8 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
   const names=['N','N-1'];
   const box=$('#fsBox'),dialog=$('#fsDialog'),body=$('#fsBody');
   let section='income',year=0,preview=[],revision=0;
+  const documentInfo={entity:'',start:'',end:'',language:'ar',notes:{}};
+  const validDate=v=>typeof v==='string'&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==='');
   const rows=()=>years[year][section];
   const money=c=>c==null?'—':c<0?'('+fmt(-c/100)+')':fmt(c/100);
   const title=()=>labels[section]+' · '+names[year];
@@ -40,6 +42,20 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
       })));
       years.splice(0,2,...restored);
       year=data.year===1?1:0;
+      const doc=data.documentInfo;
+      if(doc&&typeof doc==='object'){
+        documentInfo.entity=typeof doc.entity==='string'?doc.entity.slice(0,120):'';
+        documentInfo.start=validDate(doc.start)?doc.start:'';
+        documentInfo.end=validDate(doc.end)?doc.end:'';
+        if(documentInfo.start&&documentInfo.end&&documentInfo.start>documentInfo.end)documentInfo.start='';
+        documentInfo.language=doc.language==='fr'?'fr':'ar';
+        for(const k of ['bilan_actif','bilan_passif','tcr']){
+          for(const row of ST[k].lines){
+            const key=k+'.'+row.id,value=doc.notes?.[key];
+            if(typeof value==='string')documentInfo.notes[key]=value.slice(0,12);
+          }
+        }
+      }
       remember.checked=true;
       saved=true;
     }catch{
@@ -52,7 +68,7 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
       if(remember.checked){
         const data=years.map(y=>Object.fromEntries(Object.entries(y).map(([kind,list])=>
           [kind,list.map(({c,s,v,raw})=>({c,s,raw:raw??(v?String(v):'')}))])));
-        sessionStorage.setItem(storageKey,JSON.stringify({years:data,year}));
+        sessionStorage.setItem(storageKey,JSON.stringify({years:data,year,documentInfo}));
         saved=true;
         draftNote.textContent='حُفظت الأرصدة في هذا التبويب فقط. معاينة القيد مؤقتة ولا تُحفظ.';
       }else{
@@ -67,7 +83,8 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
   }
   restoreDraft();
   remember.onchange=saveDraft;
-  const unsaved=()=>!saved&&years.some(y=>populated(y.income)||populated(y.balance));
+  const unsaved=()=>!saved&&(years.some(y=>populated(y.income)||populated(y.balance))||
+    !!(documentInfo.entity||documentInfo.start||documentInfo.end)||Object.values(documentInfo.notes).some(Boolean));
   const placements=new Map();
   function close(){
     revision++;
@@ -223,6 +240,26 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
   $('#current').onclick=()=>chooseYear(0);
   $('#prior').onclick=()=>chooseYear(1);
   $('#fsPrint').onclick=()=>window.print();
+  $('#fsDoc').onclick=()=>{
+    open('بيانات القوائم المالية',`<form id="documentForm" class="doc-form">
+      <label>اسم الكيان أو المؤسسة<input id="docEntity" maxlength="120" dir="auto" value="${esc(documentInfo.entity)}" placeholder="اختياري"></label>
+      <label>بداية الفترة (حساب النتائج)<input id="docStart" type="date" value="${documentInfo.start}"></label>
+      <label>تاريخ إقفال السنة N<input id="docEnd" type="date" value="${documentInfo.end}"></label>
+      <label>لغة الوثيقة<select id="docLanguage"><option value="ar">العربية</option><option value="fr">Français</option></select></label>
+      <p class="mut">تُستخدم هذه البيانات في الميزانية وحساب النتائج، دون تغيير الأرصدة. اختر خانة الملاحظة في الجدول لإضافة رقم الإحالة إلى الملحق.</p>
+      <button class="chip primary" type="submit">تطبيق</button></form>`);
+    $('#docLanguage').value=documentInfo.language;
+    const start=$('#docStart'),end=$('#docEnd');
+    const validate=()=>end.setCustomValidity(start.value&&end.value&&start.value>end.value?'تاريخ الإقفال يجب أن يكون بعد بداية الفترة أو مساوياً لها.':'');
+    start.oninput=end.oninput=validate;
+    $('#documentForm').onsubmit=e=>{
+      e.preventDefault();validate();
+      if(!e.currentTarget.reportValidity())return;
+      Object.assign(documentInfo,{entity:$('#docEntity').value.trim(),start:start.value,end:end.value,language:$('#docLanguage').value});
+      close();update();$('#fsDoc').focus();
+    };
+    $('#docEntity').focus();
+  };
   $('#fsAdd').onclick=()=>pick(rows().length);
   $('#fsClear').onchange=e=>{
     const target=Number(e.target.value);
@@ -296,23 +333,71 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
        ['النتيجة الصافية',report.result]];
     return {state,report,notes,metrics,invalid};
   }
-  function table(layout,current,prior){
-    const assets=layout.cols.length>1;
-    return `<div class="scroll"><table class="stmt"><caption>${layout.title_fr}<small>${layout.title_ar}</small></caption>
-      <thead><tr><th>Libellé · البند</th>${assets?'<th>Brut</th><th>Amort./Prov.</th><th>Net N</th>':'<th>N</th>'}<th dir="ltr">${assets?'Net ':''}N-1</th></tr></thead><tbody>`+
-      current.rows.map(r=>{
-        const prev=prior?.by[r.id]?.[assets?'net':'val'];
-        const cells=r.kind==='header'?`<td colspan="${layout.cols.length+1}"></td>`:
-          [...layout.cols.map(c=>r[c]),prev].map(v=>`<td class="n" dir="ltr">${money(v)}</td>`).join('');
-        return `<tr class="k-${r.kind} lv${r.lvl}${r.kind==='item'&&!r.covered?' na':''}"><td>${r.fr}<small>${r.ar}</small></td>${cells}</tr>`;
-      }).join('')+'</tbody></table></div>';
+  function table(key,current,prior,invalid){
+    const layout=ST[key],assets=key==='bilan_actif',income=key==='tcr',fr=documentInfo.language==='fr';
+    const tr=(ar,other)=>fr?other:ar;
+    const date=v=>v?v.split('-').reverse().join('/'):'… / … / …';
+    const title=income?tr('حساب النتائج','COMPTE DE RÉSULTATS'):tr('الميزانية','BILAN');
+    const sub=income?tr('(حسب الطبيعة)','(Par nature)'):'';
+    const period=income?tr('الفترة من','Période du')+' <bdi>'+date(documentInfo.start)+'</bdi> '+tr('إلى','au')+' <bdi>'+date(documentInfo.end)+'</bdi>':
+      tr('السنة المالية المقفلة في','Exercice clos le')+' <bdi>'+date(documentInfo.end)+'</bdi>';
+    const head=income?tr('البيان','Rubriques'):assets?tr('الأصول','ACTIF'):tr('الخصوم','PASSIF');
+    const columns=assets?[
+      ['N',tr('إجمالي','Brut')],['N',tr('اهتلاكات / مؤونات','Amort. / Prov.')],['N',tr('صافي','Net')],['N-1',tr('صافي','Net')]
+    ]:[['N',''],['N-1','']];
+    const unallocated=report=>!!(report?.by.a_corp_pool?.brut||report?.by.a_corp_pool?.amort);
+    const display=layout.lines.filter(r=>r.presentation!=='internal'&&r.presentation!=='group');
+    for(const row of layout.lines.filter(r=>r.presentation==='group')){
+      display.splice(display.findIndex(r=>r.id===row.of[0]),0,row);
+    }
+    const detailIds=new Set(layout.lines.find(r=>r.id==='a_corp')?.of||[]);
+    const label=r=>fr?r.fr:r.ar;
+    const isFinal=id=>['a_total','p_total','x_net'].includes(id);
+    function value(report,r,col){
+      if(!report)return undefined;
+      const v=report.by[r.id]?.[col];
+      // Do not imply zero by asset type when only pooled balances are known.
+      if(detailIds.has(r.id)&&unallocated(report)&&!v)return undefined;
+      return v;
+    }
+    const cellCount=columns.length+1;
+    const rows=display.map(r=>{
+      const noteKey=key+'.'+r.id,note=documentInfo.notes[noteKey]||'';
+      const major=r.kind==='header'&&r.lvl===0,group=r.presentation==='group';
+      const cells=r.kind==='header'?
+        Array.from({length:cellCount},()=>'<td></td>').join(''):
+        `<td class="official-note"><button type="button" class="note-edit" data-note="${noteKey}" aria-label="${tr('تعديل ملاحظة','Modifier la note')} · ${label(r)}">${esc(note)||'—'}</button><span class="note-print">${esc(note)}</span></td>`+
+        [...layout.cols.map(c=>value(current,r,c)),value(prior,r,assets?'net':'val')].map(v=>`<td class="n" dir="ltr">${v==null?'—':money(v)}</td>`).join('');
+      return `<tr data-statement-row="${r.id}" class="k-${r.kind} lv${r.lvl}${major?' official-major':''}${group?' official-group':''}${isFinal(r.id)?' official-final':''}"><th scope="row">${label(r)}</th>${cells}</tr>`;
+    }).join('');
+    const foot=assets&&(unallocated(current)||unallocated(prior))?
+      `<p class="official-foot">${tr('تتضمن التثبيتات العينية أرصدة إجمالية غير موزعة. أدخل الحسابات الفرعية للحصول على تفصيل الأراضي والمباني وغيرها.','Les immobilisations corporelles comprennent des soldes non ventilés. Saisir les sous-comptes pour obtenir le détail.')}</p>`:'';
+    return `<article class="official-paper" lang="${fr?'fr':'ar'}" dir="${fr?'ltr':'rtl'}" aria-label="${title} ${head}">
+      <header class="official-heading">
+        <div class="official-entity"><span>${tr('الكيان','Entité')} : </span><bdi>${esc(documentInfo.entity)||'……………………'}</bdi></div>
+        <h2>${title}</h2>${sub?'<p class="official-sub">'+sub+'</p>':''}
+        <p class="official-period">${period}</p>
+        <p class="official-unit">${tr('الوحدة: الدينار الجزائري (دج)','Unité : dinar algérien (DA)')}</p>
+      </header>
+      ${invalid?'<div class="official-invalid">'+tr('معاينة غير مكتملة — راجع الأرصدة قبل الطباعة.','Aperçu non validé — vérifier les soldes.')+'</div>':''}
+      <div class="official-scroll scroll" tabindex="0" role="region" aria-label="${head} · ${tr('جدول قابل للتمرير','Tableau défilant')}">
+      <table class="stmt official-table ${assets?'official-assets':''}" aria-label="${head}">
+        <colgroup><col class="official-label-col"><col class="official-note-col">${columns.map(()=>'<col>').join('')}</colgroup>
+        <thead><tr><th scope="col">${head}</th><th scope="col">${tr('ملاحظة','Note')}</th>${columns.map(([y,name])=>`<th scope="col"><bdi>${y}</bdi>${name?'<span>'+name+'</span>':''}</th>`).join('')}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      ${foot}
+      ${preview.some(r=>!income||sectionOf(r.c)==='income')?'<p class="official-foot">'+tr('تشمل السنة N معاينة قيد مؤقتة.','L’exercice N inclut une écriture simulée.')+'</p>':''}
+      <p class="official-foot">${tr('القيم السالبة بين قوسين. الملاحظة: رقم الإحالة إلى الملحق. — بيانات غير مدخلة أو غير مفصلة.','Les valeurs négatives sont entre parenthèses. Note : renvoi à l’annexe. — Donnée non saisie ou non ventilée.')}</p>
+      <footer class="official-source">${tr('نموذج تعليمي فردي وفق شكل قرار 26 جويلية 2008، الجريدة الرسمية رقم 19.','Modèle pédagogique individuel, arrêté du 26 juillet 2008, JO n° 19.')}</footer>
+    </article>`;
   }
   function update(){
     if(remember.checked)saveDraft();
     else if(!draftNote.textContent)draftNote.textContent='الأرصدة مؤقتة. فعّل الحفظ أو نزّل CSV لكل قسم وسنة قبل المغادرة.';
     const states=[calculate(0),calculate(1)];
     const {state,metrics,notes,report}=states[year];
-    const R=states[0].report,P=states[1].state.empty?null:states[1].report;
+    const R=states[0].state.empty?null:states[0].report,P=states[1].state.empty?null:states[1].report;
     $('#fsSummary').innerHTML=metrics.map(([label,value])=>`<div><small>${label}</small><b dir="ltr">${money(value)}</b></div>`).join('');
     const total=$('#fsTotal');
     total.className='tot '+(notes.length?'bad':state.empty?'':'ok');
@@ -331,10 +416,10 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
     $('#fsHint').textContent=tips.join(' ');
     $('#previewNote').innerHTML=preview.length?'<div class="tot">تشمل أرقام السنة N معاينة القيد المؤقتة. <button data-undo class="chip">إلغاء المعاينة</button></div>':'';
     const details=preview.length?`<div class="tot">معاينة القيد المضاف إلى السنة N · ${preview.map(l=>l.c+' '+(l.s==='d'?'مدين':'دائن')+' '+fmt(l.v)).join('، ')} <button data-undo class="chip">إلغاء المعاينة</button></div>`:'';
-    const foot='<p class="why">المبالغ بالدينار الجزائري. القيم السالبة بين قوسين. الشكل من ملحقات قرار 26 جويلية 2008 كما نُقلت في مرجع جامعي. الترجمة تعليمية.</p>';
     const output=section==='balance'?$('#outBil'):$('#outTcr');
-    output.innerHTML=details+diag+(section==='income'?table(ST.tcr,R.tcr,P?.tcr):
-      table(ST.bilan_actif,R.actif,P?.actif)+table(ST.bilan_passif,R.passif,P?.passif))+foot;
+    output.innerHTML=details+diag+'<div class="official-preview-label"><strong>معاينة القائمة المالية</strong><span>اضغط على خانة ملاحظة لتعديل الإحالة إلى الملحق.</span></div>'+
+      (section==='income'?table('tcr',R?.tcr,P?.tcr,blocked):
+      table('bilan_actif',R?.actif,P?.actif,blocked)+table('bilan_passif',R?.passif,P?.passif,blocked));
     $('#fsPrint').disabled=blocked||states.every(s=>s.state.empty);
     $('#fsPrint').setAttribute('aria-describedby','fsHint');
     const active=rows().filter(r=>r.c||r.v||r.error);
@@ -345,6 +430,23 @@ root.SCFFinancial=function({ST,TB,ALL,X,esc,fmt}){
   }
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-undo]')){preview=[];update()}
+    const btn=e.target.closest('[data-note]');
+    if(btn){
+      const key=btn.dataset.note,[layout,id]=key.split('.');
+      const row=ST[layout]?.lines.find(r=>r.id===id);
+      if(!row)return;
+      open('ملاحظة الملحق',`<form id="statementNoteForm" class="doc-form">
+        <label>${row.ar}<input id="statementNote" dir="auto" maxlength="12" placeholder="مثال: 4 أو 4-أ" value="${esc(documentInfo.notes[key]||'')}"></label>
+        <p class="mut">رقم الملاحظة أو الإحالة إلى الملحق. اترك الخانة فارغة لإزالة الإحالة.</p>
+        <button type="submit" class="chip primary">تطبيق</button></form>`);
+      $('#statementNoteForm').onsubmit=e=>{
+        e.preventDefault();
+        const val=$('#statementNote').value.trim();
+        if(val)documentInfo.notes[key]=val;else delete documentInfo.notes[key];
+        close();update();document.querySelector('[data-note="'+key+'"]')?.focus();
+      };
+      $('#statementNote').focus();
+    }
   });
   function downloadCSV(template){
     const source=template?sample(section):rows().filter(r=>r.c&&r.v);

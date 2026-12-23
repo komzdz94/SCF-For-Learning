@@ -33,6 +33,13 @@ def init():
         if c.execute("PRAGMA user_version").fetchone()[0] < 1:
             seed(c)
             c.execute("PRAGMA user_version=1")
+        # Update only the statement templates in existing local content databases.
+        if c.execute("PRAGMA user_version").fetchone()[0] < 2:
+            from .seed import DATA
+            for kind, layout in json.loads(DATA.read_text("utf-8"))["statements"].items():
+                c.execute("INSERT OR REPLACE INTO statement_layouts VALUES(?,?)",
+                          (kind, json.dumps(layout, ensure_ascii=False)))
+            c.execute("PRAGMA user_version=2")
     if os.getenv("DATABASE_URL"):
         with postgres() as pg:
             # An existing schema only needs a runtime role with DML privileges.

@@ -4021,7 +4021,7 @@
           "id": "a_goodwill",
           "kind": "item",
           "fr": "Écarts d'acquisition (ou goodwill)",
-          "ar": "فارق الاقتناء (الشهرة)",
+          "ar": "فارق الاقتناء – المنتوج الإيجابي أو السلبي",
           "lvl": 1,
           "rules": [
             {
@@ -4044,7 +4044,7 @@
           "id": "a_incorp",
           "kind": "item",
           "fr": "Immobilisations incorporelles",
-          "ar": "التثبيتات المعنوية",
+          "ar": "تثبيتات معنوية",
           "lvl": 1,
           "rules": [
             {
@@ -4073,35 +4073,106 @@
           ]
         },
         {
-          "id": "a_corp",
+          "id": "a_land",
           "kind": "item",
-          "fr": "Immobilisations corporelles",
-          "ar": "التثبيتات العينية",
-          "lvl": 1,
+          "fr": "Terrains",
+          "ar": "أراضٍ",
+          "lvl": 2,
           "rules": [
             {
-              "a": "21",
+              "a": "211",
+              "n": "d"
+            }
+          ]
+        },
+        {
+          "id": "a_buildings",
+          "kind": "item",
+          "fr": "Bâtiments",
+          "ar": "مبانٍ",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "213",
+              "n": "d"
+            }
+          ],
+          "amort": [
+            {
+              "a": "2813",
+              "n": "c"
+            },
+            {
+              "a": "2913",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_corp_other",
+          "kind": "item",
+          "fr": "Autres immobilisations corporelles",
+          "ar": "تثبيتات عينية أخرى",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "212",
               "n": "d"
             },
             {
+              "a": "215",
+              "n": "d"
+            },
+            {
+              "a": "218",
+              "n": "d"
+            }
+          ],
+          "amort": [
+            {
+              "a": "2812",
+              "n": "c"
+            },
+            {
+              "a": "2815",
+              "n": "c"
+            },
+            {
+              "a": "2818",
+              "n": "c"
+            },
+            {
+              "a": "2912",
+              "n": "c"
+            },
+            {
+              "a": "2915",
+              "n": "c"
+            },
+            {
+              "a": "2918",
+              "n": "c"
+            }
+          ]
+        },
+        {
+          "id": "a_concession",
+          "kind": "item",
+          "fr": "Immobilisations en concession",
+          "ar": "تثبيتات ممنوح امتيازها",
+          "lvl": 2,
+          "rules": [
+            {
               "a": "22",
               "n": "d",
-              "rev": [
+              "x": [
                 "229"
               ]
             }
           ],
           "amort": [
             {
-              "a": "281",
-              "n": "c"
-            },
-            {
               "a": "282",
-              "n": "c"
-            },
-            {
-              "a": "291",
               "n": "c"
             },
             {
@@ -4111,10 +4182,68 @@
           ]
         },
         {
+          "id": "a_corp_pool",
+          "kind": "item",
+          "fr": "Immobilisations corporelles non ventilées",
+          "ar": "تثبيتات عينية غير مفصلة",
+          "lvl": 2,
+          "rules": [
+            {
+              "a": "21",
+              "n": "d",
+              "x": [
+                "211",
+                "212",
+                "213",
+                "215",
+                "218"
+              ]
+            }
+          ],
+          "amort": [
+            {
+              "a": "281",
+              "n": "c",
+              "x": [
+                "2812",
+                "2813",
+                "2815",
+                "2818"
+              ]
+            },
+            {
+              "a": "291",
+              "n": "c",
+              "x": [
+                "2912",
+                "2913",
+                "2915",
+                "2918"
+              ]
+            }
+          ],
+          "presentation": "internal"
+        },
+        {
+          "id": "a_corp",
+          "kind": "sum",
+          "fr": "Immobilisations corporelles",
+          "ar": "تثبيتات عينية",
+          "lvl": 1,
+          "of": [
+            "a_land",
+            "a_buildings",
+            "a_corp_other",
+            "a_concession",
+            "a_corp_pool"
+          ],
+          "presentation": "group"
+        },
+        {
           "id": "a_encours",
           "kind": "item",
           "fr": "Immobilisations en cours",
-          "ar": "التثبيتات الجاري إنجازها",
+          "ar": "تثبيتات يجري إنجازها",
           "lvl": 1,
           "rules": [
             {
@@ -4133,14 +4262,14 @@
           "id": "a_fin",
           "kind": "header",
           "fr": "Immobilisations financières",
-          "ar": "التثبيتات المالية",
+          "ar": "تثبيتات مالية",
           "lvl": 1
         },
         {
           "id": "a_mee",
           "kind": "item",
           "fr": "Titres mis en équivalence",
-          "ar": "سندات المؤسسات المشاركة (المعادلة)",
+          "ar": "سندات موضوعة موضع معادلة",
           "lvl": 2,
           "rules": [
             {
@@ -4153,7 +4282,7 @@
           "id": "a_part",
           "kind": "item",
           "fr": "Autres participations et créances rattachées",
-          "ar": "مساهمات أخرى وحقوق ملحقة بها",
+          "ar": "مساهمات أخرى وحسابات دائنة ملحقة بها",
           "lvl": 2,
           "rules": [
             {
@@ -4176,7 +4305,7 @@
           "id": "a_titres",
           "kind": "item",
           "fr": "Autres titres immobilisés",
-          "ar": "سندات مثبّتة أخرى",
+          "ar": "سندات أخرى مثبتة",
           "lvl": 2,
           "rules": [
             {
@@ -4227,6 +4356,20 @@
           ]
         },
         {
+          "id": "a_deferred_tax",
+          "kind": "item",
+          "fr": "Impôts différés actif",
+          "ar": "ضرائب مؤجلة على الأصل",
+          "lvl": 1,
+          "rules": [
+            {
+              "a": "133",
+              "n": "d",
+              "signed": true
+            }
+          ]
+        },
+        {
           "id": "a_tnc",
           "kind": "sum",
           "fr": "TOTAL ACTIF NON COURANT",
@@ -4240,7 +4383,8 @@
             "a_mee",
             "a_part",
             "a_titres",
-            "a_prets"
+            "a_prets",
+            "a_deferred_tax"
           ]
         },
         {
@@ -4254,7 +4398,7 @@
           "id": "a_stocks",
           "kind": "item",
           "fr": "Stocks et en-cours",
-          "ar": "المخزونات والمنتجات قيد التنفيذ",
+          "ar": "مخزونات ومنتجات قيد التنفيذ",
           "lvl": 1,
           "rules": [
             {
@@ -4277,7 +4421,7 @@
           "id": "a_creances",
           "kind": "header",
           "fr": "Créances et emplois assimilés",
-          "ar": "الحقوق والاستخدامات المماثلة",
+          "ar": "حسابات دائنة واستخدامات مماثلة",
           "lvl": 1
         },
         {
@@ -4351,8 +4495,8 @@
         {
           "id": "a_imp",
           "kind": "item",
-          "fr": "Impôts",
-          "ar": "الضرائب",
+          "fr": "Impôts et assimilés",
+          "ar": "الضرائب وما شابهها",
           "lvl": 2,
           "rules": [
             {
@@ -4365,8 +4509,8 @@
         {
           "id": "a_autres",
           "kind": "item",
-          "fr": "Autres actifs courants",
-          "ar": "أصول جارية أخرى",
+          "fr": "Autres créances et emplois assimilés",
+          "ar": "حسابات دائنة أخرى واستخدامات مماثلة",
           "lvl": 2,
           "rules": [
             {
@@ -4380,14 +4524,14 @@
           "id": "a_dispo",
           "kind": "header",
           "fr": "Disponibilités et assimilés",
-          "ar": "الموجودات وما يماثلها",
+          "ar": "الموجودات وما شابهها",
           "lvl": 1
         },
         {
           "id": "a_plac",
           "kind": "item",
           "fr": "Placements et autres actifs financiers courant",
-          "ar": "توظيفات وأصول مالية جارية أخرى",
+          "ar": "الأموال الموظفة والأصول المالية الجارية الأخرى",
           "lvl": 2,
           "rules": [
             {
@@ -4472,20 +4616,34 @@
           "id": "p_cp",
           "kind": "header",
           "fr": "CAPITAUX PROPRES",
-          "ar": "الأموال الخاصة",
+          "ar": "رؤوس الأموال الخاصة",
           "lvl": 0
         },
         {
           "id": "p_capital",
           "kind": "item",
-          "fr": "Capital émis",
-          "ar": "رأس المال الصادر",
+          "fr": "Capital émis (ou compte de l’exploitant)",
+          "ar": "رأس مال تم إصداره (أو حساب المستغل)",
           "lvl": 1,
           "rules": [
             {
               "a": "101",
               "n": "c"
             },
+            {
+              "a": "108",
+              "n": "c",
+              "signed": true
+            }
+          ]
+        },
+        {
+          "id": "p_uncalled_capital",
+          "kind": "item",
+          "fr": "Capital non appelé",
+          "ar": "رأس مال غير مستعان به",
+          "lvl": 1,
+          "rules": [
             {
               "a": "109",
               "n": "d",
@@ -4505,6 +4663,11 @@
               "n": "c"
             },
             {
+              "a": "104",
+              "n": "c",
+              "signed": true
+            },
+            {
               "a": "106",
               "n": "c"
             }
@@ -4517,11 +4680,6 @@
           "ar": "فوارق إعادة التقييم",
           "lvl": 1,
           "rules": [
-            {
-              "a": "104",
-              "n": "c",
-              "signed": true
-            },
             {
               "a": "105",
               "n": "c",
@@ -4553,7 +4711,7 @@
           "id": "p_report",
           "kind": "item",
           "fr": "Autres capitaux propres - Report à nouveau",
-          "ar": "أموال خاصة أخرى - ترحيل من جديد",
+          "ar": "رؤوس أموال خاصة أخرى / ترحيل من جديد",
           "lvl": 1,
           "rules": [
             {
@@ -4567,10 +4725,11 @@
           "id": "p_t1",
           "kind": "sum",
           "fr": "TOTAL I",
-          "ar": "المجموع I",
+          "ar": "المجموع (1)",
           "lvl": 0,
           "of": [
             "p_capital",
+            "p_uncalled_capital",
             "p_reserves",
             "p_reeval",
             "p_resultat",
@@ -4597,6 +4756,10 @@
               "rev": [
                 "169"
               ]
+            },
+            {
+              "a": "17",
+              "n": "c"
             }
           ]
         },
@@ -4626,7 +4789,7 @@
           "lvl": 1,
           "rules": [
             {
-              "a": "17",
+              "a": "229",
               "n": "c"
             }
           ]
@@ -4635,7 +4798,7 @@
           "id": "p_prov",
           "kind": "item",
           "fr": "Provisions et produits constatés d'avance",
-          "ar": "مؤونات ومنتوجات مثبتة مسبقاً",
+          "ar": "مؤونات ومنتجات ثابتة مسبقاً",
           "lvl": 1,
           "rules": [
             {
@@ -4671,7 +4834,7 @@
           "id": "p_t2",
           "kind": "sum",
           "fr": "TOTAL PASSIFS NON-COURANTS II",
-          "ar": "مجموع الخصوم غير الجارية II",
+          "ar": "مجموع الخصوم غير الجارية (2)",
           "lvl": 0,
           "of": [
             "p_emprunts",
@@ -4763,7 +4926,7 @@
           "id": "p_tresor",
           "kind": "item",
           "fr": "Trésorerie Passif",
-          "ar": "خزينة الخصوم",
+          "ar": "خزينة سلبية",
           "lvl": 1,
           "rules": [
             {
@@ -4777,7 +4940,7 @@
           "id": "p_t3",
           "kind": "sum",
           "fr": "TOTAL PASSIFS COURANTS III",
-          "ar": "مجموع الخصوم الجارية III",
+          "ar": "مجموع الخصوم الجارية (3)",
           "lvl": 0,
           "of": [
             "p_four",
@@ -4802,7 +4965,7 @@
     },
     "tcr": {
       "title_fr": "COMPTE DE RESULTAT (PAR NATURE)",
-      "title_ar": "جدول حسابات النتائج (حسب الطبيعة)",
+      "title_ar": "حساب النتائج (حسب الطبيعة)",
       "cols": [
         "val"
       ],
@@ -4867,7 +5030,7 @@
           "id": "x_prod",
           "kind": "sum",
           "fr": "I - Production de l'exercice",
-          "ar": "I - إنتاج السنة المالية",
+          "ar": "1 - إنتاج السنة المالية",
           "lvl": 0,
           "of": [
             "x_ca",
@@ -4923,7 +5086,7 @@
           "id": "x_conso",
           "kind": "sum",
           "fr": "II - Consommation de l'exercice",
-          "ar": "II - استهلاك السنة المالية",
+          "ar": "2 - استهلاك السنة المالية",
           "lvl": 0,
           "of": [
             "x_achats",
@@ -4934,7 +5097,7 @@
           "id": "x_va",
           "kind": "calc",
           "fr": "III - VALEUR AJOUTEE D'EXPLOITATION (I - II)",
-          "ar": "III - القيمة المضافة للاستغلال",
+          "ar": "3 - القيمة المضافة للاستغلال (1 − 2)",
           "lvl": 0,
           "terms": [
             "+x_prod",
@@ -4973,7 +5136,7 @@
           "id": "x_ebe",
           "kind": "calc",
           "fr": "IV - EXCEDENT BRUT D'EXPLOITATION",
-          "ar": "IV - الفائض الإجمالي عن الاستغلال",
+          "ar": "4 - الفائض الإجمالي عن الاستغلال",
           "lvl": 0,
           "terms": [
             "+x_va",
@@ -5053,7 +5216,7 @@
           "id": "x_ro",
           "kind": "calc",
           "fr": "V - RESULTAT OPERATIONNEL",
-          "ar": "V - النتيجة العملياتية",
+          "ar": "5 - النتيجة العملياتية",
           "lvl": 0,
           "terms": [
             "+x_ebe",
@@ -5103,7 +5266,7 @@
           "id": "x_rf",
           "kind": "calc",
           "fr": "VI - RESULTAT FINANCIER",
-          "ar": "VI - النتيجة المالية",
+          "ar": "6 - النتيجة المالية",
           "lvl": 0,
           "terms": [
             "+x_pf",
@@ -5114,7 +5277,7 @@
           "id": "x_rao",
           "kind": "calc",
           "fr": "VII - RESULTAT ORDINAIRE AVANT IMPOTS (V + VI)",
-          "ar": "VII - النتيجة العادية قبل الضرائب",
+          "ar": "7 - النتيجة العادية قبل الضرائب (5 + 6)",
           "lvl": 0,
           "terms": [
             "+x_ro",
@@ -5201,7 +5364,7 @@
           "id": "x_rn",
           "kind": "calc",
           "fr": "VIII - RESULTAT NET DES ACTIVITES ORDINAIRES",
-          "ar": "VIII - النتيجة الصافية للأنشطة العادية",
+          "ar": "8 - النتيجة الصافية للأنشطة العادية",
           "lvl": 0,
           "terms": [
             "+x_tp",
@@ -5212,7 +5375,7 @@
           "id": "x_ep",
           "kind": "item",
           "fr": "Eléments extraordinaires (produits) (à préciser)",
-          "ar": "عناصر غير عادية (منتوجات)",
+          "ar": "عناصر غير عادية (منتوجات) (يطلب بيانها)",
           "lvl": 0,
           "rules": [
             {
@@ -5225,7 +5388,7 @@
           "id": "x_ec",
           "kind": "item",
           "fr": "Eléments extraordinaires (charges) (à préciser)",
-          "ar": "عناصر غير عادية (أعباء)",
+          "ar": "عناصر غير عادية (أعباء) (يطلب بيانها)",
           "lvl": 0,
           "rules": [
             {
@@ -5239,7 +5402,7 @@
           "id": "x_rex",
           "kind": "calc",
           "fr": "IX - RESULTAT EXTRAORDINAIRE",
-          "ar": "IX - النتيجة غير العادية",
+          "ar": "9 - النتيجة غير العادية",
           "lvl": 0,
           "terms": [
             "+x_ep",
@@ -5250,7 +5413,7 @@
           "id": "x_net",
           "kind": "calc",
           "fr": "X - RESULTAT NET DE L'EXERCICE",
-          "ar": "X - النتيجة الصافية للسنة المالية",
+          "ar": "10 - النتيجة الصافية للسنة المالية",
           "lvl": 0,
           "terms": [
             "+x_rn",
@@ -5264,8 +5427,6 @@
       "28": "حساب مجمِّع: فرِّعه إلى 280 (معنوية) أو 281 (عينية) ليُخصم من التثبيت المقابل",
       "12": "تحسب الأداة النتيجة من حسابات الصنفين 6 و7، فلا يُدخَل الحساب 12 معها",
       "107": "فارق المعادلة: خاص بالقوائم الموحدة ولا بند له في الشكل الفردي",
-      "108": "حساب المستغل: خاص بالمؤسسات الفردية ولم يُحدَّد بنده هنا",
-      "133": "الضرائب المؤجلة عن الأصول: لا بند لها في الشكل المنقول هنا",
       "18": "حسابات الارتباط بين المؤسسات: لم يُحدَّد بندها هنا (تُلغى عادة عند التجميع)",
       "269": "مبالغ الدفع المتبقية على سندات مساهمة غير مسددة: لم يُحدَّد بندها هنا",
       "279": "مبالغ الدفع المتبقية على سندات مثبتة غير مسددة: لم يُحدَّد بندها هنا",
@@ -5274,24 +5435,28 @@
       "58": "تحويلات داخلية: حساب وسيط يُفترض تصفيته قبل إعداد القوائم"
     },
     "source": {
-      "text": "Arrêté du 26 juillet 2008 (annexes: bilan, compte de résultat par nature), d'après une copie dans un mémoire universitaire",
+      "text": "Arrêté du 26 juillet 2008, Journal officiel n°19 du 25 mars 2009, modèles p.28–30 (arabe), p.24–26 (français); contenu des rubriques p.32–34 (arabe).",
       "verified_against_official_text": false,
-      "omitted": "lignes réservées aux états consolidés; colonne Note; tableau des flux de trésorerie; variation des capitaux propres",
+      "omitted": "lignes réservées aux états consolidés; compte de résultat par fonction; tableau des flux de trésorerie; variation des capitaux propres",
       "inferred": [
         "الحسابات 61 و62 و64 و65 و75 و67 و77: بحسب اسم الحساب واسم البند",
         "الحسابان 686 و786 في الأعباء والمنتوجات المالية، و681 و682 و685 في المخصصات، و781 و785 في الاسترجاعات",
         "الحسابان 692 و693 في الضرائب المؤجلة، و695 و698 في الضرائب الواجبة",
-        "التثبيتات في شكل امتياز (22) ضمن التثبيتات العينية، وخسائر القيمة (29x) تُخصم في عمود الاهتلاكات والمؤونات",
+        "التثبيتات في شكل امتياز (22) في بند مستقل ضمن التثبيتات العينية، وخسائر القيمة (29x) تُخصم في عمود الاهتلاكات والمؤونات",
         "الحسابات 42 و43 و45 و46: الرصيد المدين في مدينون آخرون والدائن في ديون أخرى",
         "الحساب 48: الأعباء المعاينة مسبقاً في أصول جارية أخرى، وغيرها في ديون أخرى",
-        "الحسابات 13x و15x في مؤونات ومنتوجات مثبتة مسبقاً (عدا 134 و155 في الضرائب)، و17 في ديون أخرى غير جارية",
-        "الحسابان 104 و105 في فوارق إعادة التقييم، والحساب 109 يُخصم من رأس المال",
-        "الحساب 52 في التوظيفات (مدين) أو ديون أخرى (دائن)، والحساب 59 يُخصم من التوظيفات"
+        "الحسابات 13x و15x في مؤونات ومنتوجات مثبتة مسبقاً (عدا 133 في الأصول و134 و155 في الضرائب)، و17 ضمن القروض والديون المالية",
+        "الحساب 104 ضمن العلاوات والاحتياطات و105 ضمن فوارق إعادة التقييم، والحساب 109 يُعرض في سطر مستقل بقيمة سالبة",
+        "الحساب 52 في التوظيفات (مدين) أو ديون أخرى (دائن)، والحساب 59 يُخصم من التوظيفات",
+        "الأرصدة الإجمالية 21 و281 و291 تبقى ضمن إجمالي التثبيتات العينية دون توزيع تقديري على الأراضي والمباني والتثبيتات الأخرى.",
+        "حقوق مانح الامتياز 229 ضمن الديون الأخرى غير الجارية، وفق جدول محتوى فصول الميزانية."
       ],
       "guides": [
         "plan-comptable-scf-algerie-ar.pdf (Winalco): قائمة الحسابات وتسميتها، وتشير إلى القرار المؤرخ في 26 جويلية 2008 (الجريدة الرسمية رقم 19، 25 مارس 2009)",
         "Guide_SCF_Algerien_Mehana.pdf: دليل عام؛ لم أجد فيه شرحاً لكل حساب، وملحق مدونته المبسطة يخالف المدونة الرسمية في بعض الأرقام فلم أعتمده"
-      ]
+      ],
+      "official_layout_url": "https://www.joradp.dz/FTP/jo-arabe/2009/A2009019.pdf",
+      "presentation_reference_checked": true
     }
   }
 }

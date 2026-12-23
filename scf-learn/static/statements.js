@@ -36,7 +36,7 @@ function buildStatements(ST, tb) {
     const rows = [], by = {};
     const multi = layout.cols.length > 1;
     for (const L of layout.lines) {
-      const r = { id: L.id, kind: L.kind, fr: L.fr, ar: L.ar, lvl: L.lvl || 0 };
+      const r = { id: L.id, kind: L.kind, fr: L.fr, ar: L.ar, lvl: L.lvl || 0, presentation: L.presentation };
       if (L.kind === 'item') {
         r.covered = !!(L.rules || L.ref);
         if (multi) { r.brut = take(L.rules); r.amort = take(L.amort); r.net = r.brut - r.amort; }

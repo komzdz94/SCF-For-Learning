@@ -172,3 +172,44 @@ test('احتساب الربح والخسارة بعد الإقفال دون جم
   assert.equal(mixed.passif.by.p_resultat.val, DA(25));
   assert.equal(mixed.unmapped[0].code,'120');
 });
+
+test('تفصيل التثبيتات العينية والمؤونات دون ازدواج في المجموع',()=>{
+  const r=buildStatements(ST,[
+    {c:'211',s:'d',v:100},{c:'213',s:'d',v:200},{c:'2813',s:'c',v:40},
+    {c:'218',s:'d',v:50},{c:'2918',s:'c',v:5},{c:'225',s:'d',v:80},{c:'282',s:'c',v:10},
+    {c:'21',s:'d',v:1000},{c:'281',s:'c',v:200},{c:'101',s:'c',v:1175}
+  ]);
+  const a=r.actif.by;
+  assert.equal(a.a_land.net,DA(100));
+  assert.equal(a.a_buildings.net,DA(160));
+  assert.equal(a.a_corp_other.net,DA(45));
+  assert.equal(a.a_concession.net,DA(70));
+  assert.equal(a.a_corp_pool.net,DA(800));
+  assert.equal(a.a_corp.net,DA(1175));
+  assert.equal(a.a_total.net,DA(1175));
+  assert.ok(r.checks.complete&&r.checks.bilanBalanced);
+});
+
+test('الضرائب المؤجلة على الأصل ورأس المال غير المطلوب في بندين مستقلين',()=>{
+  const r=buildStatements(ST,[
+    {c:'133',s:'d',v:25},{c:'512',s:'d',v:75},
+    {c:'101',s:'c',v:150},{c:'109',s:'d',v:50}
+  ]);
+  assert.equal(r.actif.by.a_deferred_tax.net,DA(25));
+  assert.equal(r.passif.by.p_capital.val,DA(150));
+  assert.equal(r.passif.by.p_uncalled_capital.val,DA(-50));
+  assert.ok(r.checks.complete&&r.checks.bilanBalanced);
+});
+
+test('حقوق مانح الامتياز والديون المالية وعلاوات رأس المال وفق بنود الميزانية',()=>{
+  const r=buildStatements(ST,[
+    {c:'225',s:'d',v:300},{c:'229',s:'c',v:100},{c:'17',s:'c',v:50},
+    {c:'104',s:'c',v:25},{c:'105',s:'c',v:10},{c:'101',s:'c',v:115}
+  ]);
+  assert.equal(r.actif.by.a_concession.brut,DA(300));
+  assert.equal(r.passif.by.p_autres_nc.val,DA(100));
+  assert.equal(r.passif.by.p_emprunts.val,DA(50));
+  assert.equal(r.passif.by.p_reserves.val,DA(25));
+  assert.equal(r.passif.by.p_reeval.val,DA(10));
+  assert.ok(r.checks.complete&&r.checks.bilanBalanced);
+});

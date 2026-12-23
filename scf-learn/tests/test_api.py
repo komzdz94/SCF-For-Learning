@@ -153,6 +153,16 @@ def test_upgrade_keeps_attempts(client):
         assert c.execute("SELECT count(*) FROM accounts WHERE code='119'").fetchone()[0] == 1
 
 
+def test_upgrade_statement_templates(client):
+    db.add_attempt(1, 2)
+    with db.conn() as c:
+        c.execute("PRAGMA user_version=1")
+        c.execute("UPDATE statement_layouts SET layout_json='{}' WHERE kind='bilan_actif'")
+    db.init()
+    assert db.stats() == {"attempts": 1, "average_percent": 50}
+    assert any(row["id"] == "a_deferred_tax" for row in db.content()["ST"]["bilan_actif"]["lines"])
+
+
 def test_documentation_and_security(client):
     from app.main import DEV
     for url in ("/docs", "/redoc", "/openapi.json"):
